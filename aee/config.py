@@ -7,9 +7,11 @@ import os
 
 def _database_url() -> str:
     url = os.environ.get("DATABASE_URL", "sqlite:///aee_dev.db")
-    # Some hosts still hand out "postgres://", which SQLAlchemy no longer accepts.
-    if url.startswith("postgres://"):
-        url = url.replace("postgres://", "postgresql://", 1)
+    # Railway gives "postgresql://..." (or the older "postgres://"). Name the
+    # psycopg2 driver explicitly, since newer SQLAlchemy defaults to a different one.
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            url = "postgresql+psycopg2://" + url[len(prefix):]
     return url
 
 
