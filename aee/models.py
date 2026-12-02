@@ -51,6 +51,23 @@ class Mastery(db.Model):
     updated_at = db.Column(db.DateTime(timezone=True), default=_now, onupdate=_now)
 
 
+class GeneratedQuestion(db.Model):
+    """A multiple-choice question the AI wrote, saved so it can be reused and reviewed.
+
+    Used for AP subjects that don't have hand-written questions yet.
+    """
+    __tablename__ = "v3_generated_questions"
+
+    id = db.Column(db.Integer, primary_key=True)
+    subject = db.Column(db.String(64), index=True, nullable=False)
+    skill_id = db.Column(db.String(128), index=True, nullable=False)
+    prompt = db.Column(db.Text, nullable=False)
+    choices = db.Column(db.JSON, nullable=False)        # ["A) ...", "B) ...", "C) ...", "D) ..."]
+    correct_answer = db.Column(db.String(1), nullable=False)
+    explanation = db.Column(db.Text)
+    created_at = db.Column(db.DateTime(timezone=True), default=_now)
+
+
 class Feedback(db.Model):
     """Anything a student tells us through the feedback button."""
     __tablename__ = "v3_feedback"

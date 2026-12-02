@@ -22,6 +22,9 @@ def create_app(config_class=Config):
     from .routes import bp as main_bp
     app.register_blueprint(main_bp)
 
+    from .ap import bp as ap_bp
+    app.register_blueprint(ap_bp)
+
     @app.errorhandler(404)
     def not_found(_):
         return render_template("message.html", title="Page not found",

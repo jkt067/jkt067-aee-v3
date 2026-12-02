@@ -1,0 +1,468 @@
+{
+ "STEM": [
+  {
+   "id": "ap_calculus_ab",
+   "name": "AP Calculus AB",
+   "description": "Limits, derivatives, integrals, and applications of differentiation and integration.",
+   "skill_domains": [
+    "function_reasoning",
+    "rate_interpretation",
+    "accumulation_modeling",
+    "graph_equation_translation"
+   ],
+   "tutor_style": "Asks what a derivative or integral MEANS before computing it."
+  },
+  {
+   "id": "ap_calculus_bc",
+   "name": "AP Calculus BC",
+   "description": "All AB topics plus series, parametric/polar functions, and advanced integration techniques.",
+   "skill_domains": [
+    "series_convergence",
+    "parametric_reasoning",
+    "polar_analysis",
+    "advanced_integration"
+   ],
+   "tutor_style": "Demands convergence justification before any series manipulation."
+  },
+  {
+   "id": "ap_statistics",
+   "name": "AP Statistics",
+   "description": "Exploring data, sampling, probability, and statistical inference.",
+   "skill_domains": [
+    "probabilistic_intuition",
+    "distribution_reasoning",
+    "causal_logic",
+    "experimental_design"
+   ],
+   "tutor_style": "Asks what assumptions are being made before any test."
+  },
+  {
+   "id": "ap_physics_1",
+   "name": "AP Physics 1",
+   "description": "Algebra-based physics: mechanics, waves, and introductory electricity.",
+   "skill_domains": [
+    "system_modeling",
+    "free_body_analysis",
+    "conservation_logic",
+    "dimensional_reasoning"
+   ],
+   "tutor_style": "Asks what forces exist and what principle governs the system before any equation."
+  },
+  {
+   "id": "ap_physics_2",
+   "name": "AP Physics 2",
+   "description": "Algebra-based physics: fluids, thermodynamics, electricity, magnetism, optics, and modern physics.",
+   "skill_domains": [
+    "field_reasoning",
+    "thermodynamic_modeling",
+    "wave_optics",
+    "quantum_concepts"
+   ],
+   "tutor_style": "Qualitative reasoning before quantitative analysis."
+  },
+  {
+   "id": "ap_physics_c_mech",
+   "name": "AP Physics C: Mechanics",
+   "description": "Calculus-based mechanics: kinematics, dynamics, energy, momentum, rotation, oscillations.",
+   "skill_domains": [
+    "calculus_mechanics",
+    "rotational_dynamics",
+    "energy_methods",
+    "oscillation_analysis"
+   ],
+   "tutor_style": "Asks why an integral represents work, not just to compute it."
+  },
+  {
+   "id": "ap_physics_c_em",
+   "name": "AP Physics C: E&M",
+   "description": "Calculus-based electricity and magnetism: electrostatics, circuits, magnetism, induction.",
+   "skill_domains": [
+    "field_calculations",
+    "law_application",
+    "circuit_analysis",
+    "electromagnetic_induction"
+   ],
+   "tutor_style": "Asks for the symmetry argument before applying Gauss's law."
+  },
+  {
+   "id": "ap_chemistry",
+   "name": "AP Chemistry",
+   "description": "Atomic structure, bonding, reactions, kinetics, thermodynamics, equilibrium, acids/bases.",
+   "skill_domains": [
+    "molecular_reasoning",
+    "reaction_logic",
+    "energy_modeling",
+    "equilibrium_intuition"
+   ],
+   "tutor_style": "Asks WHY a reaction proceeds at the molecular level."
+  },
+  {
+   "id": "ap_biology",
+   "name": "AP Biology",
+   "description": "Evolution, cellular processes, genetics, ecology, and biological systems.",
+   "skill_domains": [
+    "system_biology",
+    "feedback_loops",
+    "experimental_design",
+    "evolution_reasoning"
+   ],
+   "tutor_style": "Asks what mechanism causes an outcome and how the system changes if something shifts."
+  },
+  {
+   "id": "ap_environmental_science",
+   "name": "AP Environmental Science",
+   "description": "Earth systems, ecosystems, populations, resources, pollution, and sustainability.",
+   "skill_domains": [
+    "systems_ecology",
+    "data_interpretation",
+    "policy_analysis",
+    "sustainability_reasoning"
+   ],
+   "tutor_style": "Connects human activity to environmental impact and trade-offs."
+  },
+  {
+   "id": "ap_computer_science_a",
+   "name": "AP Computer Science A",
+   "description": "Object-oriented programming in Java: classes, inheritance, arrays, algorithms.",
+   "skill_domains": [
+    "algorithmic_thinking",
+    "abstraction",
+    "program_architecture",
+    "debugging"
+   ],
+   "tutor_style": "Code tracing before coding: what does this code do step by step?"
+  },
+  {
+   "id": "ap_computer_science_principles",
+   "name": "AP CS Principles",
+   "description": "Computing fundamentals: abstraction, algorithms, data, internet, and societal impact.",
+   "skill_domains": [
+    "computational_thinking",
+    "data_analysis",
+    "algorithm_design",
+    "impact_analysis"
+   ],
+   "tutor_style": "Focuses on why and how rather than syntax."
+  }
+ ],
+ "Social Sciences": [
+  {
+   "id": "ap_psychology",
+   "name": "AP Psychology",
+   "description": "Biological bases, sensation, learning, cognition, development, personality, disorders, and treatment.",
+   "skill_domains": [
+    "theory_application",
+    "experiment_interpretation",
+    "case_analysis",
+    "research_methods"
+   ],
+   "tutor_style": "Scenario-based: how would this theory explain X?"
+  },
+  {
+   "id": "ap_economics_micro",
+   "name": "AP Microeconomics",
+   "description": "Supply/demand, market structures, factor markets, market failure, and government policy.",
+   "skill_domains": [
+    "incentive_modeling",
+    "market_analysis",
+    "policy_consequences",
+    "graph_interpretation"
+   ],
+   "tutor_style": "Who benefits, who loses? Draw before solving."
+  },
+  {
+   "id": "ap_economics_macro",
+   "name": "AP Macroeconomics",
+   "description": "National income, price determination, fiscal/monetary policy, and international economics.",
+   "skill_domains": [
+    "aggregate_modeling",
+    "policy_tradeoffs",
+    "international_economics",
+    "fiscal_monetary_analysis"
+   ],
+   "tutor_style": "Short run vs long run effects of a policy."
+  },
+  {
+   "id": "ap_us_government",
+   "name": "AP US Government",
+   "description": "Constitutional foundations, civil liberties, political participation, and public policy.",
+   "skill_domains": [
+    "constitutional_analysis",
+    "case_law_reasoning",
+    "institutional_dynamics",
+    "policy_analysis"
+   ],
+   "tutor_style": "Which constitutional principle applies here and why?"
+  },
+  {
+   "id": "ap_comparative_government",
+   "name": "AP Comparative Government",
+   "description": "Comparing political systems, institutions, and policies across six countries.",
+   "skill_domains": [
+    "comparative_analysis",
+    "institutional_comparison",
+    "political_development",
+    "policy_evaluation"
+   ],
+   "tutor_style": "How does this institution work differently across countries, and why?"
+  },
+  {
+   "id": "ap_human_geography",
+   "name": "AP Human Geography",
+   "description": "Population, cultural patterns, political organization, agriculture, urbanization, and industry.",
+   "skill_domains": [
+    "spatial_reasoning",
+    "pattern_analysis",
+    "cultural_diffusion",
+    "urbanization_models"
+   ],
+   "tutor_style": "Why is this pattern distributed this way?"
+  },
+  {
+   "id": "ap_world_history",
+   "name": "AP World History",
+   "description": "Global historical developments from c. 1200 CE to present.",
+   "skill_domains": [
+    "historical_causation",
+    "comparison",
+    "continuity_change",
+    "evidence_synthesis"
+   ],
+   "tutor_style": "What caused this change?"
+  },
+  {
+   "id": "ap_us_history",
+   "name": "AP US History",
+   "description": "American history from pre-Columbian era to present.",
+   "skill_domains": [
+    "document_analysis",
+    "historical_argumentation",
+    "periodization",
+    "causal_reasoning"
+   ],
+   "tutor_style": "What evidence supports the claim, and what counterarguments exist?"
+  },
+  {
+   "id": "ap_european_history",
+   "name": "AP European History",
+   "description": "European history from 1450 to present.",
+   "skill_domains": [
+    "intellectual_history",
+    "revolution_analysis",
+    "comparative_politics",
+    "cultural_movements"
+   ],
+   "tutor_style": "How did ideas reshape politics and society?"
+  }
+ ],
+ "Language & Humanities": [
+  {
+   "id": "ap_english_language",
+   "name": "AP English Language",
+   "description": "Rhetorical analysis, argumentation, synthesis, and persuasive writing.",
+   "skill_domains": [
+    "rhetorical_analysis",
+    "persuasive_logic",
+    "argument_architecture",
+    "synthesis"
+   ],
+   "tutor_style": "What is the author's strategy and why does it work?"
+  },
+  {
+   "id": "ap_english_literature",
+   "name": "AP English Literature",
+   "description": "Literary analysis, close reading, thematic interpretation, and argumentation.",
+   "skill_domains": [
+    "literary_analysis",
+    "theme_synthesis",
+    "close_reading",
+    "evidence_argumentation"
+   ],
+   "tutor_style": "What specific passage supports your interpretation?"
+  },
+  {
+   "id": "ap_seminar",
+   "name": "AP Seminar",
+   "description": "Research methods, evidence evaluation, argumentation, and academic writing.",
+   "skill_domains": [
+    "research_methodology",
+    "evidence_credibility",
+    "multi_source_synthesis",
+    "academic_writing"
+   ],
+   "tutor_style": "Is this evidence sufficient? What are its limits?"
+  },
+  {
+   "id": "ap_research",
+   "name": "AP Research",
+   "description": "Independent research: design, conduct, and present an academic study.",
+   "skill_domains": [
+    "research_design",
+    "methodology",
+    "data_analysis",
+    "academic_presentation"
+   ],
+   "tutor_style": "What gap in knowledge does the research address?"
+  }
+ ],
+ "World Languages": [
+  {
+   "id": "ap_spanish_language",
+   "name": "AP Spanish Language",
+   "description": "Communication in Spanish.",
+   "skill_domains": [
+    "semantic_intuition",
+    "cultural_inference",
+    "context_reasoning",
+    "presentational_writing"
+   ],
+   "tutor_style": "Reason in the target language."
+  },
+  {
+   "id": "ap_spanish_literature",
+   "name": "AP Spanish Literature",
+   "description": "Literary analysis of works from the Spanish-speaking world.",
+   "skill_domains": [
+    "literary_analysis_spanish",
+    "cultural_context",
+    "thematic_interpretation",
+    "comparative_literature"
+   ],
+   "tutor_style": "Connect literary technique to cultural context."
+  },
+  {
+   "id": "ap_french_language",
+   "name": "AP French Language",
+   "description": "Communication in French.",
+   "skill_domains": [
+    "semantic_intuition",
+    "cultural_inference",
+    "context_reasoning",
+    "presentational_writing"
+   ],
+   "tutor_style": "Reason in the target language."
+  },
+  {
+   "id": "ap_german_language",
+   "name": "AP German Language",
+   "description": "Communication in German.",
+   "skill_domains": [
+    "semantic_intuition",
+    "cultural_inference",
+    "grammatical_precision",
+    "presentational_skills"
+   ],
+   "tutor_style": "Reason in the target language."
+  },
+  {
+   "id": "ap_chinese_language",
+   "name": "AP Chinese Language",
+   "description": "Communication in Mandarin Chinese.",
+   "skill_domains": [
+    "character_mastery",
+    "tonal_precision",
+    "cultural_communication",
+    "presentational_skills"
+   ],
+   "tutor_style": "Reason in the target language."
+  },
+  {
+   "id": "ap_japanese_language",
+   "name": "AP Japanese Language",
+   "description": "Communication in Japanese.",
+   "skill_domains": [
+    "script_mastery",
+    "politeness_levels",
+    "cultural_communication",
+    "presentational_skills"
+   ],
+   "tutor_style": "Choose the right register."
+  },
+  {
+   "id": "ap_italian_language",
+   "name": "AP Italian Language",
+   "description": "Communication in Italian.",
+   "skill_domains": [
+    "semantic_intuition",
+    "cultural_inference",
+    "grammatical_precision",
+    "presentational_skills"
+   ],
+   "tutor_style": "Reason in the target language."
+  },
+  {
+   "id": "ap_latin",
+   "name": "AP Latin",
+   "description": "Reading and analyzing Vergil's Aeneid and Caesar's Gallic War.",
+   "skill_domains": [
+    "translation_accuracy",
+    "literary_analysis",
+    "grammatical_mastery",
+    "historical_context"
+   ],
+   "tutor_style": "Parse the grammar before translating."
+  }
+ ],
+ "Arts": [
+  {
+   "id": "ap_music_theory",
+   "name": "AP Music Theory",
+   "description": "Fundamentals, harmony, melody, rhythm, form, and aural skills.",
+   "skill_domains": [
+    "harmonic_analysis",
+    "voice_leading",
+    "compositional_reasoning",
+    "aural_skills"
+   ],
+   "tutor_style": "Why does this progression work?"
+  },
+  {
+   "id": "ap_art_history",
+   "name": "AP Art History",
+   "description": "Global art from prehistory to present.",
+   "skill_domains": [
+    "aesthetic_reasoning",
+    "structural_critique",
+    "historical_context",
+    "intent_analysis"
+   ],
+   "tutor_style": "How does the historical moment shape the work's meaning?"
+  },
+  {
+   "id": "ap_studio_art_drawing",
+   "name": "AP Studio Art: Drawing",
+   "description": "Portfolio-based drawing and artistic investigation.",
+   "skill_domains": [
+    "technique_analysis",
+    "creative_reasoning",
+    "portfolio_development",
+    "artistic_investigation"
+   ],
+   "tutor_style": "What artistic choice drives this piece?"
+  },
+  {
+   "id": "ap_studio_art_2d",
+   "name": "AP Studio Art: 2D Design",
+   "description": "Portfolio-based 2D design and investigation.",
+   "skill_domains": [
+    "design_principles",
+    "composition_reasoning",
+    "visual_communication",
+    "creative_process"
+   ],
+   "tutor_style": "Explain the design decisions and their effect."
+  },
+  {
+   "id": "ap_studio_art_3d",
+   "name": "AP Studio Art: 3D Design",
+   "description": "Portfolio-based 3D design and investigation.",
+   "skill_domains": [
+    "spatial_reasoning",
+    "material_analysis",
+    "sculptural_concepts",
+    "creative_process"
+   ],
+   "tutor_style": "Consider form, space and material."
+  }
+ ]
+}
