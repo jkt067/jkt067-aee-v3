@@ -1,0 +1,62 @@
+"""Database tables.
+
+Every table name starts with "v3_" so v3 can share the same Postgres database
+as the old site without touching any of its tables.
+"""
+from datetime import datetime, timezone
+
+from flask_login import UserMixin
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+
+def _now():
+    return datetime.now(timezone.utc)
+
+
+class User(db.Model, UserMixin):
+    """One row per student. The id is Google's permanent account id ("sub")."""
+    __tablename__ = "v3_users"
+
+    id = db.Column(db.String(64), primary_key=True)
+    email = db.Column(db.String(255), unique=True, index=True)
+    name = db.Column(db.String(255))
+    picture = db.Column(db.String(1024))
+    created_at = db.Column(db.DateTime(timezone=True), default=_now)
+    last_login_at = db.Column(db.DateTime(timezone=True), default=_now)
+
+
+class Attempt(db.Model):
+    """One answer a student gave. This is the raw evidence BKT learns from."""
+    __tablename__ = "v3_attempts"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.String(64), db.ForeignKey("v3_users.id"), index=True, nullable=False)
+    module = db.Column(db.String(32), nullable=False)    # "ap", "olympiad" or "tutor"
+    skill_id = db.Column(db.String(128), nullable=False)  # e.g. "ap_bio.unit3.cell_respiration"
+    item_id = db.Column(db.String(128))                   # which question
+    correct = db.Column(db.Boolean, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=_now)
+
+
+class Mastery(db.Model):
+    """BKT's current estimate: the probability this student knows this skill."""
+    __tablename__ = "v3_mastery"
+
+    user_id = db.Column(db.String(64), db.ForeignKey("v3_users.id"), primary_key=True)
+    skill_id = db.Column(db.String(128), primary_key=True)
+    p_known = db.Column(db.Float, nullable=False)
+    attempts = db.Column(db.Integer, nullable=False, default=0)
+    updated_at = db.Column(db.DateTime(timezone=True), default=_now, onupdate=_now)
+
+
+class Feedback(db.Model):
+    """Anything a student tells us through the feedback button."""
+    __tablename__ = "v3_feedback"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.String(64), db.ForeignKey("v3_users.id"))
+    page = db.Column(db.String(255))
+    message = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=_now)

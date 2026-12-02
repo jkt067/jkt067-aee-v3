@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Free tutoring that adapts to you</h1>
+  <p>Learn by answering questions, not by being handed answers. AI Equity Engine tracks which skills you've mastered and focuses your practice on the ones you haven't.</p>
+  <a class="button big" href="{{ url_for('auth.login') }}">Sign in with Google</a>
+</section>
+<section class="modules">
+  <div class="card"><h2>Socratic tutor</h2><p>Upload notes or a reading and learn it through guided questions.</p></div>
+  <div class="card"><h2>AP practice</h2><p>Practice problems across AP subjects, with mastery tracking.</p></div>
+  <div class="card"><h2>Olympiad prep</h2><p>Competition problems with step-by-step hints when you're stuck.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+"""Builds the Flask app. Everything starts here."""
+from flask import Flask, render_template
+from werkzeug.middleware.proxy_fix import ProxyFix
+
+from .config import Config
+from .models import db
+
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+
+    # Railway sits in front of the app as a proxy; this makes Flask see the real
+    # https:// address, which Google sign-in needs for its redirect URL.
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+
+    db.init_app(app)
+
+    from .auth import init_auth
+    init_auth(app)
+
+    from .routes import bp as main_bp
+    app.register_blueprint(main_bp)
+
+    @app.errorhandler(404)
+    def not_found(_):
+        return render_template("message.html", title="Page not found",
+                               text="That page doesn't exist."), 404
+
+    @app.errorhandler(500)
+    def server_error(_):
+        db.session.rollback()  # never leave a broken transaction behind
+        return render_template("message.html", title="Something broke",
+                               text="That's on us. Please try again in a minute."), 500
+
+    with app.app_context():
+        db.create_all()  # creates the v3_ tables if they don't exist yet
+
+    return app

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI Equity Engine{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ url_for('main.index') }}">AI Equity Engine</a>
+    <nav>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('auth.logout') }}">Sign out</a>
+      {% else %}
+        <a class="button" href="{{ url_for('auth.login') }}">Sign in with Google</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  {% if current_user.is_authenticated %}
+  <details class="feedback">
+    <summary>Feedback</summary>
+    <form method="post" action="{{ url_for('main.feedback') }}">
+      <textarea name="message" rows="3" placeholder="What's broken or confusing?" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </details>
+  {% endif %}
+</body>
+</html>
