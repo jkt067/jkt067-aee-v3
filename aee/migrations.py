@@ -10,6 +10,8 @@ ADD_COLUMNS = [
     ("v3_users", "help_language", "VARCHAR(32) DEFAULT 'English'"),
     ("v3_tutor_sessions", "share_token", "VARCHAR(32)"),
     ("v3_tutor_sessions", "shared_from", "INTEGER"),
+    ("v3_generated_questions", "why_wrong", "JSON"),
+    ("v3_generated_questions", "verified", "BOOLEAN DEFAULT FALSE"),
 ]
 
 

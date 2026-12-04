@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% from "macros.html" import meter %}
+{% from "macros_q.html" import why_not %}
 {% block title %}{{ subject.name }} · AI Equity Engine{% endblock %}
 {% block content %}
 <p class="crumbs"><a href="{{ url_for('ap.subjects_page') }}">AP practice</a> / {{ subject.name }}</p>
 <div class="sheet">
   <p class="verdict {{ 'correct' if correct else 'incorrect' }}">{% if correct %}Correct{% else %}Not quite{% endif %}</p>
-  {% if not correct %}<p class="muted">The answer is {{ q.correct_answer }}.</p>{% endif %}
+  {% if not correct %}{{ why_not(q, choice) }}{% endif %}
   <p class="prompt">{{ q.prompt }}</p>
   {% for c in q.choices %}
   <div class="choice {% if c[0] == q.correct_answer %}right{% elif c[0] == choice %}wrong{% endif %}"><span>{{ c }}</span></div>

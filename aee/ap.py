@@ -19,7 +19,7 @@ from pathlib import Path
 from flask import Blueprint, abort, render_template, request
 from flask_login import current_user, login_required
 
-from . import bkt
+from . import bkt, questions
 from .governance import review
 from .ai import AIUnavailable, ask_json
 from .mastery import get_p_known, record_attempt, recently_seen_items
@@ -81,36 +81,44 @@ def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None
     skill_id, skill_name = pick_skill(user_id, subject_id, prefer_skill)
     recent = set(recently_seen_items(user_id, "ap"))
 
-    if bank().get(subject_id):
-        pool = [p for p in bank()[subject_id] if p["skill_id"] == skill_id]
-        fresh = [p for p in pool if p["id"] not in recent] or pool
-        p = random.choice(fresh)
+    last = recently_seen_items(user_id, "ap", limit=1)
+    pool = [p for p in bank().get(subject_id, []) if p["skill_id"] == skill_id]
+    fresh_bank = [p for p in pool if p["id"] not in recent]
+    if fresh_bank:
+        p = random.choice(fresh_bank)
         return {"item_id": p["id"], "skill_id": skill_id, "skill_name": skill_name,
                 "prompt": p["prompt"], "choices": p["choices"]}
 
-    saved = GeneratedQuestion.query.filter_by(subject=subject_id, skill_id=skill_id).all()
+    # Hand-written questions for this unit are used up (or there are none): use checked AI questions.
+    saved = GeneratedQuestion.query.filter_by(subject=subject_id, skill_id=skill_id, verified=True).all()
     fresh = [q for q in saved if f"gen{q.id}" not in recent]
-    q = random.choice(fresh) if fresh else generate_question(subject_id, skill_id, skill_name)
+    try:
+        q = random.choice(fresh) if fresh else generate_question(subject_id, skill_id, skill_name)
+    except AIUnavailable:
+        # Last resort: repeat the hand-written question seen longest ago, never the one just answered.
+        older = [p for p in pool if p["id"] not in last] or pool
+        if not older:
+            raise
+        seen_order = {item: i for i, item in enumerate(recently_seen_items(user_id, "ap", limit=200))}
+        p = max(older, key=lambda p: seen_order.get(p["id"], 10**6))
+        return {"item_id": p["id"], "skill_id": skill_id, "skill_name": skill_name,
+                "prompt": p["prompt"], "choices": p["choices"]}
     return {"item_id": f"gen{q.id}", "skill_id": skill_id, "skill_name": skill_name,
             "prompt": q.prompt, "choices": q.choices}
 
 
 GENERATOR_SYSTEM = (
-    "You write accurate AP-level multiple-choice practice questions. "
-    "Return only a JSON object with keys: prompt (string), choices (exactly 4 strings "
-    "starting 'A) ', 'B) ', 'C) ', 'D) '), correct_answer (one letter A-D), and "
-    "explanation (2-4 sentences on why the answer is right and the most tempting wrong "
-    "choice is wrong). Exactly one choice must be correct. Test understanding, not trivia."
+    "You write accurate AP-level multiple-choice practice questions in the style of the real AP exam. "
+    "Test understanding and reasoning, not trivia."
 )
 
 
 def generate_question(subject_id: str, skill_id: str, skill_name: str) -> GeneratedQuestion:
     subject = subjects()[subject_id]
-    data = ask_json(GENERATOR_SYSTEM,
-                    f"Subject: {subject['name']} ({subject['description']})\n"
-                    f"Skill: {skill_name}\nStyle: {subject['tutor_style']}\n"
-                    "Write one medium-difficulty question.")
-    question = validate_generated(data)
+    question = questions.write(GENERATOR_SYSTEM,
+                               f"Subject: {subject['name']} ({subject['description']})\n"
+                               f"Skill: {skill_name}\nStyle: {subject.get('tutor_style', '')}\n"
+                               "Write one medium-difficulty question.", where="ap_generated")
     q = GeneratedQuestion(subject=subject_id, skill_id=skill_id, **question)
     db.session.add(q)
     db.session.commit()
@@ -138,7 +146,8 @@ def lookup(item_id: str) -> dict | None:
         q = db.session.get(GeneratedQuestion, int(item_id[3:]))
         if q:
             return {"skill_id": q.skill_id, "prompt": q.prompt, "choices": q.choices,
-                    "correct_answer": q.correct_answer, "explanation": q.explanation}
+                    "correct_answer": q.correct_answer, "explanation": q.explanation,
+                    "why_wrong": q.why_wrong or {}}
         return None
     for problems in bank().values():
         for p in problems:

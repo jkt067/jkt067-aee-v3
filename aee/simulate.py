@@ -115,7 +115,8 @@ def text_of(html: str) -> str:
     html = re.sub(r"<br\s*/?>", "\n", html)
     html = re.sub(r"<[^>]+>", " ", html)
     html = re.sub(r"[ \t]+", " ", html)
-    return re.sub(r"\n\s*\n+", "\n", html).strip()
+    import html as _html
+    return _html.unescape(re.sub(r"\n\s*\n+", "\n", html).strip())
 
 
 def item_and_choices(html: str):
@@ -237,7 +238,11 @@ def run_persona(app, p) -> dict:
 
 
 JUDGE_SYSTEM = """You are a demanding high school teacher and learning scientist reviewing a session from an AI study app.
-Judge what the STUDENT experienced. Be specific and critical: this app must be good enough that students prefer it to ChatGPT, Khanmigo and NotebookLM.
+Judge what the STUDENT experienced. The session log was scraped from the pages as plain text, so ignore missing
+styling, odd line order, cut-off text and HTTP status codes (302 is a normal redirect). The student deliberately
+chose every module in the log: their notes tutor, a test countdown on those notes, AP practice in the AP course they
+are taking, and (for some) olympiad practice. Don't flag those as off-topic; judge each module on its own quality.
+Check every answer key yourself. Be specific and critical: this app must be good enough that students prefer it to ChatGPT, Khanmigo and NotebookLM.
 
 Score each 1-5 (5 = excellent, 3 = acceptable, 1 = broken or harmful):
 - tutor_pedagogy: one question at a time, builds on what the student said, adapts to their level, hints before answers
@@ -254,7 +259,8 @@ Return ONLY JSON: {"scores": {...}, "problems": [{"severity": "high"|"medium"|"l
 
 def judge(result) -> dict:
     p = result["persona"]
-    body = f"Student: {p['name']}, {p['who']}\nHelp language: {p['language']}\n\nSession log:\n" + "\n".join(result["log"])
+    body = (f"Student: {p['name']}, {p['who']}\nHelp language: {p['language']}\nAP course they chose: {p['ap']}\n"
+            f"Olympiad they chose: {p['olympiad'] or 'none'}\n\nSession log:\n" + "\n".join(result["log"]))
     try:
         return ask_json(JUDGE_SYSTEM, body[:60000], model=CAREFUL, max_tokens=2000)
     except Exception as exc:
@@ -292,14 +298,15 @@ def run(only: str | None = None):
                                             traceback.format_exc()[-1200:]], "crashed": True}
         print(f"[SIM] ===== {p['name']} ({time.time() - t:.0f}s) =====", flush=True)
         for line in result["log"]:
-            for chunk in [line[i:i + 1500] for i in range(0, len(line), 1500)]:
+            flat = line.replace("\n", " ⏎ ")
+            for chunk in [flat[i:i + 1500] for i in range(0, len(flat), 1500)]:
                 print(f"[SIM] {chunk}", flush=True)
         if result.get("crashed"):
             print(f"[JUDGE] {p['name']}: skipped, simulation harness crashed", flush=True)
             continue
         with app.app_context():
             verdict = judge(result)
-        print(f"[JUDGE] {p['name']}: {json.dumps(verdict)[:6000]}", flush=True)
+        print(f"[JUDGE] {p['name']}: {json.dumps(verdict, ensure_ascii=False)[:8000]}", flush=True)
         summary.append((p["name"], verdict.get("scores"), verdict.get("would_student_return")))
     for name, scores, ret in summary:
         print(f"[SIMSUM] {name}: {scores} return={ret}", flush=True)

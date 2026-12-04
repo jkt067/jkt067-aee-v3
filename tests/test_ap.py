@@ -62,7 +62,8 @@ def test_ai_subject_uses_saved_question_without_calling_ai(app, client, monkeypa
     monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None: ("ap_biology.feedback_loops", "Feedback loops"))
     db.session.add(GeneratedQuestion(subject="ap_biology", skill_id="ap_biology.feedback_loops",
                                      prompt="Which describes negative feedback in body temperature?",
-                                     choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="B"))
+                                     choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="B",
+                                     verified=True))
     db.session.commit()
     monkeypatch.setattr(ap, "generate_question", lambda *a: pytest.fail("should reuse saved question"))
     q = ap.next_question(user.id, "ap_biology")

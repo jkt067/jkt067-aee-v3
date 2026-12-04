@@ -12,7 +12,7 @@ from flask_login import current_user, login_required
 from . import ap, bkt, practice
 from .ai import AIUnavailable
 from .mastery import get_p_known, record_attempt
-from .models import Test, TutorSession, db
+from .models import Mastery, Test, TutorSession, db
 
 bp = Blueprint("study", __name__)
 
@@ -81,17 +81,29 @@ def new_test():
 def test_page(test_id):
     t = own_test(test_id)
     skills = test_skills(t)
+    tried = {m.skill_id for m in Mastery.query.filter_by(user_id=current_user.id).all() if m.attempts}
     ideas = []
     for sid in skills:
         label = practice.skill_label(sid)
         if label:
-            ideas.append({"name": label[0], "where": label[1], "p": get_p_known(current_user.id, sid)})
+            p = get_p_known(current_user.id, sid)
+            status = ("Not started" if sid not in tried else "Solid" if p >= bkt.MASTERY_THRESHOLD
+                      else "Getting there" if p >= 0.6 else "Needs work")
+            ideas.append({"name": label[0], "where": label[1], "p": p, "status": status})
     ideas.sort(key=lambda i: i["p"])
     days = (t.date - date.today()).days
     ready = practice.readiness(current_user.id, skills)
-    strong = sum(1 for i in ideas if i["p"] >= bkt.MASTERY_THRESHOLD)
-    return render_template("study/test.html", t=t, ideas=ideas, days=days, ready=ready, strong=strong,
-                           sessions_left=max(days, 0) + 1)
+    counts = {s: sum(1 for i in ideas if i["status"] == s) for s in ("Solid", "Getting there", "Needs work", "Not started")}
+    sessions_left = max(days, 0) + 1
+    if counts["Not started"] == len(ideas):
+        status_line = ("You haven't practiced any of these yet, which is where everyone starts. "
+                       "Today's session begins with the ideas that matter most.")
+    else:
+        parts = [f"{n} {s.lower()}" for s, n in counts.items() if n]
+        status_line = ", ".join(parts) + (f". {sessions_left} short session{'s' if sessions_left != 1 else ''} "
+                                         "between now and the test is enough to work through the rest.")
+    return render_template("study/test.html", t=t, ideas=ideas, days=days, ready=ready,
+                           status_line=status_line, sessions_left=sessions_left)
 
 
 @bp.route("/tests/<int:test_id>/delete", methods=["POST"])

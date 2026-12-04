@@ -247,3 +247,8 @@ input:focus, select:focus { border-color: var(--ink); outline: none; box-shadow:
 }
 .copy { font: .85rem var(--body); color: var(--ink); padding: 8px 10px; border: 1.5px solid var(--rule); border-radius: var(--radius-sm); background: var(--paper); width: 100%; }
 .linkish.small, .small.linkish { font-size: .85rem; }
+
+/* Wrong answer: name the mistake behind the pick */
+.why-not { border-left: 4px solid var(--hl-deep); background: #FFFBEA; padding: 10px 14px; margin: 8px 0 14px; border-radius: 0 8px 8px 0; }
+.why-not p { margin: 0 0 4px; }
+.why-not p:last-child { margin-bottom: 0; }

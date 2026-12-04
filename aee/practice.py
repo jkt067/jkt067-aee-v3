@@ -16,7 +16,7 @@ student's own material, checked, and saved so they're reused.
 import random
 from datetime import datetime, timezone
 
-from . import ap, bkt
+from . import ap, bkt, questions
 from .ai import AIUnavailable, ask_json
 from .governance import review
 from .mastery import get_p_known, recently_seen_items
@@ -74,11 +74,9 @@ def plan(user_id: str, skill_ids: list[str] | None = None, size: int = DAILY_SIZ
 
 
 QUIZ_SYSTEM = (
-    "You write one multiple-choice question that checks understanding of a single key idea, using "
-    "ONLY the study material given. Return only JSON: {\"prompt\": string, \"choices\": exactly 4 strings "
-    "starting 'A) ', 'B) ', 'C) ', 'D) ', \"correct_answer\": one letter, \"explanation\": 2-3 sentences "
-    "on why the answer is right, based on the material}. Exactly one choice is correct. Ask about "
-    "meaning or application, not word-for-word recall. Avoid 'all of the above'."
+    "You write one multiple-choice question that checks understanding of a single key idea from a "
+    "student's own study material. Stay within what the material teaches, at the same level. Ask about "
+    "meaning or application, not word-for-word recall."
 )
 
 
@@ -86,14 +84,13 @@ def notes_question(s: TutorSession, key: str, avoid: set[str]) -> GeneratedQuest
     """A saved question about one idea from uploaded notes, or a new one written now."""
     skill_id = f"tutor.{s.id}.{key}"
     subject = f"tutor:{s.id}"
-    saved = GeneratedQuestion.query.filter_by(subject=subject, skill_id=skill_id).all()
+    saved = GeneratedQuestion.query.filter_by(subject=subject, skill_id=skill_id, verified=True).all()
     fresh = [q for q in saved if f"gen{q.id}" not in avoid]
     if fresh:
         return random.choice(fresh)
     name = next(c["name"] for c in s.concepts if c["key"] == key)
-    data = ask_json(QUIZ_SYSTEM, f"Key idea: {name}\n\nMaterial:\n{s.source_text[:12000]}", max_tokens=700)
-    q = ap.validate_generated(data)
-    q["explanation"] = review(q["explanation"], where="notes_question")
+    q = questions.write(QUIZ_SYSTEM, f"Key idea: {name}\n\nMaterial:\n{s.source_text[:12000]}",
+                        where="notes_question")
     row = GeneratedQuestion(subject=subject, skill_id=skill_id, **q)
     db.session.add(row)
     db.session.commit()

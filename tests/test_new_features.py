@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import pytest
 from sqlalchemy import create_engine, text
 
-from aee import ap, bkt, practice, tutor
+from aee import ap, bkt, practice, questions, tutor
 from aee.mastery import record_attempt
 from aee.models import (Attempt, GeneratedQuestion, Mastery, Test, TutorMessage, TutorSession, User, db)
 from tests.test_skeleton import app, client, sign_in  # noqa: F401
@@ -32,9 +32,11 @@ def notes(app):
 def fake_quiz(monkeypatch):
     calls = {"n": 0}
     def fake(system, prompt, **k):
+        if system == questions.SOLVER_SYSTEM:
+            return {"answer": QUESTION["correct_answer"], "only_one_correct": True, "clear": True}
         calls["n"] += 1
         return dict(QUESTION)
-    monkeypatch.setattr(practice, "ask_json", fake)
+    monkeypatch.setattr(questions, "ask_json", fake)
     return calls
 
 

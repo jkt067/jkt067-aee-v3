@@ -1,0 +1,83 @@
+"""AI-written questions: checked by an independent solver, with feedback on each wrong choice."""
+import pytest
+
+from aee import questions
+from aee.ai import AIUnavailable
+from tests.test_skeleton import app, client, sign_in  # noqa: F401
+
+GOOD = {"prompt": "N₂O₄ ⇌ 2NO₂ has K = 0.61. With Q = 0.40, which way does it shift?",
+        "choices": ["A) Right, toward NO₂", "B) Left, toward N₂O₄", "C) No shift", "D) It depends on pressure only"],
+        "correct_answer": "A", "explanation": "Q < K, so the forward reaction runs until Q = K.",
+        "why_wrong": {"B": "That's the direction when Q > K.", "C": "Only when Q = K.", "A": "ignored: it's the key"}}
+
+
+def fake(solver_answer, gen=GOOD, log=None):
+    def call(system, prompt, **k):
+        if system == questions.SOLVER_SYSTEM:
+            if log is not None:
+                log.append("solve")
+            return {"answer": solver_answer, "only_one_correct": True, "clear": True}
+        if log is not None:
+            log.append("write")
+        return dict(gen)
+    return call
+
+
+def test_question_passes_when_solver_agrees(monkeypatch):
+    monkeypatch.setattr(questions, "ask_json", fake("A"))
+    q = questions.write("sys", "req", where="test")
+    assert q["verified"] and q["correct_answer"] == "A"
+    assert q["why_wrong"] == {"B": "That's the direction when Q > K.", "C": "Only when Q = K."}
+
+
+def test_wrong_key_is_never_served(monkeypatch):
+    log = []
+    monkeypatch.setattr(questions, "ask_json", fake("B", log=log))
+    with pytest.raises(AIUnavailable):
+        questions.write("sys", "req", where="test", tries=3)
+    assert log.count("write") == 3
+
+
+def test_self_correcting_explanation_rejected(monkeypatch):
+    messy = {**GOOD, "explanation": "ΔH = 2648 − 3450. Wait: that gives −802, so the answer is A."}
+    monkeypatch.setattr(questions, "ask_json", fake("A", gen=messy))
+    with pytest.raises(AIUnavailable):
+        questions.write("sys", "req", where="test")
+
+
+def test_unverified_saved_questions_are_skipped(app, client, monkeypatch):
+    from aee import ap
+    from aee.models import GeneratedQuestion, db
+    user = sign_in(app, client)
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None: ("ap_biology.feedback_loops", "Feedback loops"))
+    db.session.add(GeneratedQuestion(subject="ap_biology", skill_id="ap_biology.feedback_loops", prompt="Old unchecked question here",
+                                     choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="B", verified=False))
+    db.session.commit()
+    monkeypatch.setattr(questions, "ask_json", fake("A"))
+    q = ap.next_question(user.id, "ap_biology")
+    assert q["prompt"] == GOOD["prompt"]
+
+
+def test_wrong_pick_shows_why(app, client, monkeypatch):
+    from aee import ap
+    sign_in(app, client)
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None: ("ap_biology.feedback_loops", "Feedback loops"))
+    monkeypatch.setattr(questions, "ask_json", fake("A"))
+    page = client.get("/ap/ap_biology").get_data(as_text=True)
+    item = page.split('name="item_id" value="')[1].split('"')[0]
+    r = client.post("/ap/ap_biology/answer", data={"item_id": item, "choice": "B"}).get_data(as_text=True)
+    assert "The answer is A" in r and "Why not B: That&#39;s the direction when Q &gt; K." in r
+
+
+def test_bank_question_not_repeated_back_to_back(app, client, monkeypatch):
+    from aee import ap
+    from aee.mastery import record_attempt
+    user = sign_in(app, client)
+    subject = next(s for s, v in ap.bank().items() if v)
+    skill = ap.bank()[subject][0]["skill_id"]
+    pool = [p for p in ap.bank()[subject] if p["skill_id"] == skill]
+    for p in pool:
+        record_attempt(user.id, "ap", skill, p["id"], False)
+    monkeypatch.setattr(questions, "ask_json", fake("A"))
+    q = ap.next_question(user.id, subject, skill)
+    assert q["item_id"].startswith("gen")

@@ -66,6 +66,8 @@ class GeneratedQuestion(db.Model):
     choices = db.Column(db.JSON, nullable=False)        # ["A) ...", "B) ...", "C) ...", "D) ..."]
     correct_answer = db.Column(db.String(1), nullable=False)
     explanation = db.Column(db.Text)
+    why_wrong = db.Column(db.JSON)                      # {"B": "the mistake that leads to B", ...}
+    verified = db.Column(db.Boolean, default=False)     # an independent solver agreed with the key
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
 
 

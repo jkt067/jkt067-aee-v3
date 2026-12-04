@@ -50,6 +50,10 @@ def create_app(config_class=Config):
         from markupsafe import Markup, escape
         safe = str(escape(text))
         safe = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", safe)
+        safe = re.sub(r"(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", safe)
+        safe = re.sub(r"(?m)^#{1,6}\s+", "", safe)          # stray markdown headings
+        safe = re.sub(r"(?m)^\s*[-*]\s+", "• ", safe)        # markdown bullets -> real bullets
+        safe = re.sub(r"\n{3,}", "\n\n", safe)
         return Markup(safe.replace("\n", "<br>"))
 
     @app.after_request
