@@ -1,1452 +1,1617 @@
 {
- "ap_calculus_ab": [
-  {
-   "id": "ap_calc_ab_001",
-   "subject": "ap_calculus_ab",
-   "unit": "Limits and Continuity",
-   "unit_number": 1,
-   "learning_objective": "LIM-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "What is lim(x→3) (x² − 9)/(x − 3)?",
-   "choices": [
-    "A) 0",
-    "B) 3",
-    "C) 6",
-    "D) Does not exist"
-   ],
-   "correct_answer": "C",
-   "expected_approach": "Factor the numerator as a difference of squares and cancel the common factor with the denominator.",
-   "explanation": "Factor: (x² − 9)/(x − 3) = (x − 3)(x + 3)/(x − 3) = x + 3. As x → 3, x + 3 → 6.",
-   "time_estimate_seconds": 60,
-   "topics": [
-    "limits",
-    "factoring",
-    "indeterminate forms"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_002",
-   "subject": "ap_calculus_ab",
-   "unit": "Limits and Continuity",
-   "unit_number": 1,
-   "learning_objective": "LIM-2.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "Let f(x) = { (x² − 1)/(x − 1) for x ≠ 1, k for x = 1 }. For what value of k is f continuous at x = 1?",
-   "choices": [
-    "A) 0",
-    "B) 1",
-    "C) 2",
-    "D) undefined"
-   ],
-   "correct_answer": "C",
-   "expected_approach": "Find the limit as x → 1 by factoring, then set k equal to that limit for continuity.",
-   "explanation": "lim(x→1) (x² − 1)/(x − 1) = lim(x→1) (x − 1)(x + 1)/(x − 1) = lim(x→1) (x + 1) = 2. For continuity, f(1) = k = 2.",
-   "time_estimate_seconds": 90,
-   "topics": [
-    "continuity",
-    "piecewise functions",
-    "limits"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_003",
-   "subject": "ap_calculus_ab",
-   "unit": "Limits and Continuity",
-   "unit_number": 1,
-   "learning_objective": "LIM-1.C",
-   "question_type": "free_response",
-   "difficulty": "medium",
-   "prompt": "A function f is defined for all real numbers. The table below gives values of f for selected values of x:\n\nx:    1.9    1.99    1.999    2.001    2.01    2.1\nf(x): 3.61   3.9601  3.996    4.004    4.0401  4.41\n\n(a) Estimate lim(x→2) f(x). Justify your answer.\n(b) If f(2) = 5, is f continuous at x = 2? Explain why or why not using the definition of continuity.",
-   "correct_answer": "Part (a): The limit is 4, as f(x) approaches 4 from both sides as x approaches 2. Part (b): f is not continuous at x = 2 because f(2) = 5 ≠ 4 = lim(x→2) f(x). Continuity requires f(a) = lim(x→a) f(x).",
-   "expected_approach": "Use the table to observe the trend from both sides, then apply the three-part definition of continuity.",
-   "explanation": "(a) From the left: 3.61, 3.9601, 3.996 → approaching 4. From the right: 4.004, 4.0401, 4.41 → approaching 4. So lim(x→2) f(x) = 4. (b) For continuity at x = 2: (i) f(2) must exist — it does, f(2) = 5. (ii) lim(x→2) f(x) must exist — it does, equals 4. (iii) f(2) must equal the limit — 5 ≠ 4. So f is not continuous at x = 2.",
-   "time_estimate_seconds": 300,
-   "topics": [
-    "limits",
-    "continuity",
-    "definition of continuity"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_004",
-   "subject": "ap_calculus_ab",
-   "unit": "Differentiation: Definition and Fundamental Properties",
-   "unit_number": 2,
-   "learning_objective": "FUN-2.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "If f(x) = 5x³ − 2x² + 7x − 4, what is f′(x)?",
-   "choices": [
-    "A) 15x² − 4x + 7",
-    "B) 15x² − 2x + 7",
-    "C) 5x² − 4x + 7",
-    "D) 15x³ − 4x² + 7x"
-   ],
-   "correct_answer": "A",
-   "expected_approach": "Apply the power rule term by term.",
-   "explanation": "f′(x) = 5·3x² − 2·2x + 7·1 − 0 = 15x² − 4x + 7.",
-   "time_estimate_seconds": 60,
-   "topics": [
-    "power rule",
-    "differentiation",
-    "polynomial"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_005",
-   "subject": "ap_calculus_ab",
-   "unit": "Differentiation: Definition and Fundamental Properties",
-   "unit_number": 2,
-   "learning_objective": "FUN-1.A",
-   "question_type": "free_response",
-   "difficulty": "medium",
-   "prompt": "Use the limit definition of the derivative to find f′(x) for f(x) = √(2x + 1). Show all work.",
-   "correct_answer": "f′(x) = 1/√(2x + 1). Compute lim(h→0) [√(2(x+h)+1) − √(2x+1)]/h by multiplying by the conjugate, simplifying, and evaluating the limit.",
-   "expected_approach": "Apply the limit definition f′(x) = lim(h→0) [f(x+h) − f(x)]/h, rationalize the numerator using the conjugate.",
-   "explanation": "f′(x) = lim(h→0) [√(2x+2h+1) − √(2x+1)]/h. Multiply numerator and denominator by [√(2x+2h+1) + √(2x+1)]: = lim(h→0) [(2x+2h+1) − (2x+1)] / [h(√(2x+2h+1) + √(2x+1))] = lim(h→0) 2h / [h(√(2x+2h+1) + √(2x+1))] = 2 / [2√(2x+1)] = 1/√(2x+1).",
-   "time_estimate_seconds": 360,
-   "topics": [
-    "limit definition of derivative",
-    "rationalization",
-    "radical functions"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_006",
-   "subject": "ap_calculus_ab",
-   "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
-   "unit_number": 3,
-   "learning_objective": "FUN-3.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "If y = sin(3x² + 1), what is dy/dx?",
-   "choices": [
-    "A) cos(3x² + 1)",
-    "B) 6x·cos(3x² + 1)",
-    "C) cos(6x)",
-    "D) 6x·sin(3x² + 1)"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Apply the chain rule with outer function sin(u) and inner function u = 3x² + 1.",
-   "explanation": "Let u = 3x² + 1. dy/dx = cos(u)·du/dx = cos(3x² + 1)·6x = 6x·cos(3x² + 1).",
-   "time_estimate_seconds": 75,
-   "topics": [
-    "chain rule",
-    "trigonometric functions",
-    "composite functions"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_007",
-   "subject": "ap_calculus_ab",
-   "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
-   "unit_number": 3,
-   "learning_objective": "FUN-3.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "Given the equation x²y + y³ = 10:\n(a) Find dy/dx using implicit differentiation.\n(b) Find the slope of the tangent line at the point (1, 2).\n(c) Write the equation of the tangent line at (1, 2).",
-   "correct_answer": "Part (a): dy/dx = −2xy/(x² + 3y²). Part (b): At (1, 2): dy/dx = −4/13. Part (c): y − 2 = −(4/13)(x − 1).",
-   "expected_approach": "Differentiate both sides implicitly with respect to x, solve for dy/dx, then substitute the point to find the slope.",
-   "explanation": "(a) Differentiating: 2xy + x²(dy/dx) + 3y²(dy/dx) = 0. Factor: (x² + 3y²)(dy/dx) = −2xy. So dy/dx = −2xy/(x² + 3y²). (b) At (1, 2): dy/dx = −2(1)(2)/(1 + 12) = −4/13. (c) y − 2 = −(4/13)(x − 1).",
-   "time_estimate_seconds": 420,
-   "topics": [
-    "implicit differentiation",
-    "tangent lines",
-    "product rule"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_008",
-   "subject": "ap_calculus_ab",
-   "unit": "Contextual Applications of Differentiation",
-   "unit_number": 4,
-   "learning_objective": "CHA-3.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "A spherical balloon is being inflated so that its volume increases at a rate of 100 cm³/s. How fast is the radius increasing when the radius is 5 cm? (V = (4/3)πr³)",
-   "choices": [
-    "A) 1/π cm/s",
-    "B) 1/(2π) cm/s",
-    "C) 4/(5π) cm/s",
-    "D) 100/(100π) cm/s"
-   ],
-   "correct_answer": "A",
-   "expected_approach": "Use related rates: differentiate V = (4/3)πr³ with respect to time and solve for dr/dt.",
-   "explanation": "dV/dt = 4πr²(dr/dt). 100 = 4π(25)(dr/dt). dr/dt = 100/(100π) = 1/π cm/s.",
-   "time_estimate_seconds": 120,
-   "topics": [
-    "related rates",
-    "volume",
-    "implicit differentiation"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_009",
-   "subject": "ap_calculus_ab",
-   "unit": "Analytical Applications of Differentiation",
-   "unit_number": 5,
-   "learning_objective": "FUN-3.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "The function f(x) = x³ − 6x² + 9x + 1 has a relative maximum at x = ?",
-   "choices": [
-    "A) 0",
-    "B) 1",
-    "C) 3",
-    "D) 5"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Find f′(x), set it to zero, and use the first or second derivative test.",
-   "explanation": "f′(x) = 3x² − 12x + 9 = 3(x² − 4x + 3) = 3(x − 1)(x − 3). Critical points: x = 1, x = 3. f″(x) = 6x − 12. f″(1) = −6 < 0, so x = 1 is a relative maximum.",
-   "time_estimate_seconds": 120,
-   "topics": [
-    "critical points",
-    "second derivative test",
-    "relative extrema"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_010",
-   "subject": "ap_calculus_ab",
-   "unit": "Analytical Applications of Differentiation",
-   "unit_number": 5,
-   "learning_objective": "CHA-2.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "A farmer has 200 meters of fencing and wants to enclose a rectangular area adjacent to a river (no fencing needed along the river).\n(a) Express the area A as a function of the width x of the rectangle.\n(b) Find the dimensions that maximize the enclosed area.\n(c) What is the maximum area?",
-   "correct_answer": "Part (a): A(x) = x(200 − 2x) = 200x − 2x². Part (b): Width x = 50 m, length = 100 m. Part (c): Maximum area = 5000 m².",
-   "expected_approach": "Set up the constraint equation using 200 m of fencing (two widths + one length), express area in terms of one variable, differentiate and find the critical point.",
-   "explanation": "(a) Let x = width. Fencing: 2x + L = 200, so L = 200 − 2x. A = xL = x(200 − 2x) = 200x − 2x². (b) A′(x) = 200 − 4x = 0 → x = 50. L = 200 − 100 = 100. A″(x) = −4 < 0 confirms maximum. (c) A(50) = 50(100) = 5000 m².",
-   "time_estimate_seconds": 420,
-   "topics": [
-    "optimization",
-    "area",
-    "critical points"
-   ],
-   "bloom_level": "create",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_011",
-   "subject": "ap_calculus_ab",
-   "unit": "Integration and Accumulation of Change",
-   "unit_number": 6,
-   "learning_objective": "CHA-4.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "∫(4x³ − 6x + 2) dx = ?",
-   "choices": [
-    "A) x⁴ − 3x² + 2x + C",
-    "B) 12x² − 6 + C",
-    "C) x⁴ − 6x² + 2x + C",
-    "D) 4x⁴ − 3x² + 2x + C"
-   ],
-   "correct_answer": "A",
-   "expected_approach": "Apply the power rule for antiderivatives term by term.",
-   "explanation": "∫4x³ dx = x⁴, ∫(−6x) dx = −3x², ∫2 dx = 2x. Result: x⁴ − 3x² + 2x + C.",
-   "time_estimate_seconds": 60,
-   "topics": [
-    "antiderivatives",
-    "power rule",
-    "indefinite integrals"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_012",
-   "subject": "ap_calculus_ab",
-   "unit": "Integration and Accumulation of Change",
-   "unit_number": 6,
-   "learning_objective": "CHA-5.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "Using the Fundamental Theorem of Calculus, if F(x) = ∫₁ˣ (t² + 1) dt, what is F′(x)?",
-   "choices": [
-    "A) x² + 1",
-    "B) x³/3 + x",
-    "C) 2x",
-    "D) (x² + 1)²"
-   ],
-   "correct_answer": "A",
-   "expected_approach": "Apply the Fundamental Theorem of Calculus Part 1: d/dx ∫ₐˣ f(t) dt = f(x).",
-   "explanation": "By the FTC Part 1, F′(x) = x² + 1.",
-   "time_estimate_seconds": 45,
-   "topics": [
-    "fundamental theorem of calculus",
-    "definite integrals"
-   ],
-   "bloom_level": "understand",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_013",
-   "subject": "ap_calculus_ab",
-   "unit": "Differential Equations",
-   "unit_number": 7,
-   "learning_objective": "FUN-3.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "Consider the differential equation dy/dx = 2xy.\n(a) Find the general solution using separation of variables.\n(b) Find the particular solution satisfying y(0) = 3.\n(c) Sketch the slope field at the points (0, 1), (1, 1), (−1, 1), and (0, −1).",
-   "correct_answer": "Part (a): y = Aeˣ² where A is an arbitrary constant. Part (b): y = 3eˣ². Part (c): Slopes are 0, 2, −2, and 0 respectively.",
-   "expected_approach": "Separate variables, integrate both sides, solve for y, then apply initial condition.",
-   "explanation": "(a) dy/y = 2x dx. ∫(1/y) dy = ∫2x dx. ln|y| = x² + C₁. y = Aeˣ² where A = ±eᶜ¹. (b) y(0) = 3: 3 = Ae⁰ = A. So y = 3eˣ². (c) dy/dx = 2xy: at (0,1): 0; at (1,1): 2; at (−1,1): −2; at (0,−1): 0.",
-   "time_estimate_seconds": 480,
-   "topics": [
-    "separation of variables",
-    "differential equations",
-    "slope fields"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_014",
-   "subject": "ap_calculus_ab",
-   "unit": "Applications of Integration",
-   "unit_number": 8,
-   "learning_objective": "CHA-5.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "What is the area enclosed between y = x² and y = x from x = 0 to x = 1?",
-   "choices": [
-    "A) 1/6",
-    "B) 1/3",
-    "C) 1/2",
-    "D) 2/3"
-   ],
-   "correct_answer": "A",
-   "expected_approach": "Integrate the difference of the upper and lower functions over the interval.",
-   "explanation": "For 0 ≤ x ≤ 1, x ≥ x². Area = ∫₀¹ (x − x²) dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6.",
-   "time_estimate_seconds": 120,
-   "topics": [
-    "area between curves",
-    "definite integrals"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_ab_015",
-   "subject": "ap_calculus_ab",
-   "unit": "Applications of Integration",
-   "unit_number": 8,
-   "learning_objective": "CHA-5.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "The region R is bounded by y = √x, y = 0, and x = 4.\n(a) Find the area of R.\n(b) Find the volume of the solid generated when R is revolved about the x-axis.\n(c) Find the volume of the solid generated when R is revolved about the y-axis.",
-   "correct_answer": "Part (a): Area = 16/3. Part (b): Volume = 8π (disk method). Part (c): Volume = 128π/5 (shell method).",
-   "expected_approach": "Use integration for area, disk/washer method for part (b), and shell method for part (c).",
-   "explanation": "(a) A = ∫₀⁴ √x dx = ∫₀⁴ x^(1/2) dx = [2x^(3/2)/3]₀⁴ = 2(8)/3 = 16/3. (b) Disk method: V = π∫₀⁴ (√x)² dx = π∫₀⁴ x dx = π[x²/2]₀⁴ = 8π. (c) Shell method: V = 2π∫₀⁴ x·√x dx = 2π∫₀⁴ x^(3/2) dx = 2π[2x^(5/2)/5]₀⁴ = 2π·(2·32/5) = 128π/5.",
-   "time_estimate_seconds": 540,
-   "topics": [
-    "volume of revolution",
-    "disk method",
-    "shell method",
-    "area"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  }
- ],
- "ap_calculus_bc": [
-  {
-   "id": "ap_calc_bc_001",
-   "subject": "ap_calculus_bc",
-   "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
-   "unit_number": 9,
-   "learning_objective": "CHA-6.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "A particle moves along a curve defined by x(t) = t² − 1 and y(t) = 2t + 3. What is dy/dx at t = 2?",
-   "choices": [
-    "A) 1/2",
-    "B) 2/4",
-    "C) 1/4",
-    "D) 2"
-   ],
-   "correct_answer": "A",
-   "expected_approach": "Use dy/dx = (dy/dt)/(dx/dt), compute each derivative and evaluate at t = 2.",
-   "explanation": "dx/dt = 2t, dy/dt = 2. dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t. At t = 2: dy/dx = 1/2.",
-   "time_estimate_seconds": 90,
-   "topics": [
-    "parametric equations",
-    "derivatives of parametric curves"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_bc_002",
-   "subject": "ap_calculus_bc",
-   "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
-   "unit_number": 9,
-   "learning_objective": "CHA-6.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "A curve is given in polar coordinates by r = 2 + 2cos(θ) (a cardioid).\n(a) Find the area enclosed by the curve.\n(b) Find the slope of the tangent line at θ = π/3.",
-   "correct_answer": "Part (a): Area = 6π. Part (b): The slope involves converting to Cartesian via x = r·cos(θ), y = r·sin(θ), differentiating, and evaluating at θ = π/3.",
-   "expected_approach": "For area, use A = (1/2)∫₀²π r² dθ. For slope, convert to parametric form x(θ) = r(θ)cos(θ), y(θ) = r(θ)sin(θ) and compute dy/dx.",
-   "explanation": "(a) A = (1/2)∫₀²π (2 + 2cos θ)² dθ = (1/2)∫₀²π (4 + 8cos θ + 4cos² θ) dθ. Using cos² θ = (1 + cos 2θ)/2: = (1/2)[4(2π) + 0 + 4·π] = (1/2)(8π + 4π) = 6π. (b) x = (2 + 2cos θ)cos θ, y = (2 + 2cos θ)sin θ. dx/dθ = −2sin θ·cos θ + (2 + 2cos θ)(−sin θ), dy/dθ = −2sin θ·sin θ + (2 + 2cos θ)(cos θ). At θ = π/3: evaluate numerically.",
-   "time_estimate_seconds": 540,
-   "topics": [
-    "polar coordinates",
-    "area in polar",
-    "tangent lines"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_bc_003",
-   "subject": "ap_calculus_bc",
-   "unit": "Infinite Sequences and Series",
-   "unit_number": 10,
-   "learning_objective": "LIM-7.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "Which of the following series converges?",
-   "choices": [
-    "A) Σ(n=1 to ∞) 1/n",
-    "B) Σ(n=1 to ∞) 1/n²",
-    "C) Σ(n=1 to ∞) n/(n+1)",
-    "D) Σ(n=1 to ∞) (−1)ⁿ"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Identify each series type and apply convergence tests.",
-   "explanation": "A) Harmonic series — diverges. B) p-series with p = 2 > 1 — converges. C) Terms → 1 ≠ 0 — diverges by divergence test. D) Terms do not approach 0 — diverges.",
-   "time_estimate_seconds": 75,
-   "topics": [
-    "convergence tests",
-    "p-series",
-    "harmonic series"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_bc_004",
-   "subject": "ap_calculus_bc",
-   "unit": "Infinite Sequences and Series",
-   "unit_number": 10,
-   "learning_objective": "LIM-8.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "What is the interval of convergence for the power series Σ(n=0 to ∞) xⁿ/n!?",
-   "choices": [
-    "A) (−1, 1)",
-    "B) [−1, 1]",
-    "C) (−∞, ∞)",
-    "D) (0, ∞)"
-   ],
-   "correct_answer": "C",
-   "expected_approach": "Apply the ratio test to find the radius of convergence.",
-   "explanation": "Using the ratio test: |a_{n+1}/a_n| = |x|/(n+1) → 0 as n → ∞ for all x. Since the limit is 0 < 1 for all x, the series converges for all real x. This is the Maclaurin series for eˣ. Interval of convergence: (−∞, ∞).",
-   "time_estimate_seconds": 90,
-   "topics": [
-    "power series",
-    "ratio test",
-    "interval of convergence"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_bc_005",
-   "subject": "ap_calculus_bc",
-   "unit": "Infinite Sequences and Series",
-   "unit_number": 10,
-   "learning_objective": "LIM-8.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "Consider the function f(x) = ln(1 + x).\n(a) Write the first four nonzero terms of the Maclaurin series for f(x).\n(b) Determine the radius of convergence.\n(c) Use the series from part (a) to approximate ln(1.5) and bound the error using the alternating series error bound.",
-   "correct_answer": "Part (a): x − x²/2 + x³/3 − x⁴/4. Part (b): R = 1. Part (c): ln(1.5) ≈ 0.5 − 0.125 + 0.0417 − 0.0156 ≈ 0.4010, error < 0.5⁵/5 = 0.00625.",
-   "expected_approach": "Derive the Maclaurin series from the known series for 1/(1+x) by integration, apply ratio test for radius, and use alternating series estimation theorem.",
-   "explanation": "(a) f(x) = ln(1+x) = x − x²/2 + x³/3 − x⁴/4 + ... (b) Ratio test: |a_{n+1}/a_n| = n|x|/(n+1) → |x|. Converges when |x| < 1, so R = 1. (c) At x = 0.5: ln(1.5) ≈ 0.5 − 0.125 + 0.04167 − 0.01563 = 0.4010. Error ≤ |a₅| = (0.5)⁵/5 = 0.00625.",
-   "time_estimate_seconds": 480,
-   "topics": [
-    "Maclaurin series",
-    "Taylor series",
-    "error bounds",
-    "alternating series"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_bc_006",
-   "subject": "ap_calculus_bc",
-   "unit": "Infinite Sequences and Series",
-   "unit_number": 10,
-   "learning_objective": "LIM-7.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "The series Σ(n=1 to ∞) (−1)ⁿ⁺¹ · n/(n² + 1) converges by which test?",
-   "choices": [
-    "A) Ratio test",
-    "B) Alternating series test",
-    "C) Comparison test",
-    "D) Root test"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Verify the conditions of the alternating series test: terms decrease and approach 0.",
-   "explanation": "The series alternates in sign. bₙ = n/(n² + 1). (1) lim(n→∞) bₙ = 0 ✓. (2) bₙ is eventually decreasing (can verify by checking bₙ > b_{n+1} for large n). By the alternating series test, the series converges.",
-   "time_estimate_seconds": 90,
-   "topics": [
-    "alternating series test",
-    "convergence"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_bc_007",
-   "subject": "ap_calculus_bc",
-   "unit": "Integration and Accumulation of Change (BC)",
-   "unit_number": 6,
-   "learning_objective": "CHA-4.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "Evaluate ∫ x·eˣ dx.",
-   "choices": [
-    "A) xeˣ − eˣ + C",
-    "B) x²eˣ/2 + C",
-    "C) eˣ(x + 1) + C",
-    "D) xeˣ + eˣ + C"
-   ],
-   "correct_answer": "A",
-   "expected_approach": "Apply integration by parts with u = x and dv = eˣ dx.",
-   "explanation": "Let u = x, dv = eˣ dx. Then du = dx, v = eˣ. ∫x·eˣ dx = xeˣ − ∫eˣ dx = xeˣ − eˣ + C.",
-   "time_estimate_seconds": 90,
-   "topics": [
-    "integration by parts",
-    "exponential functions"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_bc_008",
-   "subject": "ap_calculus_bc",
-   "unit": "Integration and Accumulation of Change (BC)",
-   "unit_number": 6,
-   "learning_objective": "CHA-4.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "Evaluate ∫ 1/(x² − 4) dx using partial fractions. Show all work.",
-   "correct_answer": "∫ 1/(x² − 4) dx = (1/4)ln|x − 2| − (1/4)ln|x + 2| + C = (1/4)ln|(x − 2)/(x + 2)| + C.",
-   "expected_approach": "Factor the denominator and decompose into partial fractions A/(x−2) + B/(x+2), solve for A and B, then integrate.",
-   "explanation": "x² − 4 = (x − 2)(x + 2). 1/((x−2)(x+2)) = A/(x−2) + B/(x+2). Multiply: 1 = A(x+2) + B(x−2). Set x = 2: 1 = 4A → A = 1/4. Set x = −2: 1 = −4B → B = −1/4. ∫[1/(4(x−2)) − 1/(4(x+2))] dx = (1/4)ln|x−2| − (1/4)ln|x+2| + C.",
-   "time_estimate_seconds": 360,
-   "topics": [
-    "partial fractions",
-    "integration techniques"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_bc_009",
-   "subject": "ap_calculus_bc",
-   "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
-   "unit_number": 9,
-   "learning_objective": "CHA-6.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "A particle moves along a path with position vector r(t) = ⟨cos(2t), sin(2t)⟩. What is the speed of the particle at any time t?",
-   "choices": [
-    "A) 1",
-    "B) 2",
-    "C) 4",
-    "D) 2t"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Find the velocity vector by differentiating the position, then compute its magnitude.",
-   "explanation": "v(t) = r′(t) = ⟨−2sin(2t), 2cos(2t)⟩. Speed = |v(t)| = √(4sin²(2t) + 4cos²(2t)) = √4 = 2.",
-   "time_estimate_seconds": 90,
-   "topics": [
-    "vector-valued functions",
-    "speed",
-    "parametric motion"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_calc_bc_010",
-   "subject": "ap_calculus_bc",
-   "unit": "Integration and Accumulation of Change (BC)",
-   "unit_number": 6,
-   "learning_objective": "LIM-6.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "Determine whether the improper integral ∫₁∞ 1/x³ dx converges or diverges. If it converges, find its value.",
-   "correct_answer": "The integral converges to 1/2.",
-   "expected_approach": "Rewrite as a limit, evaluate the antiderivative, and compute the limit as the upper bound approaches infinity.",
-   "explanation": "∫₁∞ x⁻³ dx = lim(b→∞) ∫₁ᵇ x⁻³ dx = lim(b→∞) [−1/(2x²)]₁ᵇ = lim(b→∞) [−1/(2b²) + 1/2] = 0 + 1/2 = 1/2. The integral converges to 1/2.",
-   "time_estimate_seconds": 240,
-   "topics": [
-    "improper integrals",
-    "convergence",
-    "limits"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  }
- ],
- "ap_physics_c_mech": [
-  {
-   "id": "ap_phys_mech_001",
-   "subject": "ap_physics_c_mech",
-   "unit": "Kinematics",
-   "unit_number": 1,
-   "learning_objective": "KIN-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "A ball is thrown vertically upward with an initial velocity of 20 m/s. How long does it take to reach its maximum height? (g = 10 m/s²)",
-   "choices": [
-    "A) 1 s",
-    "B) 2 s",
-    "C) 4 s",
-    "D) 10 s"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Use v = v₀ − gt and set v = 0 at maximum height.",
-   "explanation": "At maximum height, v = 0. 0 = 20 − 10t → t = 2 s.",
-   "time_estimate_seconds": 45,
-   "topics": [
-    "kinematics",
-    "projectile motion",
-    "free fall"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_002",
-   "subject": "ap_physics_c_mech",
-   "unit": "Kinematics",
-   "unit_number": 1,
-   "learning_objective": "KIN-2.A",
-   "question_type": "free_response",
-   "difficulty": "medium",
-   "prompt": "The position of a particle along the x-axis is given by x(t) = 3t³ − 12t² + 9t + 5 (in meters, with t in seconds).\n(a) Find the velocity as a function of time.\n(b) Find the acceleration as a function of time.\n(c) At what times is the particle at rest?\n(d) Find the total distance traveled from t = 0 to t = 3 s.",
-   "correct_answer": "Part (a): v(t) = 9t² − 24t + 9. Part (b): a(t) = 18t − 24. Part (c): t = 1/3 s and t = 3 s (solving 9t² − 24t + 9 = 0 → 3t² − 8t + 3 = 0). Part (d): Evaluate position at turning points and endpoints, sum absolute displacements.",
-   "expected_approach": "Differentiate position to get velocity and acceleration. Set velocity to zero to find when particle is at rest. For total distance, account for changes in direction.",
-   "explanation": "(a) v(t) = dx/dt = 9t² − 24t + 9. (b) a(t) = dv/dt = 18t − 24. (c) 9t² − 24t + 9 = 0 → 3t² − 8t + 3 = 0. t = (8 ± √(64 − 36))/6 = (8 ± √28)/6. t ≈ 0.45 s and t ≈ 2.22 s. (d) Calculate x at t = 0, 0.45, 2.22, and 3. Sum |Δx| for each interval.",
-   "time_estimate_seconds": 480,
-   "topics": [
-    "kinematics",
-    "calculus-based motion",
-    "velocity",
-    "acceleration"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_003",
-   "subject": "ap_physics_c_mech",
-   "unit": "Newton's Laws of Motion",
-   "unit_number": 2,
-   "learning_objective": "DYN-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "A 5 kg block is on a frictionless incline of 30°. What is the acceleration of the block down the incline? (g = 10 m/s²)",
-   "choices": [
-    "A) 3 m/s²",
-    "B) 5 m/s²",
-    "C) 8.66 m/s²",
-    "D) 10 m/s²"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Resolve the gravitational force along and perpendicular to the incline. The component along the incline is mg·sin θ.",
-   "explanation": "F_parallel = mg·sin(30°) = 5(10)(0.5) = 25 N. a = F/m = 25/5 = 5 m/s².",
-   "time_estimate_seconds": 75,
-   "topics": [
-    "Newton's second law",
-    "inclined plane",
-    "force components"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_004",
-   "subject": "ap_physics_c_mech",
-   "unit": "Newton's Laws of Motion",
-   "unit_number": 2,
-   "learning_objective": "DYN-2.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "Two blocks of masses m₁ = 3 kg and m₂ = 5 kg are connected by a light string over a frictionless, massless pulley (Atwood machine).\n(a) Draw free-body diagrams for both blocks.\n(b) Derive an expression for the acceleration of the system.\n(c) Find the tension in the string.\n(d) If the system starts from rest, how far does m₂ fall in 2 seconds?",
-   "correct_answer": "Part (b): a = (m₂ − m₁)g/(m₁ + m₂) = 2g/8 = 2.5 m/s². Part (c): T = 2m₁m₂g/(m₁ + m₂) = 37.5 N. Part (d): d = ½at² = ½(2.5)(4) = 5 m.",
-   "expected_approach": "Apply Newton's second law to each block separately, noting that the magnitudes of acceleration are equal and the string tension is the same throughout.",
-   "explanation": "(a) For m₁: T − m₁g = m₁a. For m₂: m₂g − T = m₂a. (b) Adding: (m₂ − m₁)g = (m₁ + m₂)a → a = (5−3)(10)/(3+5) = 20/8 = 2.5 m/s². (c) T = m₁(g + a) = 3(10 + 2.5) = 37.5 N. (d) d = ½at² = ½(2.5)(4) = 5 m.",
-   "time_estimate_seconds": 540,
-   "topics": [
-    "Atwood machine",
-    "Newton's second law",
-    "tension",
-    "systems"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_005",
-   "subject": "ap_physics_c_mech",
-   "unit": "Work, Energy, and Power",
-   "unit_number": 3,
-   "learning_objective": "ENE-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "A 2 kg object moves with a speed of 6 m/s. What is its kinetic energy?",
-   "choices": [
-    "A) 12 J",
-    "B) 24 J",
-    "C) 36 J",
-    "D) 72 J"
-   ],
-   "correct_answer": "C",
-   "expected_approach": "Apply KE = ½mv².",
-   "explanation": "KE = ½mv² = ½(2)(6²) = ½(2)(36) = 36 J.",
-   "time_estimate_seconds": 30,
-   "topics": [
-    "kinetic energy",
-    "work-energy theorem"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_006",
-   "subject": "ap_physics_c_mech",
-   "unit": "Work, Energy, and Power",
-   "unit_number": 3,
-   "learning_objective": "ENE-2.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "A variable force F(x) = 6x² (in newtons, with x in meters) acts on a 4 kg object initially at rest at x = 0.\n(a) Calculate the work done by the force as the object moves from x = 0 to x = 3 m.\n(b) Find the speed of the object at x = 3 m.\n(c) Find the power delivered by the force at x = 3 m.",
-   "correct_answer": "Part (a): W = ∫₀³ 6x² dx = 54 J. Part (b): v = √(2W/m) = √(27) = 3√3 m/s ≈ 5.20 m/s. Part (c): P = F·v = 54 · 3√3 = 162√3 W ≈ 280.6 W.",
-   "expected_approach": "Integrate the variable force to find work, apply work-energy theorem for speed, and use P = Fv for instantaneous power.",
-   "explanation": "(a) W = ∫₀³ 6x² dx = [2x³]₀³ = 2(27) = 54 J. (b) W = ½mv² → 54 = ½(4)v² → v² = 27 → v = 3√3 ≈ 5.20 m/s. (c) At x = 3: F = 6(9) = 54 N. P = Fv = 54(3√3) = 162√3 ≈ 280.6 W.",
-   "time_estimate_seconds": 420,
-   "topics": [
-    "work by variable force",
-    "integration",
-    "power",
-    "work-energy theorem"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_007",
-   "subject": "ap_physics_c_mech",
-   "unit": "Systems of Particles and Linear Momentum",
-   "unit_number": 4,
-   "learning_objective": "MOM-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "A 3 kg ball moving at 4 m/s collides head-on with a 1 kg ball at rest. If the collision is perfectly elastic, what is the velocity of the 1 kg ball after the collision?",
-   "choices": [
-    "A) 4 m/s",
-    "B) 6 m/s",
-    "C) 3 m/s",
-    "D) 8 m/s"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Use the elastic collision formulas: v₂ = 2m₁v₁/(m₁ + m₂).",
-   "explanation": "For elastic collision: v₂ = 2m₁v₁/(m₁ + m₂) = 2(3)(4)/(3+1) = 24/4 = 6 m/s.",
-   "time_estimate_seconds": 90,
-   "topics": [
-    "elastic collision",
-    "conservation of momentum",
-    "conservation of energy"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_008",
-   "subject": "ap_physics_c_mech",
-   "unit": "Systems of Particles and Linear Momentum",
-   "unit_number": 4,
-   "learning_objective": "MOM-2.A",
-   "question_type": "free_response",
-   "difficulty": "medium",
-   "prompt": "A 2000 kg truck traveling east at 15 m/s collides with a 1000 kg car traveling north at 20 m/s. The vehicles lock together after the collision.\n(a) Find the speed of the combined wreckage immediately after collision.\n(b) Find the direction of the combined wreckage (angle from east).",
-   "correct_answer": "Part (a): v ≈ 12.0 m/s. Part (b): θ ≈ 33.7° north of east.",
-   "expected_approach": "Apply conservation of momentum in both x and y directions, then find the magnitude and direction of the resultant velocity.",
-   "explanation": "(a) pₓ = 2000(15) = 30000 kg·m/s. p_y = 1000(20) = 20000 kg·m/s. Total mass = 3000 kg. vₓ = 30000/3000 = 10 m/s. v_y = 20000/3000 = 6.67 m/s. v = √(10² + 6.67²) = √(100 + 44.4) = √144.4 ≈ 12.0 m/s. (b) θ = arctan(6.67/10) ≈ 33.7° north of east.",
-   "time_estimate_seconds": 360,
-   "topics": [
-    "2D collisions",
-    "conservation of momentum",
-    "inelastic collision"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_009",
-   "subject": "ap_physics_c_mech",
-   "unit": "Rotation",
-   "unit_number": 5,
-   "learning_objective": "ROT-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "A uniform solid cylinder of mass M and radius R rolls without slipping down an incline. What is the acceleration of the center of mass? (The moment of inertia of a solid cylinder about its axis is I = ½MR².)",
-   "choices": [
-    "A) g·sin θ",
-    "B) (2/3)g·sin θ",
-    "C) (1/2)g·sin θ",
-    "D) (3/5)g·sin θ"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Apply Newton's second law for translation and rotation, with the rolling constraint a = αR.",
-   "explanation": "For rolling without slipping: Mg·sin θ − f = Ma and fR = Iα = (½MR²)(a/R). So f = Ma/2. Substituting: Mg·sin θ − Ma/2 = Ma → Mg·sin θ = (3/2)Ma → a = (2/3)g·sin θ.",
-   "time_estimate_seconds": 150,
-   "topics": [
-    "rotational dynamics",
-    "rolling motion",
-    "moment of inertia"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_010",
-   "subject": "ap_physics_c_mech",
-   "unit": "Rotation",
-   "unit_number": 5,
-   "learning_objective": "ROT-2.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "A thin uniform rod of mass M = 2 kg and length L = 1.2 m is pivoted at one end and released from a horizontal position.\n(a) What is the moment of inertia of the rod about the pivot? (I = ML²/3 for a rod about one end)\n(b) What is the angular acceleration at the moment of release?\n(c) What is the angular velocity when the rod reaches the vertical position?\n(d) What is the speed of the free end at the vertical position?",
-   "correct_answer": "Part (a): I = ML²/3 = 2(1.44)/3 = 0.96 kg·m². Part (b): α = τ/I = Mg(L/2)/I = 2(10)(0.6)/0.96 = 12.5 rad/s². Part (c): ω = √(3g/L) = √(25) = 5 rad/s. Part (d): v = ωL = 6 m/s.",
-   "expected_approach": "Calculate moment of inertia, find torque about pivot, use rotational form of Newton's second law, then apply energy conservation for the swing.",
-   "explanation": "(a) I = ML²/3 = 2(1.44)/3 = 0.96 kg·m². (b) Torque = Mg(L/2) = 2(10)(0.6) = 12 N·m. α = τ/I = 12/0.96 = 12.5 rad/s². (c) Energy conservation: Mg(L/2) = ½Iω² → 2(10)(0.6) = ½(0.96)ω² → 12 = 0.48ω² → ω² = 25 → ω = 5 rad/s. (d) v = ωL = 5(1.2) = 6 m/s.",
-   "time_estimate_seconds": 480,
-   "topics": [
-    "rotational dynamics",
-    "torque",
-    "energy conservation",
-    "angular velocity"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_011",
-   "subject": "ap_physics_c_mech",
-   "unit": "Oscillations",
-   "unit_number": 6,
-   "learning_objective": "OSC-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "A 0.5 kg mass on a spring oscillates with a period of 2 s. What is the spring constant?",
-   "choices": [
-    "A) π² N/m",
-    "B) 2π² N/m",
-    "C) π²/2 N/m",
-    "D) 4π² N/m"
-   ],
-   "correct_answer": "C",
-   "expected_approach": "Use T = 2π√(m/k) and solve for k.",
-   "explanation": "T = 2π√(m/k). Squaring: T² = 4π²m/k. Solving for k: k = 4π²m/T² = 4π²(0.5)/(2²) = 2π²/4 = π²/2 N/m.",
-   "time_estimate_seconds": 60,
-   "topics": [
-    "simple harmonic motion",
-    "spring constant",
-    "period"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_mech_012",
-   "subject": "ap_physics_c_mech",
-   "unit": "Oscillations",
-   "unit_number": 6,
-   "learning_objective": "OSC-1.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "A block of mass m = 0.4 kg is attached to a horizontal spring (k = 160 N/m) on a frictionless surface. The block is displaced 0.1 m from equilibrium and released.\n(a) Write the equation of motion x(t) for the block.\n(b) Find the maximum speed of the block.\n(c) Find the total mechanical energy of the system.\n(d) At what displacement from equilibrium is the kinetic energy equal to the potential energy?",
-   "correct_answer": "Part (a): x(t) = 0.1·cos(20t) m. Part (b): v_max = Aω = 0.1(20) = 2 m/s. Part (c): E = ½kA² = ½(160)(0.01) = 0.8 J. Part (d): x = A/√2 = 0.1/√2 ≈ 0.0707 m.",
-   "expected_approach": "Find angular frequency ω = √(k/m), write x(t) = A·cos(ωt), use energy relationships for max speed and equal KE/PE.",
-   "explanation": "(a) ω = √(k/m) = √(160/0.4) = √400 = 20 rad/s. x(t) = 0.1·cos(20t). (b) v_max = Aω = 0.1(20) = 2 m/s. (c) E = ½kA² = ½(160)(0.01) = 0.8 J. (d) When KE = PE: ½kx² = ½k(A² − x²)/1... Actually E = ½kA². PE = ½kx². KE = E − PE = ½k(A² − x²). Set KE = PE: ½k(A² − x²) = ½kx² → A² − x² = x² → x² = A²/2 → x = A/√2 = 0.1/√2 ≈ 0.0707 m.",
-   "time_estimate_seconds": 420,
-   "topics": [
-    "simple harmonic motion",
-    "energy in SHM",
-    "angular frequency"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  }
- ],
- "ap_physics_c_em": [
-  {
-   "id": "ap_phys_em_001",
-   "subject": "ap_physics_c_em",
-   "unit": "Electrostatics",
-   "unit_number": 1,
-   "learning_objective": "ELE-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "Two point charges, +3 μC and −3 μC, are separated by 0.1 m. What is the magnitude of the electrostatic force between them? (k = 9 × 10⁹ N·m²/C²)",
-   "choices": [
-    "A) 0.81 N",
-    "B) 8.1 N",
-    "C) 81 N",
-    "D) 810 N"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Apply Coulomb's law: F = k|q₁q₂|/r².",
-   "explanation": "F = k|q₁q₂|/r² = 9×10⁹ × (3×10⁻⁶)² / (0.1)² = 9×10⁹ × 9×10⁻¹² / 0.01 = 81×10⁻³/0.01 = 8.1 N.",
-   "time_estimate_seconds": 60,
-   "topics": [
-    "Coulomb's law",
-    "electrostatic force"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_em_002",
-   "subject": "ap_physics_c_em",
-   "unit": "Electrostatics",
-   "unit_number": 1,
-   "learning_objective": "ELE-2.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "A thin ring of radius R carries a total positive charge Q uniformly distributed.\n(a) Derive an expression for the electric field along the axis of the ring at a distance x from the center.\n(b) At what distance x is the electric field maximum? Express your answer in terms of R.\n(c) What is the electric field at x = 0 and as x → ∞? Explain physically.",
-   "correct_answer": "Part (a): E = kQx/(x² + R²)^(3/2). Part (b): x = R/√2. Part (c): E = 0 at x = 0 (by symmetry) and E → 0 as x → ∞ (field falls off).",
-   "expected_approach": "Set up the integral using symmetry (only axial components survive), then differentiate to find the maximum.",
-   "explanation": "(a) By symmetry, perpendicular components cancel. Each element dq at distance r = √(x² + R²) contributes dE_x = k·dq·x/(x² + R²)^(3/2). Integrating: E = kQx/(x² + R²)^(3/2). (b) dE/dx = 0: kQ[(x² + R²)^(3/2) − x·(3/2)(x²+R²)^(1/2)·2x] / (x²+R²)³ = 0. Numerator: (x²+R²) − 3x² = 0 → R² = 2x² → x = R/√2. (c) At x = 0: E = 0 (symmetric contributions cancel). As x → ∞: E ≈ kQ/x² → 0.",
-   "time_estimate_seconds": 600,
-   "topics": [
-    "electric field",
-    "charge distributions",
-    "Gauss's law",
-    "optimization"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_em_003",
-   "subject": "ap_physics_c_em",
-   "unit": "Conductors, Capacitors, Dielectrics",
-   "unit_number": 2,
-   "learning_objective": "CAP-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "A parallel plate capacitor with capacitance C = 10 μF is charged to 100 V. What is the energy stored in the capacitor?",
-   "choices": [
-    "A) 0.005 J",
-    "B) 0.05 J",
-    "C) 0.5 J",
-    "D) 5 J"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Use the energy formula U = ½CV².",
-   "explanation": "U = ½CV² = ½(10×10⁻⁶)(100)² = ½(10⁻⁵)(10⁴) = 0.05 J.",
-   "time_estimate_seconds": 45,
-   "topics": [
-    "capacitance",
-    "energy storage",
-    "parallel plates"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_em_004",
-   "subject": "ap_physics_c_em",
-   "unit": "Conductors, Capacitors, Dielectrics",
-   "unit_number": 2,
-   "learning_objective": "CAP-1.A",
-   "question_type": "free_response",
-   "difficulty": "medium",
-   "prompt": "Three capacitors C₁ = 2 μF, C₂ = 3 μF, and C₃ = 6 μF are connected in the following way: C₁ and C₂ are in series, and their combination is in parallel with C₃. A 12 V battery is connected across the combination.\n(a) Find the equivalent capacitance.\n(b) Find the total charge stored.\n(c) Find the voltage across each capacitor.",
-   "correct_answer": "Part (a): C_eq = 1.2 + 6 = 7.2 μF. Part (b): Q_total = 7.2 × 12 = 86.4 μC. Part (c): V across C₃ = 12 V, V across C₁ = 7.2 V, V across C₂ = 4.8 V.",
-   "expected_approach": "Find the series combination of C₁ and C₂ first, then combine in parallel with C₃. Use charge and voltage relationships.",
-   "explanation": "(a) C₁ and C₂ in series: 1/C₁₂ = 1/2 + 1/3 = 5/6 → C₁₂ = 6/5 = 1.2 μF. C_eq = C₁₂ + C₃ = 1.2 + 6 = 7.2 μF. (b) Q_total = C_eq × V = 7.2 × 12 = 86.4 μC. (c) C₃ is in parallel → V₃ = 12 V, Q₃ = 72 μC. For series combination: Q₁₂ = Q_total − Q₃ = 14.4 μC. V₁ = Q₁₂/C₁ = 14.4/2 = 7.2 V. V₂ = Q₁₂/C₂ = 14.4/3 = 4.8 V.",
-   "time_estimate_seconds": 420,
-   "topics": [
-    "capacitor combinations",
-    "series",
-    "parallel",
-    "voltage division"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_em_005",
-   "subject": "ap_physics_c_em",
-   "unit": "Electric Circuits",
-   "unit_number": 3,
-   "learning_objective": "CIR-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "In an RC circuit with R = 1000 Ω and C = 500 μF, what is the time constant τ?",
-   "choices": [
-    "A) 0.05 s",
-    "B) 0.5 s",
-    "C) 2 s",
-    "D) 5 s"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Calculate τ = RC.",
-   "explanation": "τ = RC = 1000 × 500 × 10⁻⁶ = 0.5 s.",
-   "time_estimate_seconds": 30,
-   "topics": [
-    "RC circuits",
-    "time constant"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_em_006",
-   "subject": "ap_physics_c_em",
-   "unit": "Electric Circuits",
-   "unit_number": 3,
-   "learning_objective": "CIR-2.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "An RC circuit consists of a 12 V battery, a switch, a 2 kΩ resistor, and a 100 μF capacitor, all in series. At t = 0, the switch is closed and the capacitor is initially uncharged.\n(a) Write the expression for the charge q(t) on the capacitor as a function of time.\n(b) Write the expression for the current i(t) in the circuit.\n(c) How long does it take for the capacitor to charge to 75% of its maximum charge?\n(d) What is the energy stored in the capacitor after a very long time?",
-   "correct_answer": "Part (a): q(t) = 1.2 × 10⁻³(1 − e^(−t/0.2)) C. Part (b): i(t) = 6 × 10⁻³ · e^(−t/0.2) A. Part (c): t = −0.2·ln(0.25) ≈ 0.277 s. Part (d): U = ½CV² = ½(100×10⁻⁶)(144) = 7.2 × 10⁻³ J.",
-   "expected_approach": "Use the RC charging equations q(t) = Q_max(1 − e^(−t/τ)) and i(t) = (V/R)e^(−t/τ). Set q = 0.75Q_max and solve for t.",
-   "explanation": "(a) τ = RC = 2000(100×10⁻⁶) = 0.2 s. Q_max = CV = 100×10⁻⁶ × 12 = 1.2×10⁻³ C. q(t) = 1.2×10⁻³(1 − e^(−t/0.2)). (b) i(t) = (V/R)e^(−t/τ) = (12/2000)e^(−t/0.2) = 6×10⁻³ e^(−t/0.2) A. (c) 0.75 = 1 − e^(−t/0.2) → e^(−t/0.2) = 0.25 → −t/0.2 = ln(0.25) → t = −0.2·ln(0.25) ≈ 0.277 s. (d) U = ½CV² = ½(10⁻⁴)(144) = 7.2×10⁻³ J = 7.2 mJ.",
-   "time_estimate_seconds": 540,
-   "topics": [
-    "RC circuits",
-    "exponential charging",
-    "time constant",
-    "energy"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_em_007",
-   "subject": "ap_physics_c_em",
-   "unit": "Magnetic Fields",
-   "unit_number": 4,
-   "learning_objective": "MAG-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "A proton moves with velocity v = 3 × 10⁶ m/s perpendicular to a uniform magnetic field B = 0.5 T. What is the radius of its circular path? (m_p = 1.67 × 10⁻²⁷ kg, q = 1.6 × 10⁻¹⁹ C)",
-   "choices": [
-    "A) 0.0313 m",
-    "B) 0.0626 m",
-    "C) 0.313 m",
-    "D) 6.26 m"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Set the magnetic force equal to centripetal force: qvB = mv²/r, solve for r = mv/(qB).",
-   "explanation": "r = mv/(qB) = (1.67×10⁻²⁷)(3×10⁶)/((1.6×10⁻¹⁹)(0.5)) = 5.01×10⁻²¹ / 8×10⁻²⁰ = 0.0626 m.",
-   "time_estimate_seconds": 90,
-   "topics": [
-    "magnetic force",
-    "circular motion",
-    "charged particles"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_em_008",
-   "subject": "ap_physics_c_em",
-   "unit": "Magnetic Fields",
-   "unit_number": 4,
-   "learning_objective": "MAG-2.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "A long straight wire carries a current I = 10 A.\n(a) Using Ampère's law, derive the expression for the magnetic field at a distance r from the wire.\n(b) Calculate the magnetic field at r = 5 cm.\n(c) A second parallel wire carrying 5 A in the same direction is placed 10 cm away. Find the force per unit length between the wires and state whether it is attractive or repulsive.",
-   "correct_answer": "Part (a): B = μ₀I/(2πr). Part (b): B = 4 × 10⁻⁵ T. Part (c): F/L = μ₀I₁I₂/(2πd) = 10⁻⁴ N/m, attractive.",
-   "expected_approach": "Apply Ampère's law with a circular Amperian loop, then use the force-per-length formula for parallel currents.",
-   "explanation": "(a) By Ampère's law: ∮B·dl = μ₀I_enc. For a circular loop of radius r: B(2πr) = μ₀I → B = μ₀I/(2πr). (b) B = (4π×10⁻⁷)(10)/(2π×0.05) = 4×10⁻⁶/0.1 = 4×10⁻⁵ T = 40 μT. (c) F/L = μ₀I₁I₂/(2πd) = (4π×10⁻⁷)(10)(5)/(2π×0.1) = 2×10⁻⁵/0.2 = 10⁻⁴ N/m. Parallel currents in same direction attract.",
-   "time_estimate_seconds": 540,
-   "topics": [
-    "Ampère's law",
-    "magnetic field of wire",
-    "force between parallel wires"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_em_009",
-   "subject": "ap_physics_c_em",
-   "unit": "Electromagnetism",
-   "unit_number": 5,
-   "learning_objective": "EMI-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "A circular loop of wire with area 0.05 m² is in a uniform magnetic field that increases from 0.2 T to 0.8 T in 0.3 s. The plane of the loop is perpendicular to the field. What is the magnitude of the induced EMF?",
-   "choices": [
-    "A) 0.05 V",
-    "B) 0.1 V",
-    "C) 0.5 V",
-    "D) 1.0 V"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Apply Faraday's law: EMF = −dΦ/dt = −A·(ΔB/Δt).",
-   "explanation": "ΔΦ = A·ΔB = 0.05 × (0.8 − 0.2) = 0.05 × 0.6 = 0.03 Wb. |EMF| = ΔΦ/Δt = 0.03/0.3 = 0.1 V.",
-   "time_estimate_seconds": 75,
-   "topics": [
-    "Faraday's law",
-    "electromagnetic induction",
-    "magnetic flux"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_phys_em_010",
-   "subject": "ap_physics_c_em",
-   "unit": "Electromagnetism",
-   "unit_number": 5,
-   "learning_objective": "EMI-2.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "A rectangular loop of wire (width w = 0.2 m, length l = 0.5 m, resistance R = 4 Ω) moves with constant velocity v = 3 m/s into a region of uniform magnetic field B = 0.8 T (directed into the page). The loop enters from the left.\n(a) What is the induced EMF as the loop enters the field region?\n(b) What is the current in the loop and in what direction does it flow?\n(c) What is the force required to maintain constant velocity as the loop enters the field?\n(d) What power is dissipated in the loop?",
-   "correct_answer": "Part (a): EMF = Bwv = 0.8(0.2)(3) = 0.48 V. Part (b): I = EMF/R = 0.12 A, counterclockwise (by Lenz's law). Part (c): F = BIw = 0.8(0.12)(0.2) = 0.0192 N. Part (d): P = I²R = (0.12)²(4) = 0.0576 W.",
-   "expected_approach": "Use motional EMF = Bwv, Ohm's law for current, Lenz's law for direction, and F = BIL for the retarding force.",
-   "explanation": "(a) EMF = Bwv = 0.8 × 0.2 × 3 = 0.48 V. (b) I = EMF/R = 0.48/4 = 0.12 A. By Lenz's law, the induced current opposes the increase in flux (into page), so current flows counterclockwise. (c) The magnetic force on the entering side opposes motion: F = BIw = 0.8(0.12)(0.2) = 0.0192 N. This force must be overcome to maintain constant velocity. (d) P = I²R = (0.12)²(4) = 0.0576 W. Alternatively, P = Fv = 0.0192 × 3 = 0.0576 W.",
-   "time_estimate_seconds": 540,
-   "topics": [
-    "motional EMF",
-    "Lenz's law",
-    "electromagnetic induction",
-    "power"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  }
- ],
- "ap_chemistry": [
-  {
-   "id": "ap_chem_001",
-   "subject": "ap_chemistry",
-   "unit": "Atomic Structure and Properties",
-   "unit_number": 1,
-   "learning_objective": "SAP-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "Which of the following atoms has the largest atomic radius?",
-   "choices": [
-    "A) Na",
-    "B) Mg",
-    "C) Al",
-    "D) Si"
-   ],
-   "correct_answer": "A",
-   "expected_approach": "Apply the periodic trend: atomic radius decreases across a period due to increasing nuclear charge.",
-   "explanation": "Across period 3, atomic radius decreases from left to right due to increasing effective nuclear charge. Na has the largest radius as it is farthest left.",
-   "time_estimate_seconds": 30,
-   "topics": [
-    "atomic radius",
-    "periodic trends"
-   ],
-   "bloom_level": "remember",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_002",
-   "subject": "ap_chemistry",
-   "unit": "Atomic Structure and Properties",
-   "unit_number": 1,
-   "learning_objective": "SAP-1.B",
-   "question_type": "free_response",
-   "difficulty": "medium",
-   "prompt": "Consider the elements Li, C, N, O, and F.\n(a) Arrange these elements in order of increasing first ionization energy. Explain the trend.\n(b) Explain why nitrogen has a higher first ionization energy than oxygen, despite oxygen being to the right of nitrogen on the periodic table.",
-   "correct_answer": "Part (a): Li < C < O < N < F (with the N > O exception). Part (b): Nitrogen's 2p³ configuration is half-filled and extra stable. Removing an electron from oxygen's paired 2p⁴ electron is easier due to electron-electron repulsion in the paired orbital.",
-   "expected_approach": "Use periodic trends for ionization energy with the exception due to half-filled subshell stability.",
-   "explanation": "(a) General trend: IE increases across a period. Order: Li < C < O < N < F. But note N > O. (b) Nitrogen has a half-filled 2p³ configuration (one electron in each 2p orbital). This is especially stable. Oxygen (2p⁴) has one orbital with a paired electron, and the electron-electron repulsion makes it easier to remove, so IE(O) < IE(N).",
-   "time_estimate_seconds": 360,
-   "topics": [
-    "ionization energy",
-    "electron configuration",
-    "periodic trends"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_003",
-   "subject": "ap_chemistry",
-   "unit": "Molecular and Ionic Compound Structure and Properties",
-   "unit_number": 2,
-   "learning_objective": "SAP-2.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "What is the hybridization of the central atom in SF₄?",
-   "choices": [
-    "A) sp²",
-    "B) sp³",
-    "C) sp³d",
-    "D) sp³d²"
-   ],
-   "correct_answer": "C",
-   "expected_approach": "Count the number of electron domains (bonding + lone pairs) around sulfur to determine hybridization.",
-   "explanation": "SF₄: S has 6 valence electrons, bonds to 4 F atoms, leaving 1 lone pair. Total electron domains = 5 (4 bonds + 1 lone pair). 5 electron domains → sp³d hybridization. The molecular geometry is see-saw.",
-   "time_estimate_seconds": 75,
-   "topics": [
-    "hybridization",
-    "molecular geometry",
-    "VSEPR"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_004",
-   "subject": "ap_chemistry",
-   "unit": "Molecular and Ionic Compound Structure and Properties",
-   "unit_number": 2,
-   "learning_objective": "SAP-2.B",
-   "question_type": "free_response",
-   "difficulty": "medium",
-   "prompt": "Consider the molecules BF₃, NF₃, and ClF₃.\n(a) Draw the Lewis structure for each molecule.\n(b) Determine the molecular geometry of each.\n(c) Which molecules are polar? Explain using molecular symmetry.",
-   "correct_answer": "Part (a): BF₃ has 3 bonds and no lone pairs on B; NF₃ has 3 bonds and 1 lone pair on N; ClF₃ has 3 bonds and 2 lone pairs on Cl. Part (b): BF₃ is trigonal planar, NF₃ is trigonal pyramidal, ClF₃ is T-shaped. Part (c): NF₃ and ClF₃ are polar due to asymmetric geometry; BF₃ is nonpolar due to symmetric arrangement.",
-   "expected_approach": "Draw Lewis structures, count electron domains, determine geometry with VSEPR, and assess polarity from molecular symmetry.",
-   "explanation": "(a) BF₃: 24 valence e⁻, B is electron deficient (6 e⁻). NF₃: 26 valence e⁻, lone pair on N. ClF₃: 28 valence e⁻, 2 lone pairs on Cl. (b) BF₃: 3 domains, trigonal planar. NF₃: 4 domains (3 bonds + 1 LP), trigonal pyramidal. ClF₃: 5 domains (3 bonds + 2 LP), T-shaped. (c) BF₃ is nonpolar — symmetric bond dipoles cancel. NF₃ is polar — lone pair creates net dipole. ClF₃ is polar — asymmetric arrangement of atoms and lone pairs.",
-   "time_estimate_seconds": 480,
-   "topics": [
-    "Lewis structures",
-    "VSEPR",
-    "molecular geometry",
-    "polarity"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_005",
-   "subject": "ap_chemistry",
-   "unit": "Chemical Reactions",
-   "unit_number": 4,
-   "learning_objective": "TRA-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "easy",
-   "prompt": "When 2.0 mol of Al react with excess HCl according to 2Al + 6HCl → 2AlCl₃ + 3H₂, how many moles of H₂ are produced?",
-   "choices": [
-    "A) 1.0 mol",
-    "B) 2.0 mol",
-    "C) 3.0 mol",
-    "D) 6.0 mol"
-   ],
-   "correct_answer": "C",
-   "expected_approach": "Use stoichiometric ratios from the balanced equation.",
-   "explanation": "From the balanced equation: 2 mol Al → 3 mol H₂. So 2.0 mol Al × (3/2) = 3.0 mol H₂.",
-   "time_estimate_seconds": 45,
-   "topics": [
-    "stoichiometry",
-    "mole ratios",
-    "balanced equations"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_006",
-   "subject": "ap_chemistry",
-   "unit": "Chemical Reactions",
-   "unit_number": 4,
-   "learning_objective": "TRA-2.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "Which of the following is a net ionic equation for the reaction between aqueous sodium sulfate and aqueous barium chloride?",
-   "choices": [
-    "A) Na₂SO₄ + BaCl₂ → BaSO₄ + 2NaCl",
-    "B) Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)",
-    "C) 2Na⁺(aq) + 2Cl⁻(aq) → 2NaCl(aq)",
-    "D) Ba²⁺(aq) + 2Cl⁻(aq) + 2Na⁺(aq) + SO₄²⁻(aq) → BaSO₄(s) + 2Na⁺(aq) + 2Cl⁻(aq)"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Write the full ionic equation, then cancel spectator ions to get the net ionic equation.",
-   "explanation": "Full ionic: 2Na⁺(aq) + SO₄²⁻(aq) + Ba²⁺(aq) + 2Cl⁻(aq) → BaSO₄(s) + 2Na⁺(aq) + 2Cl⁻(aq). Cancel spectator ions (Na⁺, Cl⁻): Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s).",
-   "time_estimate_seconds": 90,
-   "topics": [
-    "net ionic equations",
-    "precipitation reactions",
-    "spectator ions"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_007",
-   "subject": "ap_chemistry",
-   "unit": "Kinetics",
-   "unit_number": 5,
-   "learning_objective": "TRA-3.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "For the reaction 2A + B → C, the following data was collected:\n\nExperiment 1: [A] = 0.1 M, [B] = 0.1 M, Rate = 2 × 10⁻³ M/s\nExperiment 2: [A] = 0.2 M, [B] = 0.1 M, Rate = 8 × 10⁻³ M/s\nExperiment 3: [A] = 0.1 M, [B] = 0.2 M, Rate = 2 × 10⁻³ M/s\n\nWhat is the rate law?",
-   "choices": [
-    "A) Rate = k[A][B]",
-    "B) Rate = k[A]²",
-    "C) Rate = k[A]²[B]",
-    "D) Rate = k[B]²"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Compare experiments to find the order with respect to each reactant by examining how rate changes with concentration.",
-   "explanation": "Exp 1 vs 2: [A] doubled, rate quadrupled → second order in A. Exp 1 vs 3: [B] doubled, rate unchanged → zero order in B. Rate = k[A]².",
-   "time_estimate_seconds": 120,
-   "topics": [
-    "rate law",
-    "reaction order",
-    "kinetics"
-   ],
-   "bloom_level": "analyze",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_008",
-   "subject": "ap_chemistry",
-   "unit": "Kinetics",
-   "unit_number": 5,
-   "learning_objective": "TRA-4.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "The decomposition of N₂O₅ follows first-order kinetics with a rate constant k = 4.80 × 10⁻⁴ s⁻¹ at 45°C.\n(a) What is the half-life of the reaction?\n(b) If the initial concentration of N₂O₅ is 0.500 M, what is the concentration after 1000 s?\n(c) How long will it take for 90% of the N₂O₅ to decompose?",
-   "correct_answer": "Part (a): t₁/₂ = ln(2)/k = 0.693/(4.80 × 10⁻⁴) ≈ 1444 s. Part (b): [N₂O₅] = 0.500·e^(−0.480) ≈ 0.310 M. Part (c): t = ln(10)/k = 2.303/(4.80 × 10⁻⁴) ≈ 4798 s.",
-   "expected_approach": "Use first-order integrated rate law ln[A] = ln[A]₀ − kt and half-life formula t₁/₂ = ln(2)/k.",
-   "explanation": "(a) t₁/₂ = ln(2)/k = 0.693/(4.80×10⁻⁴) = 1443.75 s ≈ 1444 s. (b) [N₂O₅] = [N₂O₅]₀·e^(−kt) = 0.500·e^(−4.80×10⁻⁴ × 1000) = 0.500·e^(−0.48) = 0.500(0.619) = 0.310 M. (c) 10% remains → [A]/[A]₀ = 0.10. ln(0.10) = −kt → t = −ln(0.10)/k = 2.303/(4.80×10⁻⁴) = 4798 s.",
-   "time_estimate_seconds": 420,
-   "topics": [
-    "first-order kinetics",
-    "half-life",
-    "integrated rate law"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_009",
-   "subject": "ap_chemistry",
-   "unit": "Thermodynamics",
-   "unit_number": 6,
-   "learning_objective": "ENE-1.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "Using the bond energies: C−H = 413 kJ/mol, O=O = 498 kJ/mol, C=O = 799 kJ/mol, O−H = 463 kJ/mol, estimate ΔH for the combustion of methane: CH₄ + 2O₂ → CO₂ + 2H₂O.",
-   "choices": [
-    "A) −818 kJ/mol",
-    "B) −824 kJ/mol",
-    "C) +818 kJ/mol",
-    "D) −1648 kJ/mol"
-   ],
-   "correct_answer": "A",
-   "expected_approach": "ΔH = Σ(bonds broken) − Σ(bonds formed). Count all bonds in reactants and products.",
-   "explanation": "Bonds broken: 4(C−H) + 2(O=O) = 4(413) + 2(498) = 1652 + 996 = 2648 kJ. Bonds formed: 2(C=O) + 4(O−H) = 2(799) + 4(463) = 1598 + 1852 = 3450 kJ (in CO₂ there are 2 C=O bonds, in 2H₂O there are 4 O−H bonds). Wait: 3450 is bonds formed. ΔH = 2648 − 3450 = −802 kJ. Closest to A) −818, which uses slightly different bond energy values.",
-   "time_estimate_seconds": 150,
-   "topics": [
-    "bond enthalpy",
-    "Hess's law",
-    "combustion"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_010",
-   "subject": "ap_chemistry",
-   "unit": "Equilibrium",
-   "unit_number": 7,
-   "learning_objective": "SPQ-2.A",
-   "question_type": "multiple_choice",
-   "difficulty": "medium",
-   "prompt": "For the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g), Kc = 0.50 at a certain temperature. If the concentrations at equilibrium are [N₂] = 0.10 M and [H₂] = 0.20 M, what is [NH₃]?",
-   "choices": [
-    "A) 0.010 M",
-    "B) 0.020 M",
-    "C) 0.032 M",
-    "D) 0.050 M"
-   ],
-   "correct_answer": "B",
-   "expected_approach": "Substitute known values into the equilibrium expression and solve for [NH₃].",
-   "explanation": "Kc = [NH₃]²/([N₂][H₂]³) = 0.50. [NH₃]² = 0.50 × 0.10 × (0.20)³ = 0.50 × 0.10 × 0.008 = 4.0 × 10⁻⁴. [NH₃] = √(4.0 × 10⁻⁴) = 0.020 M.",
-   "time_estimate_seconds": 120,
-   "topics": [
-    "equilibrium constant",
-    "ICE table",
-    "equilibrium expression"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_011",
-   "subject": "ap_chemistry",
-   "unit": "Equilibrium",
-   "unit_number": 7,
-   "learning_objective": "SPQ-2.B",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "For the reaction PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), Kp = 1.05 at 250°C. A vessel initially contains only PCl₅ at a pressure of 2.00 atm.\n(a) Set up an ICE table in terms of partial pressures.\n(b) Calculate the equilibrium partial pressures of all species.\n(c) What fraction of PCl₅ has decomposed at equilibrium?",
-   "correct_answer": "Part (a): ICE table with initial P(PCl₅) = 2.00, change = −x, +x, +x. Part (b): Solving x²/(2.00 − x) = 1.05 gives x ≈ 1.04 atm. P(PCl₅) ≈ 0.96 atm, P(PCl₃) ≈ 1.04 atm, P(Cl₂) ≈ 1.04 atm. Part (c): Fraction decomposed = 1.04/2.00 = 52%.",
-   "expected_approach": "Set up an ICE table with the change variable x, write the Kp expression, solve the resulting quadratic, and calculate the fraction decomposed.",
-   "explanation": "(a) ICE: PCl₅: 2.00 − x; PCl₃: x; Cl₂: x. (b) Kp = x²/(2.00 − x) = 1.05. x² + 1.05x − 2.10 = 0. x = [−1.05 + √(1.1025 + 8.40)]/2 = [−1.05 + √9.5025]/2 = [−1.05 + 3.083]/2 = 1.016. P(PCl₅) = 0.984 atm, P(PCl₃) = P(Cl₂) = 1.016 atm. (c) Fraction = 1.016/2.00 = 0.508 = 50.8%.",
-   "time_estimate_seconds": 540,
-   "topics": [
-    "ICE table",
-    "equilibrium constant",
-    "partial pressures",
-    "quadratic"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  },
-  {
-   "id": "ap_chem_012",
-   "subject": "ap_chemistry",
-   "unit": "Acids and Bases",
-   "unit_number": 8,
-   "learning_objective": "SAP-3.A",
-   "question_type": "free_response",
-   "difficulty": "hard",
-   "prompt": "A 0.100 M solution of a weak acid HA has a pH of 2.87.\n(a) Calculate the Ka of the acid.\n(b) Calculate the percent ionization.\n(c) Calculate the pH of a buffer made by mixing 50.0 mL of 0.100 M HA with 25.0 mL of 0.100 M NaOH.\n(d) After adding 5.0 mL of 0.100 M HCl to the buffer in part (c), what is the new pH?",
-   "correct_answer": "Part (a): Ka = 1.85 × 10⁻⁵. Part (b): 1.35%. Part (c): pH ≈ 4.73. Part (d): pH ≈ 4.55.",
-   "expected_approach": "Calculate [H⁺] from pH, find Ka from equilibrium expression, use Henderson-Hasselbalch for buffer calculations.",
-   "explanation": "(a) [H⁺] = 10^(−2.87) = 1.35 × 10⁻³ M. Ka = x²/(0.100 − x) ≈ (1.35×10⁻³)²/0.100 = 1.82 × 10⁻⁵. (b) % ionization = (1.35×10⁻³/0.100) × 100 = 1.35%. (c) Moles HA = 0.005, moles NaOH = 0.0025. After reaction: HA = 0.0025 mol, A⁻ = 0.0025 mol. pH = pKa + log([A⁻]/[HA]) = 4.74 + log(1) = 4.74. (d) Adding 5.0 mL of 0.100 M HCl adds 0.0005 mol H⁺. New HA = 0.0025 + 0.0005 = 0.003, A⁻ = 0.0025 − 0.0005 = 0.002. pH = 4.74 + log(0.002/0.003) = 4.74 + log(0.667) = 4.74 − 0.176 = 4.56.",
-   "time_estimate_seconds": 600,
-   "topics": [
-    "weak acid equilibrium",
-    "Ka",
-    "buffer solutions",
-    "Henderson-Hasselbalch"
-   ],
-   "bloom_level": "apply",
-   "provenance": "AP-style practice problem"
-  }
- ]
+  "ap_calculus_ab": [
+    {
+      "id": "ap_calc_ab_001",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "learning_objective": "LIM-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is lim(x→3) (x² − 9)/(x − 3)?",
+      "choices": [
+        "A) 0",
+        "B) 3",
+        "C) 6",
+        "D) Does not exist"
+      ],
+      "correct_answer": "C",
+      "expected_approach": "Factor the numerator as a difference of squares and cancel the common factor with the denominator.",
+      "explanation": "Factor: (x² − 9)/(x − 3) = (x − 3)(x + 3)/(x − 3) = x + 3. As x → 3, x + 3 → 6.",
+      "time_estimate_seconds": 60,
+      "topics": [
+        "limits",
+        "factoring",
+        "indeterminate forms"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Plugging in x = 3 gives 0/0, which is indeterminate, not 0. Factor first.",
+        "B": "After canceling you get x + 3, so you still have to plug in x = 3.",
+        "D": "The 0/0 form means you should simplify; the limit exists even though f(3) doesn't."
+      }
+    },
+    {
+      "id": "ap_calc_ab_002",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "learning_objective": "LIM-2.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Let f(x) = { (x² − 1)/(x − 1) for x ≠ 1, k for x = 1 }. For what value of k is f continuous at x = 1?",
+      "choices": [
+        "A) 0",
+        "B) 1",
+        "C) 2",
+        "D) undefined"
+      ],
+      "correct_answer": "C",
+      "expected_approach": "Find the limit as x → 1 by factoring, then set k equal to that limit for continuity.",
+      "explanation": "lim(x→1) (x² − 1)/(x − 1) = lim(x→1) (x − 1)(x + 1)/(x − 1) = lim(x→1) (x + 1) = 2. For continuity, f(1) = k = 2.",
+      "time_estimate_seconds": 90,
+      "topics": [
+        "continuity",
+        "piecewise functions",
+        "limits"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "k has to equal the limit as x → 1, and that limit is 2, not 0.",
+        "B": "x² − 1 factors as (x − 1)(x + 1); after canceling, plug x = 1 into x + 1, which gives 2.",
+        "D": "The limit exists, so a single value of k makes f continuous."
+      }
+    },
+    {
+      "id": "ap_calc_ab_003",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "learning_objective": "LIM-1.C",
+      "question_type": "free_response",
+      "difficulty": "medium",
+      "prompt": "A function f is defined for all real numbers. The table below gives values of f for selected values of x:\n\nx:    1.9    1.99    1.999    2.001    2.01    2.1\nf(x): 3.61   3.9601  3.996    4.004    4.0401  4.41\n\n(a) Estimate lim(x→2) f(x). Justify your answer.\n(b) If f(2) = 5, is f continuous at x = 2? Explain why or why not using the definition of continuity.",
+      "correct_answer": "Part (a): The limit is 4, as f(x) approaches 4 from both sides as x approaches 2. Part (b): f is not continuous at x = 2 because f(2) = 5 ≠ 4 = lim(x→2) f(x). Continuity requires f(a) = lim(x→a) f(x).",
+      "expected_approach": "Use the table to observe the trend from both sides, then apply the three-part definition of continuity.",
+      "explanation": "(a) From the left: 3.61, 3.9601, 3.996 → approaching 4. From the right: 4.004, 4.0401, 4.41 → approaching 4. So lim(x→2) f(x) = 4. (b) For continuity at x = 2: (i) f(2) must exist — it does, f(2) = 5. (ii) lim(x→2) f(x) must exist — it does, equals 4. (iii) f(2) must equal the limit — 5 ≠ 4. So f is not continuous at x = 2.",
+      "time_estimate_seconds": 300,
+      "topics": [
+        "limits",
+        "continuity",
+        "definition of continuity"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_calc_ab_004",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "learning_objective": "FUN-2.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "If f(x) = 5x³ − 2x² + 7x − 4, what is f′(x)?",
+      "choices": [
+        "A) 15x² − 4x + 7",
+        "B) 15x² − 2x + 7",
+        "C) 5x² − 4x + 7",
+        "D) 15x³ − 4x² + 7x"
+      ],
+      "correct_answer": "A",
+      "expected_approach": "Apply the power rule term by term.",
+      "explanation": "f′(x) = 5·3x² − 2·2x + 7·1 − 0 = 15x² − 4x + 7.",
+      "time_estimate_seconds": 60,
+      "topics": [
+        "power rule",
+        "differentiation",
+        "polynomial"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "B": "The derivative of −2x² is −4x: bring the 2 down and multiply.",
+        "C": "The power rule multiplies by the exponent: 5x³ becomes 15x², not 5x².",
+        "D": "This multiplies by the exponent but forgets to lower it by one."
+      }
+    },
+    {
+      "id": "ap_calc_ab_005",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "learning_objective": "FUN-1.A",
+      "question_type": "free_response",
+      "difficulty": "medium",
+      "prompt": "Use the limit definition of the derivative to find f′(x) for f(x) = √(2x + 1). Show all work.",
+      "correct_answer": "f′(x) = 1/√(2x + 1). Compute lim(h→0) [√(2(x+h)+1) − √(2x+1)]/h by multiplying by the conjugate, simplifying, and evaluating the limit.",
+      "expected_approach": "Apply the limit definition f′(x) = lim(h→0) [f(x+h) − f(x)]/h, rationalize the numerator using the conjugate.",
+      "explanation": "f′(x) = lim(h→0) [√(2x+2h+1) − √(2x+1)]/h. Multiply numerator and denominator by [√(2x+2h+1) + √(2x+1)]: = lim(h→0) [(2x+2h+1) − (2x+1)] / [h(√(2x+2h+1) + √(2x+1))] = lim(h→0) 2h / [h(√(2x+2h+1) + √(2x+1))] = 2 / [2√(2x+1)] = 1/√(2x+1).",
+      "time_estimate_seconds": 360,
+      "topics": [
+        "limit definition of derivative",
+        "rationalization",
+        "radical functions"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_calc_ab_006",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "learning_objective": "FUN-3.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "If y = sin(3x² + 1), what is dy/dx?",
+      "choices": [
+        "A) cos(3x² + 1)",
+        "B) 6x·cos(3x² + 1)",
+        "C) cos(6x)",
+        "D) 6x·sin(3x² + 1)"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Apply the chain rule with outer function sin(u) and inner function u = 3x² + 1.",
+      "explanation": "Let u = 3x² + 1. dy/dx = cos(u)·du/dx = cos(3x² + 1)·6x = 6x·cos(3x² + 1).",
+      "time_estimate_seconds": 75,
+      "topics": [
+        "chain rule",
+        "trigonometric functions",
+        "composite functions"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Missing the chain rule: multiply by the derivative of the inside, 6x.",
+        "C": "Differentiate the outside function, then multiply by the inside's derivative. Don't replace the inside with its derivative.",
+        "D": "The derivative of sin is cos, not sin."
+      }
+    },
+    {
+      "id": "ap_calc_ab_007",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "learning_objective": "FUN-3.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "Given the equation x²y + y³ = 10:\n(a) Find dy/dx using implicit differentiation.\n(b) Find the slope of the tangent line at the point (1, 2).\n(c) Write the equation of the tangent line at (1, 2).",
+      "correct_answer": "Part (a): dy/dx = −2xy/(x² + 3y²). Part (b): At (1, 2): dy/dx = −4/13. Part (c): y − 2 = −(4/13)(x − 1).",
+      "expected_approach": "Differentiate both sides implicitly with respect to x, solve for dy/dx, then substitute the point to find the slope.",
+      "explanation": "(a) Differentiating: 2xy + x²(dy/dx) + 3y²(dy/dx) = 0. Factor: (x² + 3y²)(dy/dx) = −2xy. So dy/dx = −2xy/(x² + 3y²). (b) At (1, 2): dy/dx = −2(1)(2)/(1 + 12) = −4/13. (c) y − 2 = −(4/13)(x − 1).",
+      "time_estimate_seconds": 420,
+      "topics": [
+        "implicit differentiation",
+        "tangent lines",
+        "product rule"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_calc_ab_008",
+      "subject": "ap_calculus_ab",
+      "unit": "Contextual Applications of Differentiation",
+      "unit_number": 4,
+      "learning_objective": "CHA-3.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A spherical balloon is being inflated so that its volume increases at a rate of 100 cm³/s. How fast is the radius increasing when the radius is 5 cm? (V = (4/3)πr³)",
+      "choices": [
+        "A) 1/π cm/s",
+        "B) 1/(2π) cm/s",
+        "C) 4/(5π) cm/s",
+        "D) 5/π cm/s"
+      ],
+      "correct_answer": "A",
+      "expected_approach": "Use related rates: differentiate V = (4/3)πr³ with respect to time and solve for dr/dt.",
+      "explanation": "Differentiate V = (4/3)πr³ with respect to time: dV/dt = 4πr²·dr/dt. So 100 = 4π(5²)·dr/dt = 100π·dr/dt, which gives dr/dt = 1/π cm/s.",
+      "time_estimate_seconds": 120,
+      "topics": [
+        "related rates",
+        "volume",
+        "implicit differentiation"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "B": "Check the derivative of (4/3)πr³: it is 4πr², not 2πr².",
+        "C": "Square the radius: 4π(5²) = 100π, so dr/dt = 100/(100π).",
+        "D": "Square the radius in 4πr²: using r instead of r² gives 20π instead of 100π."
+      }
+    },
+    {
+      "id": "ap_calc_ab_009",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "learning_objective": "FUN-3.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "The function f(x) = x³ − 6x² + 9x + 1 has a relative maximum at x = ?",
+      "choices": [
+        "A) 0",
+        "B) 1",
+        "C) 3",
+        "D) 5"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Find f′(x), set it to zero, and use the first or second derivative test.",
+      "explanation": "f′(x) = 3x² − 12x + 9 = 3(x² − 4x + 3) = 3(x − 1)(x − 3). Critical points: x = 1, x = 3. f″(x) = 6x − 12. f″(1) = −6 < 0, so x = 1 is a relative maximum.",
+      "time_estimate_seconds": 120,
+      "topics": [
+        "critical points",
+        "second derivative test",
+        "relative extrema"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "f′(0) = 9, which isn't zero, so x = 0 isn't a critical point.",
+        "C": "x = 3 is a critical point, but f″(3) = 6 > 0, so it's a relative minimum.",
+        "D": "f′(5) = 24, which isn't zero, so x = 5 isn't a critical point."
+      }
+    },
+    {
+      "id": "ap_calc_ab_010",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "learning_objective": "CHA-2.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "A farmer has 200 meters of fencing and wants to enclose a rectangular area adjacent to a river (no fencing needed along the river).\n(a) Express the area A as a function of the width x of the rectangle.\n(b) Find the dimensions that maximize the enclosed area.\n(c) What is the maximum area?",
+      "correct_answer": "Part (a): A(x) = x(200 − 2x) = 200x − 2x². Part (b): Width x = 50 m, length = 100 m. Part (c): Maximum area = 5000 m².",
+      "expected_approach": "Set up the constraint equation using 200 m of fencing (two widths + one length), express area in terms of one variable, differentiate and find the critical point.",
+      "explanation": "(a) Let x = width. Fencing: 2x + L = 200, so L = 200 − 2x. A = xL = x(200 − 2x) = 200x − 2x². (b) A′(x) = 200 − 4x = 0 → x = 50. L = 200 − 100 = 100. A″(x) = −4 < 0 confirms maximum. (c) A(50) = 50(100) = 5000 m².",
+      "time_estimate_seconds": 420,
+      "topics": [
+        "optimization",
+        "area",
+        "critical points"
+      ],
+      "bloom_level": "create",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_calc_ab_011",
+      "subject": "ap_calculus_ab",
+      "unit": "Integration and Accumulation of Change",
+      "unit_number": 6,
+      "learning_objective": "CHA-4.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "∫(4x³ − 6x + 2) dx = ?",
+      "choices": [
+        "A) x⁴ − 3x² + 2x + C",
+        "B) 12x² − 6 + C",
+        "C) x⁴ − 6x² + 2x + C",
+        "D) 4x⁴ − 3x² + 2x + C"
+      ],
+      "correct_answer": "A",
+      "expected_approach": "Apply the power rule for antiderivatives term by term.",
+      "explanation": "∫4x³ dx = x⁴, ∫(−6x) dx = −3x², ∫2 dx = 2x. Result: x⁴ − 3x² + 2x + C.",
+      "time_estimate_seconds": 60,
+      "topics": [
+        "antiderivatives",
+        "power rule",
+        "indefinite integrals"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "B": "That's the derivative. Integrate instead: raise each power by one and divide by the new power.",
+        "C": "∫−6x dx = −6·x²/2 = −3x², not −6x².",
+        "D": "∫4x³ dx = 4·x⁴/4 = x⁴. Don't forget to divide by the new exponent."
+      }
+    },
+    {
+      "id": "ap_calc_ab_012",
+      "subject": "ap_calculus_ab",
+      "unit": "Integration and Accumulation of Change",
+      "unit_number": 6,
+      "learning_objective": "CHA-5.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Using the Fundamental Theorem of Calculus, if F(x) = ∫₁ˣ (t² + 1) dt, what is F′(x)?",
+      "choices": [
+        "A) x² + 1",
+        "B) x³/3 + x",
+        "C) 2x",
+        "D) (x² + 1)²"
+      ],
+      "correct_answer": "A",
+      "expected_approach": "Apply the Fundamental Theorem of Calculus Part 1: d/dx ∫ₐˣ f(t) dt = f(x).",
+      "explanation": "By the FTC Part 1, F′(x) = x² + 1.",
+      "time_estimate_seconds": 45,
+      "topics": [
+        "fundamental theorem of calculus",
+        "definite integrals"
+      ],
+      "bloom_level": "understand",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "B": "That's F(x) up to a constant. The FTC says F′(x) is just the integrand evaluated at x.",
+        "C": "That's the derivative of the integrand. FTC gives the integrand itself.",
+        "D": "No squaring happens. F′(x) is the integrand with t replaced by x."
+      }
+    },
+    {
+      "id": "ap_calc_ab_013",
+      "subject": "ap_calculus_ab",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "learning_objective": "FUN-3.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "Consider the differential equation dy/dx = 2xy.\n(a) Find the general solution using separation of variables.\n(b) Find the particular solution satisfying y(0) = 3.\n(c) Sketch the slope field at the points (0, 1), (1, 1), (−1, 1), and (0, −1).",
+      "correct_answer": "Part (a): y = Aeˣ² where A is an arbitrary constant. Part (b): y = 3eˣ². Part (c): Slopes are 0, 2, −2, and 0 respectively.",
+      "expected_approach": "Separate variables, integrate both sides, solve for y, then apply initial condition.",
+      "explanation": "(a) dy/y = 2x dx. ∫(1/y) dy = ∫2x dx. ln|y| = x² + C₁. y = Aeˣ² where A = ±eᶜ¹. (b) y(0) = 3: 3 = Ae⁰ = A. So y = 3eˣ². (c) dy/dx = 2xy: at (0,1): 0; at (1,1): 2; at (−1,1): −2; at (0,−1): 0.",
+      "time_estimate_seconds": 480,
+      "topics": [
+        "separation of variables",
+        "differential equations",
+        "slope fields"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_calc_ab_014",
+      "subject": "ap_calculus_ab",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "learning_objective": "CHA-5.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the area enclosed between y = x² and y = x from x = 0 to x = 1?",
+      "choices": [
+        "A) 1/6",
+        "B) 1/3",
+        "C) 1/2",
+        "D) 2/3"
+      ],
+      "correct_answer": "A",
+      "expected_approach": "Integrate the difference of the upper and lower functions over the interval.",
+      "explanation": "For 0 ≤ x ≤ 1, x ≥ x². Area = ∫₀¹ (x − x²) dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6.",
+      "time_estimate_seconds": 120,
+      "topics": [
+        "area between curves",
+        "definite integrals"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "B": "That's ∫₀¹ x² dx alone. You need the area between the curves: ∫(x − x²) dx.",
+        "C": "That's ∫₀¹ x dx alone. Subtract the lower curve, x².",
+        "D": "Subtract in the right order: on [0, 1], x is above x², so the area is ∫(x − x²) dx = 1/6."
+      }
+    },
+    {
+      "id": "ap_calc_ab_015",
+      "subject": "ap_calculus_ab",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "learning_objective": "CHA-5.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "The region R is bounded by y = √x, y = 0, and x = 4.\n(a) Find the area of R.\n(b) Find the volume of the solid generated when R is revolved about the x-axis.\n(c) Find the volume of the solid generated when R is revolved about the y-axis.",
+      "correct_answer": "Part (a): Area = 16/3. Part (b): Volume = 8π (disk method). Part (c): Volume = 128π/5 (shell method).",
+      "expected_approach": "Use integration for area, disk/washer method for part (b), and shell method for part (c).",
+      "explanation": "(a) A = ∫₀⁴ √x dx = ∫₀⁴ x^(1/2) dx = [2x^(3/2)/3]₀⁴ = 2(8)/3 = 16/3. (b) Disk method: V = π∫₀⁴ (√x)² dx = π∫₀⁴ x dx = π[x²/2]₀⁴ = 8π. (c) Shell method: V = 2π∫₀⁴ x·√x dx = 2π∫₀⁴ x^(3/2) dx = 2π[2x^(5/2)/5]₀⁴ = 2π·(2·32/5) = 128π/5.",
+      "time_estimate_seconds": 540,
+      "topics": [
+        "volume of revolution",
+        "disk method",
+        "shell method",
+        "area"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    }
+  ],
+  "ap_calculus_bc": [
+    {
+      "id": "ap_calc_bc_001",
+      "subject": "ap_calculus_bc",
+      "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+      "unit_number": 9,
+      "learning_objective": "CHA-6.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A particle moves along a curve defined by x(t) = t² − 1 and y(t) = 2t + 3. What is dy/dx at t = 2?",
+      "choices": [
+        "A) 1/2",
+        "B) 4",
+        "C) 1/4",
+        "D) 2"
+      ],
+      "correct_answer": "A",
+      "expected_approach": "Use dy/dx = (dy/dt)/(dx/dt), compute each derivative and evaluate at t = 2.",
+      "explanation": "dx/dt = 2t, dy/dt = 2. dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t. At t = 2: dy/dx = 1/2.",
+      "time_estimate_seconds": 90,
+      "topics": [
+        "parametric equations",
+        "derivatives of parametric curves"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "B": "That's dx/dt at t = 2. dy/dx is (dy/dt) ÷ (dx/dt).",
+        "C": "dx/dt = 2t = 4 at t = 2 and dy/dt = 2, so the ratio is 2/4 = 1/2, not 1/4.",
+        "D": "This flips the ratio. dy/dx = (dy/dt)/(dx/dt), not (dx/dt)/(dy/dt)."
+      }
+    },
+    {
+      "id": "ap_calc_bc_002",
+      "subject": "ap_calculus_bc",
+      "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+      "unit_number": 9,
+      "learning_objective": "CHA-6.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "A curve is given in polar coordinates by r = 2 + 2cos(θ) (a cardioid).\n(a) Find the area enclosed by the curve.\n(b) Find the slope of the tangent line at θ = π/3.",
+      "correct_answer": "Part (a): Area = 6π. Part (b): The slope involves converting to Cartesian via x = r·cos(θ), y = r·sin(θ), differentiating, and evaluating at θ = π/3.",
+      "expected_approach": "For area, use A = (1/2)∫₀²π r² dθ. For slope, convert to parametric form x(θ) = r(θ)cos(θ), y(θ) = r(θ)sin(θ) and compute dy/dx.",
+      "explanation": "(a) A = (1/2)∫₀²π (2 + 2cos θ)² dθ = (1/2)∫₀²π (4 + 8cos θ + 4cos² θ) dθ. Using cos² θ = (1 + cos 2θ)/2: = (1/2)[4(2π) + 0 + 4·π] = (1/2)(8π + 4π) = 6π. (b) x = (2 + 2cos θ)cos θ, y = (2 + 2cos θ)sin θ. dx/dθ = −2sin θ·cos θ + (2 + 2cos θ)(−sin θ), dy/dθ = −2sin θ·sin θ + (2 + 2cos θ)(cos θ). At θ = π/3: evaluate numerically.",
+      "time_estimate_seconds": 540,
+      "topics": [
+        "polar coordinates",
+        "area in polar",
+        "tangent lines"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_calc_bc_003",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "learning_objective": "LIM-7.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "Which of the following series converges?",
+      "choices": [
+        "A) Σ(n=1 to ∞) 1/n",
+        "B) Σ(n=1 to ∞) 1/n²",
+        "C) Σ(n=1 to ∞) n/(n+1)",
+        "D) Σ(n=1 to ∞) (−1)ⁿ"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Identify each series type and apply convergence tests.",
+      "explanation": "A) Harmonic series — diverges. B) p-series with p = 2 > 1 — converges. C) Terms → 1 ≠ 0 — diverges by divergence test. D) Terms do not approach 0 — diverges.",
+      "time_estimate_seconds": 75,
+      "topics": [
+        "convergence tests",
+        "p-series",
+        "harmonic series"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "The harmonic series diverges, even though its terms go to 0.",
+        "C": "Its terms approach 1, not 0, so it diverges by the divergence test.",
+        "D": "Its terms alternate between −1 and 1 and never approach 0, so it diverges."
+      }
+    },
+    {
+      "id": "ap_calc_bc_004",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "learning_objective": "LIM-8.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the interval of convergence for the power series Σ(n=0 to ∞) xⁿ/n!?",
+      "choices": [
+        "A) (−1, 1)",
+        "B) [−1, 1]",
+        "C) (−∞, ∞)",
+        "D) (0, ∞)"
+      ],
+      "correct_answer": "C",
+      "expected_approach": "Apply the ratio test to find the radius of convergence.",
+      "explanation": "Using the ratio test: |a_{n+1}/a_n| = |x|/(n+1) → 0 as n → ∞ for all x. Since the limit is 0 < 1 for all x, the series converges for all real x. This is the Maclaurin series for eˣ. Interval of convergence: (−∞, ∞).",
+      "time_estimate_seconds": 90,
+      "topics": [
+        "power series",
+        "ratio test",
+        "interval of convergence"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "The ratio test limit is |x|/(n + 1) → 0 for every x, so there is no radius limit of 1.",
+        "B": "There are no endpoints to check because the series converges for every real x.",
+        "D": "It converges for negative x too. This is the series for eˣ, defined everywhere."
+      }
+    },
+    {
+      "id": "ap_calc_bc_005",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "learning_objective": "LIM-8.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "Consider the function f(x) = ln(1 + x).\n(a) Write the first four nonzero terms of the Maclaurin series for f(x).\n(b) Determine the radius of convergence.\n(c) Use the series from part (a) to approximate ln(1.5) and bound the error using the alternating series error bound.",
+      "correct_answer": "Part (a): x − x²/2 + x³/3 − x⁴/4. Part (b): R = 1. Part (c): ln(1.5) ≈ 0.5 − 0.125 + 0.0417 − 0.0156 ≈ 0.4010, error < 0.5⁵/5 = 0.00625.",
+      "expected_approach": "Derive the Maclaurin series from the known series for 1/(1+x) by integration, apply ratio test for radius, and use alternating series estimation theorem.",
+      "explanation": "(a) f(x) = ln(1+x) = x − x²/2 + x³/3 − x⁴/4 + ... (b) Ratio test: |a_{n+1}/a_n| = n|x|/(n+1) → |x|. Converges when |x| < 1, so R = 1. (c) At x = 0.5: ln(1.5) ≈ 0.5 − 0.125 + 0.04167 − 0.01563 = 0.4010. Error ≤ |a₅| = (0.5)⁵/5 = 0.00625.",
+      "time_estimate_seconds": 480,
+      "topics": [
+        "Maclaurin series",
+        "Taylor series",
+        "error bounds",
+        "alternating series"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_calc_bc_006",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "learning_objective": "LIM-7.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "The series Σ(n=1 to ∞) (−1)ⁿ⁺¹ · n/(n² + 1) converges by which test?",
+      "choices": [
+        "A) Ratio test",
+        "B) Alternating series test",
+        "C) Comparison test",
+        "D) Root test"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Verify the conditions of the alternating series test: terms decrease and approach 0.",
+      "explanation": "The series alternates in sign. bₙ = n/(n² + 1). (1) lim(n→∞) bₙ = 0 ✓. (2) bₙ is eventually decreasing (can verify by checking bₙ > b_{n+1} for large n). By the alternating series test, the series converges.",
+      "time_estimate_seconds": 90,
+      "topics": [
+        "alternating series test",
+        "convergence"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "The ratio test gives a limit of 1 here, which is inconclusive.",
+        "C": "Comparing the absolute values to 1/n shows they diverge, so comparison can't prove convergence.",
+        "D": "The root test also gives a limit of 1, which is inconclusive."
+      }
+    },
+    {
+      "id": "ap_calc_bc_007",
+      "subject": "ap_calculus_bc",
+      "unit": "Integration and Accumulation of Change (BC)",
+      "unit_number": 6,
+      "learning_objective": "CHA-4.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Evaluate ∫ x·eˣ dx.",
+      "choices": [
+        "A) xeˣ − eˣ + C",
+        "B) x²eˣ/2 + C",
+        "C) xeˣ + C",
+        "D) xeˣ + eˣ + C"
+      ],
+      "correct_answer": "A",
+      "expected_approach": "Apply integration by parts with u = x and dv = eˣ dx.",
+      "explanation": "Let u = x, dv = eˣ dx. Then du = dx, v = eˣ. ∫x·eˣ dx = xeˣ − ∫eˣ dx = xeˣ − eˣ + C.",
+      "time_estimate_seconds": 90,
+      "topics": [
+        "integration by parts",
+        "exponential functions"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "B": "You can't integrate a product factor by factor. Use integration by parts.",
+        "C": "This stops after the first part of integration by parts. You still subtract ∫eˣ dx.",
+        "D": "Sign slip: integration by parts is uv − ∫v du, so subtract eˣ."
+      }
+    },
+    {
+      "id": "ap_calc_bc_008",
+      "subject": "ap_calculus_bc",
+      "unit": "Integration and Accumulation of Change (BC)",
+      "unit_number": 6,
+      "learning_objective": "CHA-4.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "Evaluate ∫ 1/(x² − 4) dx using partial fractions. Show all work.",
+      "correct_answer": "∫ 1/(x² − 4) dx = (1/4)ln|x − 2| − (1/4)ln|x + 2| + C = (1/4)ln|(x − 2)/(x + 2)| + C.",
+      "expected_approach": "Factor the denominator and decompose into partial fractions A/(x−2) + B/(x+2), solve for A and B, then integrate.",
+      "explanation": "x² − 4 = (x − 2)(x + 2). 1/((x−2)(x+2)) = A/(x−2) + B/(x+2). Multiply: 1 = A(x+2) + B(x−2). Set x = 2: 1 = 4A → A = 1/4. Set x = −2: 1 = −4B → B = −1/4. ∫[1/(4(x−2)) − 1/(4(x+2))] dx = (1/4)ln|x−2| − (1/4)ln|x+2| + C.",
+      "time_estimate_seconds": 360,
+      "topics": [
+        "partial fractions",
+        "integration techniques"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_calc_bc_009",
+      "subject": "ap_calculus_bc",
+      "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+      "unit_number": 9,
+      "learning_objective": "CHA-6.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A particle moves along a path with position vector r(t) = ⟨cos(2t), sin(2t)⟩. What is the speed of the particle at any time t?",
+      "choices": [
+        "A) 1",
+        "B) 2",
+        "C) 4",
+        "D) 2t"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Find the velocity vector by differentiating the position, then compute its magnitude.",
+      "explanation": "v(t) = r′(t) = ⟨−2sin(2t), 2cos(2t)⟩. Speed = |v(t)| = √(4sin²(2t) + 4cos²(2t)) = √4 = 2.",
+      "time_estimate_seconds": 90,
+      "topics": [
+        "vector-valued functions",
+        "speed",
+        "parametric motion"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "The 2 inside sin(2t) and cos(2t) comes out when you differentiate, so speed is 2, not 1.",
+        "C": "Speed is the square root of 4sin² + 4cos² = 4, so √4 = 2.",
+        "D": "Speed is constant here. Check: √(4sin²(2t) + 4cos²(2t)) = 2."
+      }
+    },
+    {
+      "id": "ap_calc_bc_010",
+      "subject": "ap_calculus_bc",
+      "unit": "Integration and Accumulation of Change (BC)",
+      "unit_number": 6,
+      "learning_objective": "LIM-6.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "Determine whether the improper integral ∫₁∞ 1/x³ dx converges or diverges. If it converges, find its value.",
+      "correct_answer": "The integral converges to 1/2.",
+      "expected_approach": "Rewrite as a limit, evaluate the antiderivative, and compute the limit as the upper bound approaches infinity.",
+      "explanation": "∫₁∞ x⁻³ dx = lim(b→∞) ∫₁ᵇ x⁻³ dx = lim(b→∞) [−1/(2x²)]₁ᵇ = lim(b→∞) [−1/(2b²) + 1/2] = 0 + 1/2 = 1/2. The integral converges to 1/2.",
+      "time_estimate_seconds": 240,
+      "topics": [
+        "improper integrals",
+        "convergence",
+        "limits"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    }
+  ],
+  "ap_physics_c_mech": [
+    {
+      "id": "ap_phys_mech_001",
+      "subject": "ap_physics_c_mech",
+      "unit": "Kinematics",
+      "unit_number": 1,
+      "learning_objective": "KIN-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A ball is thrown vertically upward with an initial velocity of 20 m/s. How long does it take to reach its maximum height? (g = 10 m/s²)",
+      "choices": [
+        "A) 1 s",
+        "B) 2 s",
+        "C) 4 s",
+        "D) 10 s"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Use v = v₀ − gt and set v = 0 at maximum height.",
+      "explanation": "At maximum height, v = 0. 0 = 20 − 10t → t = 2 s.",
+      "time_estimate_seconds": 45,
+      "topics": [
+        "kinematics",
+        "projectile motion",
+        "free fall"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Velocity drops by 10 m/s each second, so going from 20 to 0 takes 2 s.",
+        "C": "That's the whole up-and-down trip. The top is at the halfway point.",
+        "D": "Divide speed by g: 20/10 = 2 s."
+      }
+    },
+    {
+      "id": "ap_phys_mech_002",
+      "subject": "ap_physics_c_mech",
+      "unit": "Kinematics",
+      "unit_number": 1,
+      "learning_objective": "KIN-2.A",
+      "question_type": "free_response",
+      "difficulty": "medium",
+      "prompt": "The position of a particle along the x-axis is given by x(t) = 3t³ − 12t² + 9t + 5 (in meters, with t in seconds).\n(a) Find the velocity as a function of time.\n(b) Find the acceleration as a function of time.\n(c) At what times is the particle at rest?\n(d) Find the total distance traveled from t = 0 to t = 3 s.",
+      "correct_answer": "Part (a): v(t) = 9t² − 24t + 9. Part (b): a(t) = 18t − 24. Part (c): t = 1/3 s and t = 3 s (solving 9t² − 24t + 9 = 0 → 3t² − 8t + 3 = 0). Part (d): Evaluate position at turning points and endpoints, sum absolute displacements.",
+      "expected_approach": "Differentiate position to get velocity and acceleration. Set velocity to zero to find when particle is at rest. For total distance, account for changes in direction.",
+      "explanation": "(a) v(t) = dx/dt = 9t² − 24t + 9. (b) a(t) = dv/dt = 18t − 24. (c) 9t² − 24t + 9 = 0 → 3t² − 8t + 3 = 0. t = (8 ± √(64 − 36))/6 = (8 ± √28)/6. t ≈ 0.45 s and t ≈ 2.22 s. (d) Calculate x at t = 0, 0.45, 2.22, and 3. Sum |Δx| for each interval.",
+      "time_estimate_seconds": 480,
+      "topics": [
+        "kinematics",
+        "calculus-based motion",
+        "velocity",
+        "acceleration"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_phys_mech_003",
+      "subject": "ap_physics_c_mech",
+      "unit": "Newton's Laws of Motion",
+      "unit_number": 2,
+      "learning_objective": "DYN-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 5 kg block is on a frictionless incline of 30°. What is the acceleration of the block down the incline? (g = 10 m/s²)",
+      "choices": [
+        "A) 3 m/s²",
+        "B) 5 m/s²",
+        "C) 8.66 m/s²",
+        "D) 10 m/s²"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Resolve the gravitational force along and perpendicular to the incline. The component along the incline is mg·sin θ.",
+      "explanation": "F_parallel = mg·sin(30°) = 5(10)(0.5) = 25 N. a = F/m = 25/5 = 5 m/s².",
+      "time_estimate_seconds": 75,
+      "topics": [
+        "Newton's second law",
+        "inclined plane",
+        "force components"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Use sin 30° = 0.5 for the component along the incline.",
+        "C": "That uses cos 30°. The component along the incline is g·sin θ.",
+        "D": "That's free fall. On the incline only g·sin θ acts along the surface."
+      }
+    },
+    {
+      "id": "ap_phys_mech_004",
+      "subject": "ap_physics_c_mech",
+      "unit": "Newton's Laws of Motion",
+      "unit_number": 2,
+      "learning_objective": "DYN-2.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "Two blocks of masses m₁ = 3 kg and m₂ = 5 kg are connected by a light string over a frictionless, massless pulley (Atwood machine).\n(a) Draw free-body diagrams for both blocks.\n(b) Derive an expression for the acceleration of the system.\n(c) Find the tension in the string.\n(d) If the system starts from rest, how far does m₂ fall in 2 seconds?",
+      "correct_answer": "Part (b): a = (m₂ − m₁)g/(m₁ + m₂) = 2g/8 = 2.5 m/s². Part (c): T = 2m₁m₂g/(m₁ + m₂) = 37.5 N. Part (d): d = ½at² = ½(2.5)(4) = 5 m.",
+      "expected_approach": "Apply Newton's second law to each block separately, noting that the magnitudes of acceleration are equal and the string tension is the same throughout.",
+      "explanation": "(a) For m₁: T − m₁g = m₁a. For m₂: m₂g − T = m₂a. (b) Adding: (m₂ − m₁)g = (m₁ + m₂)a → a = (5−3)(10)/(3+5) = 20/8 = 2.5 m/s². (c) T = m₁(g + a) = 3(10 + 2.5) = 37.5 N. (d) d = ½at² = ½(2.5)(4) = 5 m.",
+      "time_estimate_seconds": 540,
+      "topics": [
+        "Atwood machine",
+        "Newton's second law",
+        "tension",
+        "systems"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_phys_mech_005",
+      "subject": "ap_physics_c_mech",
+      "unit": "Work, Energy, and Power",
+      "unit_number": 3,
+      "learning_objective": "ENE-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A 2 kg object moves with a speed of 6 m/s. What is its kinetic energy?",
+      "choices": [
+        "A) 12 J",
+        "B) 24 J",
+        "C) 36 J",
+        "D) 72 J"
+      ],
+      "correct_answer": "C",
+      "expected_approach": "Apply KE = ½mv².",
+      "explanation": "KE = ½mv² = ½(2)(6²) = ½(2)(36) = 36 J.",
+      "time_estimate_seconds": 30,
+      "topics": [
+        "kinetic energy",
+        "work-energy theorem"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Square the speed: KE = ½mv², so use 36, not 6.",
+        "B": "Use ½mv² = ½(2)(36). The ½ and the 2 cancel, leaving 36.",
+        "D": "Don't forget the ½ in ½mv²."
+      }
+    },
+    {
+      "id": "ap_phys_mech_006",
+      "subject": "ap_physics_c_mech",
+      "unit": "Work, Energy, and Power",
+      "unit_number": 3,
+      "learning_objective": "ENE-2.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "A variable force F(x) = 6x² (in newtons, with x in meters) acts on a 4 kg object initially at rest at x = 0.\n(a) Calculate the work done by the force as the object moves from x = 0 to x = 3 m.\n(b) Find the speed of the object at x = 3 m.\n(c) Find the power delivered by the force at x = 3 m.",
+      "correct_answer": "Part (a): W = ∫₀³ 6x² dx = 54 J. Part (b): v = √(2W/m) = √(27) = 3√3 m/s ≈ 5.20 m/s. Part (c): P = F·v = 54 · 3√3 = 162√3 W ≈ 280.6 W.",
+      "expected_approach": "Integrate the variable force to find work, apply work-energy theorem for speed, and use P = Fv for instantaneous power.",
+      "explanation": "(a) W = ∫₀³ 6x² dx = [2x³]₀³ = 2(27) = 54 J. (b) W = ½mv² → 54 = ½(4)v² → v² = 27 → v = 3√3 ≈ 5.20 m/s. (c) At x = 3: F = 6(9) = 54 N. P = Fv = 54(3√3) = 162√3 ≈ 280.6 W.",
+      "time_estimate_seconds": 420,
+      "topics": [
+        "work by variable force",
+        "integration",
+        "power",
+        "work-energy theorem"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_phys_mech_007",
+      "subject": "ap_physics_c_mech",
+      "unit": "Systems of Particles and Linear Momentum",
+      "unit_number": 4,
+      "learning_objective": "MOM-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 3 kg ball moving at 4 m/s collides head-on with a 1 kg ball at rest. If the collision is perfectly elastic, what is the velocity of the 1 kg ball after the collision?",
+      "choices": [
+        "A) 4 m/s",
+        "B) 6 m/s",
+        "C) 3 m/s",
+        "D) 8 m/s"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Use the elastic collision formulas: v₂ = 2m₁v₁/(m₁ + m₂).",
+      "explanation": "For elastic collision: v₂ = 2m₁v₁/(m₁ + m₂) = 2(3)(4)/(3+1) = 24/4 = 6 m/s.",
+      "time_estimate_seconds": 90,
+      "topics": [
+        "elastic collision",
+        "conservation of momentum",
+        "conservation of energy"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Only equal masses swap velocities. Here the heavier ball pushes the light one faster.",
+        "C": "That treats the collision as perfectly inelastic or mixes up the masses. Use v₂ = 2m₁v₁/(m₁ + m₂).",
+        "D": "Check the denominator: 2(3)(4)/(3 + 1) = 6, not 24/3."
+      }
+    },
+    {
+      "id": "ap_phys_mech_008",
+      "subject": "ap_physics_c_mech",
+      "unit": "Systems of Particles and Linear Momentum",
+      "unit_number": 4,
+      "learning_objective": "MOM-2.A",
+      "question_type": "free_response",
+      "difficulty": "medium",
+      "prompt": "A 2000 kg truck traveling east at 15 m/s collides with a 1000 kg car traveling north at 20 m/s. The vehicles lock together after the collision.\n(a) Find the speed of the combined wreckage immediately after collision.\n(b) Find the direction of the combined wreckage (angle from east).",
+      "correct_answer": "Part (a): v ≈ 12.0 m/s. Part (b): θ ≈ 33.7° north of east.",
+      "expected_approach": "Apply conservation of momentum in both x and y directions, then find the magnitude and direction of the resultant velocity.",
+      "explanation": "(a) pₓ = 2000(15) = 30000 kg·m/s. p_y = 1000(20) = 20000 kg·m/s. Total mass = 3000 kg. vₓ = 30000/3000 = 10 m/s. v_y = 20000/3000 = 6.67 m/s. v = √(10² + 6.67²) = √(100 + 44.4) = √144.4 ≈ 12.0 m/s. (b) θ = arctan(6.67/10) ≈ 33.7° north of east.",
+      "time_estimate_seconds": 360,
+      "topics": [
+        "2D collisions",
+        "conservation of momentum",
+        "inelastic collision"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_phys_mech_009",
+      "subject": "ap_physics_c_mech",
+      "unit": "Rotation",
+      "unit_number": 5,
+      "learning_objective": "ROT-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A uniform solid cylinder of mass M and radius R rolls without slipping down an incline. What is the acceleration of the center of mass? (The moment of inertia of a solid cylinder about its axis is I = ½MR².)",
+      "choices": [
+        "A) g·sin θ",
+        "B) (2/3)g·sin θ",
+        "C) (1/2)g·sin θ",
+        "D) (3/5)g·sin θ"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Apply Newton's second law for translation and rotation, with the rolling constraint a = αR.",
+      "explanation": "For rolling without slipping: Mg·sin θ − f = Ma and fR = Iα = (½MR²)(a/R). So f = Ma/2. Substituting: Mg·sin θ − Ma/2 = Ma → Mg·sin θ = (3/2)Ma → a = (2/3)g·sin θ.",
+      "time_estimate_seconds": 150,
+      "topics": [
+        "rotational dynamics",
+        "rolling motion",
+        "moment of inertia"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "That ignores rotation. Some energy goes into spinning, so the acceleration is smaller.",
+        "C": "Too much is removed. With I = ½MR², a = g sin θ / (1 + ½) = (2/3)g sin θ.",
+        "D": "(3/5) doesn't come from any standard shape here. Use 1/(1 + I/MR²) = 2/3."
+      }
+    },
+    {
+      "id": "ap_phys_mech_010",
+      "subject": "ap_physics_c_mech",
+      "unit": "Rotation",
+      "unit_number": 5,
+      "learning_objective": "ROT-2.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "A thin uniform rod of mass M = 2 kg and length L = 1.2 m is pivoted at one end and released from a horizontal position.\n(a) What is the moment of inertia of the rod about the pivot? (I = ML²/3 for a rod about one end)\n(b) What is the angular acceleration at the moment of release?\n(c) What is the angular velocity when the rod reaches the vertical position?\n(d) What is the speed of the free end at the vertical position?",
+      "correct_answer": "Part (a): I = ML²/3 = 2(1.44)/3 = 0.96 kg·m². Part (b): α = τ/I = Mg(L/2)/I = 2(10)(0.6)/0.96 = 12.5 rad/s². Part (c): ω = √(3g/L) = √(25) = 5 rad/s. Part (d): v = ωL = 6 m/s.",
+      "expected_approach": "Calculate moment of inertia, find torque about pivot, use rotational form of Newton's second law, then apply energy conservation for the swing.",
+      "explanation": "(a) I = ML²/3 = 2(1.44)/3 = 0.96 kg·m². (b) Torque = Mg(L/2) = 2(10)(0.6) = 12 N·m. α = τ/I = 12/0.96 = 12.5 rad/s². (c) Energy conservation: Mg(L/2) = ½Iω² → 2(10)(0.6) = ½(0.96)ω² → 12 = 0.48ω² → ω² = 25 → ω = 5 rad/s. (d) v = ωL = 5(1.2) = 6 m/s.",
+      "time_estimate_seconds": 480,
+      "topics": [
+        "rotational dynamics",
+        "torque",
+        "energy conservation",
+        "angular velocity"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_phys_mech_011",
+      "subject": "ap_physics_c_mech",
+      "unit": "Oscillations",
+      "unit_number": 6,
+      "learning_objective": "OSC-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A 0.5 kg mass on a spring oscillates with a period of 2 s. What is the spring constant?",
+      "choices": [
+        "A) π² N/m",
+        "B) 2π² N/m",
+        "C) π²/2 N/m",
+        "D) 4π² N/m"
+      ],
+      "correct_answer": "C",
+      "expected_approach": "Use T = 2π√(m/k) and solve for k.",
+      "explanation": "T = 2π√(m/k). Squaring: T² = 4π²m/k. Solving for k: k = 4π²m/T² = 4π²(0.5)/(2²) = 2π²/4 = π²/2 N/m.",
+      "time_estimate_seconds": 60,
+      "topics": [
+        "simple harmonic motion",
+        "spring constant",
+        "period"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Divide by T² = 4: k = 4π²(0.5)/4 = π²/2.",
+        "B": "You forgot to divide by T². k = 4π²m/T².",
+        "D": "Use m = 0.5 kg and T² = 4: k = 4π²(0.5)/4."
+      }
+    },
+    {
+      "id": "ap_phys_mech_012",
+      "subject": "ap_physics_c_mech",
+      "unit": "Oscillations",
+      "unit_number": 6,
+      "learning_objective": "OSC-1.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "A block of mass m = 0.4 kg is attached to a horizontal spring (k = 160 N/m) on a frictionless surface. The block is displaced 0.1 m from equilibrium and released.\n(a) Write the equation of motion x(t) for the block.\n(b) Find the maximum speed of the block.\n(c) Find the total mechanical energy of the system.\n(d) At what displacement from equilibrium is the kinetic energy equal to the potential energy?",
+      "correct_answer": "Part (a): x(t) = 0.1·cos(20t) m. Part (b): v_max = Aω = 0.1(20) = 2 m/s. Part (c): E = ½kA² = ½(160)(0.01) = 0.8 J. Part (d): x = A/√2 = 0.1/√2 ≈ 0.0707 m.",
+      "expected_approach": "Find angular frequency ω = √(k/m), write x(t) = A·cos(ωt), use energy relationships for max speed and equal KE/PE.",
+      "explanation": "(a) ω = √(k/m) = √(160/0.4) = √400 = 20 rad/s. x(t) = 0.1·cos(20t). (b) v_max = Aω = 0.1(20) = 2 m/s. (c) E = ½kA² = ½(160)(0.01) = 0.8 J. (d) When KE = PE: ½kx² = ½k(A² − x²)/1... Actually E = ½kA². PE = ½kx². KE = E − PE = ½k(A² − x²). Set KE = PE: ½k(A² − x²) = ½kx² → A² − x² = x² → x² = A²/2 → x = A/√2 = 0.1/√2 ≈ 0.0707 m.",
+      "time_estimate_seconds": 420,
+      "topics": [
+        "simple harmonic motion",
+        "energy in SHM",
+        "angular frequency"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    }
+  ],
+  "ap_physics_c_em": [
+    {
+      "id": "ap_phys_em_001",
+      "subject": "ap_physics_c_em",
+      "unit": "Electrostatics",
+      "unit_number": 1,
+      "learning_objective": "ELE-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "Two point charges, +3 μC and −3 μC, are separated by 0.1 m. What is the magnitude of the electrostatic force between them? (k = 9 × 10⁹ N·m²/C²)",
+      "choices": [
+        "A) 0.81 N",
+        "B) 8.1 N",
+        "C) 81 N",
+        "D) 810 N"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Apply Coulomb's law: F = k|q₁q₂|/r².",
+      "explanation": "F = k|q₁q₂|/r² = 9×10⁹ × (3×10⁻⁶)² / (0.1)² = 9×10⁹ × 9×10⁻¹² / 0.01 = 81×10⁻³/0.01 = 8.1 N.",
+      "time_estimate_seconds": 60,
+      "topics": [
+        "Coulomb's law",
+        "electrostatic force"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Divide by r² = 0.01, not by 0.1.",
+        "C": "Check the powers of ten: (3×10⁻⁶)² = 9×10⁻¹².",
+        "D": "Check the powers of ten: (3×10⁻⁶)² = 9×10⁻¹², not 9×10⁻¹⁰."
+      }
+    },
+    {
+      "id": "ap_phys_em_002",
+      "subject": "ap_physics_c_em",
+      "unit": "Electrostatics",
+      "unit_number": 1,
+      "learning_objective": "ELE-2.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "A thin ring of radius R carries a total positive charge Q uniformly distributed.\n(a) Derive an expression for the electric field along the axis of the ring at a distance x from the center.\n(b) At what distance x is the electric field maximum? Express your answer in terms of R.\n(c) What is the electric field at x = 0 and as x → ∞? Explain physically.",
+      "correct_answer": "Part (a): E = kQx/(x² + R²)^(3/2). Part (b): x = R/√2. Part (c): E = 0 at x = 0 (by symmetry) and E → 0 as x → ∞ (field falls off).",
+      "expected_approach": "Set up the integral using symmetry (only axial components survive), then differentiate to find the maximum.",
+      "explanation": "(a) By symmetry, perpendicular components cancel. Each element dq at distance r = √(x² + R²) contributes dE_x = k·dq·x/(x² + R²)^(3/2). Integrating: E = kQx/(x² + R²)^(3/2). (b) dE/dx = 0: kQ[(x² + R²)^(3/2) − x·(3/2)(x²+R²)^(1/2)·2x] / (x²+R²)³ = 0. Numerator: (x²+R²) − 3x² = 0 → R² = 2x² → x = R/√2. (c) At x = 0: E = 0 (symmetric contributions cancel). As x → ∞: E ≈ kQ/x² → 0.",
+      "time_estimate_seconds": 600,
+      "topics": [
+        "electric field",
+        "charge distributions",
+        "Gauss's law",
+        "optimization"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_phys_em_003",
+      "subject": "ap_physics_c_em",
+      "unit": "Conductors, Capacitors, Dielectrics",
+      "unit_number": 2,
+      "learning_objective": "CAP-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A parallel plate capacitor with capacitance C = 10 μF is charged to 100 V. What is the energy stored in the capacitor?",
+      "choices": [
+        "A) 0.005 J",
+        "B) 0.05 J",
+        "C) 0.5 J",
+        "D) 5 J"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Use the energy formula U = ½CV².",
+      "explanation": "U = ½CV² = ½(10×10⁻⁶)(100)² = ½(10⁻⁵)(10⁴) = 0.05 J.",
+      "time_estimate_seconds": 45,
+      "topics": [
+        "capacitance",
+        "energy storage",
+        "parallel plates"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Square the voltage: (100)² = 10⁴.",
+        "C": "Convert μF: 10 μF = 10⁻⁵ F.",
+        "D": "Don't drop the ½, and convert μF to F."
+      }
+    },
+    {
+      "id": "ap_phys_em_004",
+      "subject": "ap_physics_c_em",
+      "unit": "Conductors, Capacitors, Dielectrics",
+      "unit_number": 2,
+      "learning_objective": "CAP-1.A",
+      "question_type": "free_response",
+      "difficulty": "medium",
+      "prompt": "Three capacitors C₁ = 2 μF, C₂ = 3 μF, and C₃ = 6 μF are connected in the following way: C₁ and C₂ are in series, and their combination is in parallel with C₃. A 12 V battery is connected across the combination.\n(a) Find the equivalent capacitance.\n(b) Find the total charge stored.\n(c) Find the voltage across each capacitor.",
+      "correct_answer": "Part (a): C_eq = 1.2 + 6 = 7.2 μF. Part (b): Q_total = 7.2 × 12 = 86.4 μC. Part (c): V across C₃ = 12 V, V across C₁ = 7.2 V, V across C₂ = 4.8 V.",
+      "expected_approach": "Find the series combination of C₁ and C₂ first, then combine in parallel with C₃. Use charge and voltage relationships.",
+      "explanation": "(a) C₁ and C₂ in series: 1/C₁₂ = 1/2 + 1/3 = 5/6 → C₁₂ = 6/5 = 1.2 μF. C_eq = C₁₂ + C₃ = 1.2 + 6 = 7.2 μF. (b) Q_total = C_eq × V = 7.2 × 12 = 86.4 μC. (c) C₃ is in parallel → V₃ = 12 V, Q₃ = 72 μC. For series combination: Q₁₂ = Q_total − Q₃ = 14.4 μC. V₁ = Q₁₂/C₁ = 14.4/2 = 7.2 V. V₂ = Q₁₂/C₂ = 14.4/3 = 4.8 V.",
+      "time_estimate_seconds": 420,
+      "topics": [
+        "capacitor combinations",
+        "series",
+        "parallel",
+        "voltage division"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_phys_em_005",
+      "subject": "ap_physics_c_em",
+      "unit": "Electric Circuits",
+      "unit_number": 3,
+      "learning_objective": "CIR-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "In an RC circuit with R = 1000 Ω and C = 500 μF, what is the time constant τ?",
+      "choices": [
+        "A) 0.05 s",
+        "B) 0.5 s",
+        "C) 2 s",
+        "D) 5 s"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Calculate τ = RC.",
+      "explanation": "τ = RC = 1000 × 500 × 10⁻⁶ = 0.5 s.",
+      "time_estimate_seconds": 30,
+      "topics": [
+        "RC circuits",
+        "time constant"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "500 μF is 5×10⁻⁴ F, so τ = 1000 × 5×10⁻⁴ = 0.5 s.",
+        "C": "τ = RC, not R/C or 1/(RC).",
+        "D": "Check the conversion: 500 μF = 0.0005 F."
+      }
+    },
+    {
+      "id": "ap_phys_em_006",
+      "subject": "ap_physics_c_em",
+      "unit": "Electric Circuits",
+      "unit_number": 3,
+      "learning_objective": "CIR-2.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "An RC circuit consists of a 12 V battery, a switch, a 2 kΩ resistor, and a 100 μF capacitor, all in series. At t = 0, the switch is closed and the capacitor is initially uncharged.\n(a) Write the expression for the charge q(t) on the capacitor as a function of time.\n(b) Write the expression for the current i(t) in the circuit.\n(c) How long does it take for the capacitor to charge to 75% of its maximum charge?\n(d) What is the energy stored in the capacitor after a very long time?",
+      "correct_answer": "Part (a): q(t) = 1.2 × 10⁻³(1 − e^(−t/0.2)) C. Part (b): i(t) = 6 × 10⁻³ · e^(−t/0.2) A. Part (c): t = −0.2·ln(0.25) ≈ 0.277 s. Part (d): U = ½CV² = ½(100×10⁻⁶)(144) = 7.2 × 10⁻³ J.",
+      "expected_approach": "Use the RC charging equations q(t) = Q_max(1 − e^(−t/τ)) and i(t) = (V/R)e^(−t/τ). Set q = 0.75Q_max and solve for t.",
+      "explanation": "(a) τ = RC = 2000(100×10⁻⁶) = 0.2 s. Q_max = CV = 100×10⁻⁶ × 12 = 1.2×10⁻³ C. q(t) = 1.2×10⁻³(1 − e^(−t/0.2)). (b) i(t) = (V/R)e^(−t/τ) = (12/2000)e^(−t/0.2) = 6×10⁻³ e^(−t/0.2) A. (c) 0.75 = 1 − e^(−t/0.2) → e^(−t/0.2) = 0.25 → −t/0.2 = ln(0.25) → t = −0.2·ln(0.25) ≈ 0.277 s. (d) U = ½CV² = ½(10⁻⁴)(144) = 7.2×10⁻³ J = 7.2 mJ.",
+      "time_estimate_seconds": 540,
+      "topics": [
+        "RC circuits",
+        "exponential charging",
+        "time constant",
+        "energy"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_phys_em_007",
+      "subject": "ap_physics_c_em",
+      "unit": "Magnetic Fields",
+      "unit_number": 4,
+      "learning_objective": "MAG-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A proton moves with velocity v = 3 × 10⁶ m/s perpendicular to a uniform magnetic field B = 0.5 T. What is the radius of its circular path? (m_p = 1.67 × 10⁻²⁷ kg, q = 1.6 × 10⁻¹⁹ C)",
+      "choices": [
+        "A) 0.0313 m",
+        "B) 0.0626 m",
+        "C) 0.313 m",
+        "D) 6.26 m"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Set the magnetic force equal to centripetal force: qvB = mv²/r, solve for r = mv/(qB).",
+      "explanation": "r = mv/(qB) = (1.67×10⁻²⁷)(3×10⁶)/((1.6×10⁻¹⁹)(0.5)) = 5.01×10⁻²¹ / 8×10⁻²⁰ = 0.0626 m.",
+      "time_estimate_seconds": 90,
+      "topics": [
+        "magnetic force",
+        "circular motion",
+        "charged particles"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Check the division: 5.01×10⁻²¹ / 8×10⁻²⁰ ≈ 0.0626.",
+        "C": "Watch the powers of ten in qB = 8×10⁻²⁰.",
+        "D": "r = mv/(qB). Don't multiply by B."
+      }
+    },
+    {
+      "id": "ap_phys_em_008",
+      "subject": "ap_physics_c_em",
+      "unit": "Magnetic Fields",
+      "unit_number": 4,
+      "learning_objective": "MAG-2.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "A long straight wire carries a current I = 10 A.\n(a) Using Ampère's law, derive the expression for the magnetic field at a distance r from the wire.\n(b) Calculate the magnetic field at r = 5 cm.\n(c) A second parallel wire carrying 5 A in the same direction is placed 10 cm away. Find the force per unit length between the wires and state whether it is attractive or repulsive.",
+      "correct_answer": "Part (a): B = μ₀I/(2πr). Part (b): B = 4 × 10⁻⁵ T. Part (c): F/L = μ₀I₁I₂/(2πd) = 10⁻⁴ N/m, attractive.",
+      "expected_approach": "Apply Ampère's law with a circular Amperian loop, then use the force-per-length formula for parallel currents.",
+      "explanation": "(a) By Ampère's law: ∮B·dl = μ₀I_enc. For a circular loop of radius r: B(2πr) = μ₀I → B = μ₀I/(2πr). (b) B = (4π×10⁻⁷)(10)/(2π×0.05) = 4×10⁻⁶/0.1 = 4×10⁻⁵ T = 40 μT. (c) F/L = μ₀I₁I₂/(2πd) = (4π×10⁻⁷)(10)(5)/(2π×0.1) = 2×10⁻⁵/0.2 = 10⁻⁴ N/m. Parallel currents in same direction attract.",
+      "time_estimate_seconds": 540,
+      "topics": [
+        "Ampère's law",
+        "magnetic field of wire",
+        "force between parallel wires"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_phys_em_009",
+      "subject": "ap_physics_c_em",
+      "unit": "Electromagnetism",
+      "unit_number": 5,
+      "learning_objective": "EMI-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A circular loop of wire with area 0.05 m² is in a uniform magnetic field that increases from 0.2 T to 0.8 T in 0.3 s. The plane of the loop is perpendicular to the field. What is the magnitude of the induced EMF?",
+      "choices": [
+        "A) 0.05 V",
+        "B) 0.1 V",
+        "C) 0.5 V",
+        "D) 1.0 V"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Apply Faraday's law: EMF = −dΦ/dt = −A·(ΔB/Δt).",
+      "explanation": "ΔΦ = A·ΔB = 0.05 × (0.8 − 0.2) = 0.05 × 0.6 = 0.03 Wb. |EMF| = ΔΦ/Δt = 0.03/0.3 = 0.1 V.",
+      "time_estimate_seconds": 75,
+      "topics": [
+        "Faraday's law",
+        "electromagnetic induction",
+        "magnetic flux"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "That's A·ΔB without dividing by the time. EMF = ΔΦ/Δt.",
+        "C": "Use the change in field, 0.6 T, times area 0.05 m², then divide by 0.3 s.",
+        "D": "Use ΔB = 0.6 T, not the final field, and include the area."
+      }
+    },
+    {
+      "id": "ap_phys_em_010",
+      "subject": "ap_physics_c_em",
+      "unit": "Electromagnetism",
+      "unit_number": 5,
+      "learning_objective": "EMI-2.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "A rectangular loop of wire (width w = 0.2 m, length l = 0.5 m, resistance R = 4 Ω) moves with constant velocity v = 3 m/s into a region of uniform magnetic field B = 0.8 T (directed into the page). The loop enters from the left.\n(a) What is the induced EMF as the loop enters the field region?\n(b) What is the current in the loop and in what direction does it flow?\n(c) What is the force required to maintain constant velocity as the loop enters the field?\n(d) What power is dissipated in the loop?",
+      "correct_answer": "Part (a): EMF = Bwv = 0.8(0.2)(3) = 0.48 V. Part (b): I = EMF/R = 0.12 A, counterclockwise (by Lenz's law). Part (c): F = BIw = 0.8(0.12)(0.2) = 0.0192 N. Part (d): P = I²R = (0.12)²(4) = 0.0576 W.",
+      "expected_approach": "Use motional EMF = Bwv, Ohm's law for current, Lenz's law for direction, and F = BIL for the retarding force.",
+      "explanation": "(a) EMF = Bwv = 0.8 × 0.2 × 3 = 0.48 V. (b) I = EMF/R = 0.48/4 = 0.12 A. By Lenz's law, the induced current opposes the increase in flux (into page), so current flows counterclockwise. (c) The magnetic force on the entering side opposes motion: F = BIw = 0.8(0.12)(0.2) = 0.0192 N. This force must be overcome to maintain constant velocity. (d) P = I²R = (0.12)²(4) = 0.0576 W. Alternatively, P = Fv = 0.0192 × 3 = 0.0576 W.",
+      "time_estimate_seconds": 540,
+      "topics": [
+        "motional EMF",
+        "Lenz's law",
+        "electromagnetic induction",
+        "power"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem"
+    }
+  ],
+  "ap_chemistry": [
+    {
+      "id": "ap_chem_001",
+      "subject": "ap_chemistry",
+      "unit": "Atomic Structure and Properties",
+      "unit_number": 1,
+      "learning_objective": "SAP-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "Which of the following atoms has the largest atomic radius?",
+      "choices": [
+        "A) Na",
+        "B) Mg",
+        "C) Al",
+        "D) Si"
+      ],
+      "correct_answer": "A",
+      "expected_approach": "Apply the periodic trend: atomic radius decreases across a period due to increasing nuclear charge.",
+      "explanation": "Across period 3, atomic radius decreases from left to right due to increasing effective nuclear charge. Na has the largest radius as it is farthest left.",
+      "time_estimate_seconds": 30,
+      "topics": [
+        "atomic radius",
+        "periodic trends"
+      ],
+      "bloom_level": "remember",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "B": "Radius shrinks across a period as nuclear charge grows, and Mg is right of Na.",
+        "C": "Al is further right than Na, so its stronger effective nuclear charge pulls electrons closer.",
+        "D": "Si is the furthest right of these, so it's the smallest."
+      }
+    },
+    {
+      "id": "ap_chem_002",
+      "subject": "ap_chemistry",
+      "unit": "Atomic Structure and Properties",
+      "unit_number": 1,
+      "learning_objective": "SAP-1.B",
+      "question_type": "free_response",
+      "difficulty": "medium",
+      "prompt": "Consider the elements Li, C, N, O, and F.\n(a) Arrange these elements in order of increasing first ionization energy. Explain the trend.\n(b) Explain why nitrogen has a higher first ionization energy than oxygen, despite oxygen being to the right of nitrogen on the periodic table.",
+      "correct_answer": "Part (a): Li < C < O < N < F (with the N > O exception). Part (b): Nitrogen's 2p³ configuration is half-filled and extra stable. Removing an electron from oxygen's paired 2p⁴ electron is easier due to electron-electron repulsion in the paired orbital.",
+      "expected_approach": "Use periodic trends for ionization energy with the exception due to half-filled subshell stability.",
+      "explanation": "(a) General trend: IE increases across a period. Order: Li < C < O < N < F. But note N > O. (b) Nitrogen has a half-filled 2p³ configuration (one electron in each 2p orbital). This is especially stable. Oxygen (2p⁴) has one orbital with a paired electron, and the electron-electron repulsion makes it easier to remove, so IE(O) < IE(N).",
+      "time_estimate_seconds": 360,
+      "topics": [
+        "ionization energy",
+        "electron configuration",
+        "periodic trends"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_chem_003",
+      "subject": "ap_chemistry",
+      "unit": "Molecular and Ionic Compound Structure and Properties",
+      "unit_number": 2,
+      "learning_objective": "SAP-2.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the hybridization of the central atom in SF₄?",
+      "choices": [
+        "A) sp²",
+        "B) sp³",
+        "C) sp³d",
+        "D) sp³d²"
+      ],
+      "correct_answer": "C",
+      "expected_approach": "Count the number of electron domains (bonding + lone pairs) around sulfur to determine hybridization.",
+      "explanation": "SF₄: S has 6 valence electrons, bonds to 4 F atoms, leaving 1 lone pair. Total electron domains = 5 (4 bonds + 1 lone pair). 5 electron domains → sp³d hybridization. The molecular geometry is see-saw.",
+      "time_estimate_seconds": 75,
+      "topics": [
+        "hybridization",
+        "molecular geometry",
+        "VSEPR"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "sp² has 3 electron domains. SF₄ has 5: 4 bonds and 1 lone pair.",
+        "B": "sp³ has 4 domains. Don't forget sulfur's lone pair.",
+        "D": "sp³d² needs 6 domains. SF₄ has 5."
+      }
+    },
+    {
+      "id": "ap_chem_004",
+      "subject": "ap_chemistry",
+      "unit": "Molecular and Ionic Compound Structure and Properties",
+      "unit_number": 2,
+      "learning_objective": "SAP-2.B",
+      "question_type": "free_response",
+      "difficulty": "medium",
+      "prompt": "Consider the molecules BF₃, NF₃, and ClF₃.\n(a) Draw the Lewis structure for each molecule.\n(b) Determine the molecular geometry of each.\n(c) Which molecules are polar? Explain using molecular symmetry.",
+      "correct_answer": "Part (a): BF₃ has 3 bonds and no lone pairs on B; NF₃ has 3 bonds and 1 lone pair on N; ClF₃ has 3 bonds and 2 lone pairs on Cl. Part (b): BF₃ is trigonal planar, NF₃ is trigonal pyramidal, ClF₃ is T-shaped. Part (c): NF₃ and ClF₃ are polar due to asymmetric geometry; BF₃ is nonpolar due to symmetric arrangement.",
+      "expected_approach": "Draw Lewis structures, count electron domains, determine geometry with VSEPR, and assess polarity from molecular symmetry.",
+      "explanation": "(a) BF₃: 24 valence e⁻, B is electron deficient (6 e⁻). NF₃: 26 valence e⁻, lone pair on N. ClF₃: 28 valence e⁻, 2 lone pairs on Cl. (b) BF₃: 3 domains, trigonal planar. NF₃: 4 domains (3 bonds + 1 LP), trigonal pyramidal. ClF₃: 5 domains (3 bonds + 2 LP), T-shaped. (c) BF₃ is nonpolar — symmetric bond dipoles cancel. NF₃ is polar — lone pair creates net dipole. ClF₃ is polar — asymmetric arrangement of atoms and lone pairs.",
+      "time_estimate_seconds": 480,
+      "topics": [
+        "Lewis structures",
+        "VSEPR",
+        "molecular geometry",
+        "polarity"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_chem_005",
+      "subject": "ap_chemistry",
+      "unit": "Chemical Reactions",
+      "unit_number": 4,
+      "learning_objective": "TRA-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "When 2.0 mol of Al react with excess HCl according to 2Al + 6HCl → 2AlCl₃ + 3H₂, how many moles of H₂ are produced?",
+      "choices": [
+        "A) 1.0 mol",
+        "B) 2.0 mol",
+        "C) 3.0 mol",
+        "D) 6.0 mol"
+      ],
+      "correct_answer": "C",
+      "expected_approach": "Use stoichiometric ratios from the balanced equation.",
+      "explanation": "From the balanced equation: 2 mol Al → 3 mol H₂. So 2.0 mol Al × (3/2) = 3.0 mol H₂.",
+      "time_estimate_seconds": 45,
+      "topics": [
+        "stoichiometry",
+        "mole ratios",
+        "balanced equations"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "The ratio is 2 Al : 3 H₂, so 2 mol Al gives 3 mol H₂, not 1.",
+        "B": "The mole ratio isn't 1:1. Use 2 Al : 3 H₂.",
+        "D": "6 is the coefficient of HCl, not H₂."
+      }
+    },
+    {
+      "id": "ap_chem_006",
+      "subject": "ap_chemistry",
+      "unit": "Chemical Reactions",
+      "unit_number": 4,
+      "learning_objective": "TRA-2.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Which of the following is a net ionic equation for the reaction between aqueous sodium sulfate and aqueous barium chloride?",
+      "choices": [
+        "A) Na₂SO₄ + BaCl₂ → BaSO₄ + 2NaCl",
+        "B) Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)",
+        "C) 2Na⁺(aq) + 2Cl⁻(aq) → 2NaCl(aq)",
+        "D) Ba²⁺(aq) + 2Cl⁻(aq) + 2Na⁺(aq) + SO₄²⁻(aq) → BaSO₄(s) + 2Na⁺(aq) + 2Cl⁻(aq)"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Write the full ionic equation, then cancel spectator ions to get the net ionic equation.",
+      "explanation": "Full ionic: 2Na⁺(aq) + SO₄²⁻(aq) + Ba²⁺(aq) + 2Cl⁻(aq) → BaSO₄(s) + 2Na⁺(aq) + 2Cl⁻(aq). Cancel spectator ions (Na⁺, Cl⁻): Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s).",
+      "time_estimate_seconds": 90,
+      "topics": [
+        "net ionic equations",
+        "precipitation reactions",
+        "spectator ions"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "That's the molecular equation. Net ionic shows only the ions that react.",
+        "C": "NaCl stays dissolved. Na⁺ and Cl⁻ are spectator ions.",
+        "D": "That's the complete ionic equation. Cancel the spectator ions."
+      }
+    },
+    {
+      "id": "ap_chem_007",
+      "subject": "ap_chemistry",
+      "unit": "Kinetics",
+      "unit_number": 5,
+      "learning_objective": "TRA-3.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "For the reaction 2A + B → C, the following data was collected:\n\nExperiment 1: [A] = 0.1 M, [B] = 0.1 M, Rate = 2 × 10⁻³ M/s\nExperiment 2: [A] = 0.2 M, [B] = 0.1 M, Rate = 8 × 10⁻³ M/s\nExperiment 3: [A] = 0.1 M, [B] = 0.2 M, Rate = 2 × 10⁻³ M/s\n\nWhat is the rate law?",
+      "choices": [
+        "A) Rate = k[A][B]",
+        "B) Rate = k[A]²",
+        "C) Rate = k[A]²[B]",
+        "D) Rate = k[B]²"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Compare experiments to find the order with respect to each reactant by examining how rate changes with concentration.",
+      "explanation": "Exp 1 vs 2: [A] doubled, rate quadrupled → second order in A. Exp 1 vs 3: [B] doubled, rate unchanged → zero order in B. Rate = k[A]².",
+      "time_estimate_seconds": 120,
+      "topics": [
+        "rate law",
+        "reaction order",
+        "kinetics"
+      ],
+      "bloom_level": "analyze",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Doubling [B] doesn't change the rate, so B doesn't appear in the rate law.",
+        "C": "Rate is unchanged when [B] doubles, so B is zero order.",
+        "D": "Changing [B] has no effect, while doubling [A] quadruples the rate."
+      }
+    },
+    {
+      "id": "ap_chem_008",
+      "subject": "ap_chemistry",
+      "unit": "Kinetics",
+      "unit_number": 5,
+      "learning_objective": "TRA-4.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "The decomposition of N₂O₅ follows first-order kinetics with a rate constant k = 4.80 × 10⁻⁴ s⁻¹ at 45°C.\n(a) What is the half-life of the reaction?\n(b) If the initial concentration of N₂O₅ is 0.500 M, what is the concentration after 1000 s?\n(c) How long will it take for 90% of the N₂O₅ to decompose?",
+      "correct_answer": "Part (a): t₁/₂ = ln(2)/k = 0.693/(4.80 × 10⁻⁴) ≈ 1444 s. Part (b): [N₂O₅] = 0.500·e^(−0.480) ≈ 0.310 M. Part (c): t = ln(10)/k = 2.303/(4.80 × 10⁻⁴) ≈ 4798 s.",
+      "expected_approach": "Use first-order integrated rate law ln[A] = ln[A]₀ − kt and half-life formula t₁/₂ = ln(2)/k.",
+      "explanation": "(a) t₁/₂ = ln(2)/k = 0.693/(4.80×10⁻⁴) = 1443.75 s ≈ 1444 s. (b) [N₂O₅] = [N₂O₅]₀·e^(−kt) = 0.500·e^(−4.80×10⁻⁴ × 1000) = 0.500·e^(−0.48) = 0.500(0.619) = 0.310 M. (c) 10% remains → [A]/[A]₀ = 0.10. ln(0.10) = −kt → t = −ln(0.10)/k = 2.303/(4.80×10⁻⁴) = 4798 s.",
+      "time_estimate_seconds": 420,
+      "topics": [
+        "first-order kinetics",
+        "half-life",
+        "integrated rate law"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_chem_009",
+      "subject": "ap_chemistry",
+      "unit": "Thermodynamics",
+      "unit_number": 6,
+      "learning_objective": "ENE-1.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Using the bond energies: C−H = 413 kJ/mol, O=O = 498 kJ/mol, C=O = 799 kJ/mol, O−H = 463 kJ/mol, estimate ΔH for the combustion of methane: CH₄ + 2O₂ → CO₂ + 2H₂O.",
+      "choices": [
+        "A) −802 kJ/mol",
+        "B) +124 kJ/mol",
+        "C) +802 kJ/mol",
+        "D) −1300 kJ/mol"
+      ],
+      "correct_answer": "A",
+      "expected_approach": "ΔH = Σ(bonds broken) − Σ(bonds formed). Count all bonds in reactants and products.",
+      "explanation": "ΔH ≈ (bonds broken) − (bonds formed). Broken: 4(C−H) + 2(O=O) = 4(413) + 2(498) = 2648 kJ. Formed: 2(C=O) + 4(O−H) = 2(799) + 4(463) = 3450 kJ, since CO₂ has two C=O bonds and two H₂O molecules have four O−H bonds. ΔH = 2648 − 3450 = −802 kJ/mol.",
+      "time_estimate_seconds": 150,
+      "topics": [
+        "bond enthalpy",
+        "Hess's law",
+        "combustion"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "B": "Two water molecules have four O−H bonds, not two.",
+        "C": "Sign flip: ΔH = broken − formed, and more energy is released forming bonds here.",
+        "D": "Two O₂ molecules break, so count 2 O=O bonds, not one."
+      }
+    },
+    {
+      "id": "ap_chem_010",
+      "subject": "ap_chemistry",
+      "unit": "Equilibrium",
+      "unit_number": 7,
+      "learning_objective": "SPQ-2.A",
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "For the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g), Kc = 0.50 at a certain temperature. If the concentrations at equilibrium are [N₂] = 0.10 M and [H₂] = 0.20 M, what is [NH₃]?",
+      "choices": [
+        "A) 0.010 M",
+        "B) 0.020 M",
+        "C) 0.032 M",
+        "D) 0.050 M"
+      ],
+      "correct_answer": "B",
+      "expected_approach": "Substitute known values into the equilibrium expression and solve for [NH₃].",
+      "explanation": "Kc = [NH₃]²/([N₂][H₂]³) = 0.50. [NH₃]² = 0.50 × 0.10 × (0.20)³ = 0.50 × 0.10 × 0.008 = 4.0 × 10⁻⁴. [NH₃] = √(4.0 × 10⁻⁴) = 0.020 M.",
+      "time_estimate_seconds": 120,
+      "topics": [
+        "equilibrium constant",
+        "ICE table",
+        "equilibrium expression"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem",
+      "why_wrong": {
+        "A": "Take the square root at the end: [NH₃]² = 4×10⁻⁴, so [NH₃] = 0.020 M.",
+        "C": "Cube [H₂]: (0.20)³ = 0.008.",
+        "D": "Multiply Kc by the reactant terms: [NH₃]² = 0.50 × 0.10 × 0.008."
+      }
+    },
+    {
+      "id": "ap_chem_011",
+      "subject": "ap_chemistry",
+      "unit": "Equilibrium",
+      "unit_number": 7,
+      "learning_objective": "SPQ-2.B",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "For the reaction PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), Kp = 1.05 at 250°C. A vessel initially contains only PCl₅ at a pressure of 2.00 atm.\n(a) Set up an ICE table in terms of partial pressures.\n(b) Calculate the equilibrium partial pressures of all species.\n(c) What fraction of PCl₅ has decomposed at equilibrium?",
+      "correct_answer": "Part (a): ICE table with initial P(PCl₅) = 2.00, change = −x, +x, +x. Part (b): Solving x²/(2.00 − x) = 1.05 gives x ≈ 1.04 atm. P(PCl₅) ≈ 0.96 atm, P(PCl₃) ≈ 1.04 atm, P(Cl₂) ≈ 1.04 atm. Part (c): Fraction decomposed = 1.04/2.00 = 52%.",
+      "expected_approach": "Set up an ICE table with the change variable x, write the Kp expression, solve the resulting quadratic, and calculate the fraction decomposed.",
+      "explanation": "(a) ICE: PCl₅: 2.00 − x; PCl₃: x; Cl₂: x. (b) Kp = x²/(2.00 − x) = 1.05. x² + 1.05x − 2.10 = 0. x = [−1.05 + √(1.1025 + 8.40)]/2 = [−1.05 + √9.5025]/2 = [−1.05 + 3.083]/2 = 1.016. P(PCl₅) = 0.984 atm, P(PCl₃) = P(Cl₂) = 1.016 atm. (c) Fraction = 1.016/2.00 = 0.508 = 50.8%.",
+      "time_estimate_seconds": 540,
+      "topics": [
+        "ICE table",
+        "equilibrium constant",
+        "partial pressures",
+        "quadratic"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ap_chem_012",
+      "subject": "ap_chemistry",
+      "unit": "Acids and Bases",
+      "unit_number": 8,
+      "learning_objective": "SAP-3.A",
+      "question_type": "free_response",
+      "difficulty": "hard",
+      "prompt": "A 0.100 M solution of a weak acid HA has a pH of 2.87.\n(a) Calculate the Ka of the acid.\n(b) Calculate the percent ionization.\n(c) Calculate the pH of a buffer made by mixing 50.0 mL of 0.100 M HA with 25.0 mL of 0.100 M NaOH.\n(d) After adding 5.0 mL of 0.100 M HCl to the buffer in part (c), what is the new pH?",
+      "correct_answer": "Part (a): Ka = 1.85 × 10⁻⁵. Part (b): 1.35%. Part (c): pH ≈ 4.73. Part (d): pH ≈ 4.55.",
+      "expected_approach": "Calculate [H⁺] from pH, find Ka from equilibrium expression, use Henderson-Hasselbalch for buffer calculations.",
+      "explanation": "(a) [H⁺] = 10^(−2.87) = 1.35 × 10⁻³ M. Ka = x²/(0.100 − x) ≈ (1.35×10⁻³)²/0.100 = 1.82 × 10⁻⁵. (b) % ionization = (1.35×10⁻³/0.100) × 100 = 1.35%. (c) Moles HA = 0.005, moles NaOH = 0.0025. After reaction: HA = 0.0025 mol, A⁻ = 0.0025 mol. pH = pKa + log([A⁻]/[HA]) = 4.74 + log(1) = 4.74. (d) Adding 5.0 mL of 0.100 M HCl adds 0.0005 mol H⁺. New HA = 0.0025 + 0.0005 = 0.003, A⁻ = 0.0025 − 0.0005 = 0.002. pH = 4.74 + log(0.002/0.003) = 4.74 + log(0.667) = 4.74 − 0.176 = 4.56.",
+      "time_estimate_seconds": 600,
+      "topics": [
+        "weak acid equilibrium",
+        "Ka",
+        "buffer solutions",
+        "Henderson-Hasselbalch"
+      ],
+      "bloom_level": "apply",
+      "provenance": "AP-style practice problem"
+    }
+  ]
 }

@@ -81,3 +81,32 @@ def test_bank_question_not_repeated_back_to_back(app, client, monkeypatch):
     monkeypatch.setattr(questions, "ask_json", fake("A"))
     q = ap.next_question(user.id, subject, skill)
     assert q["item_id"].startswith("gen")
+
+
+def test_duplicate_choices_rejected(monkeypatch):
+    dup = {**GOOD, "choices": ["A) 1/2", "B) 4", "C) 1 / 2", "D) 2"]}
+    monkeypatch.setattr(questions, "ask_json", fake("A", gen=dup))
+    with pytest.raises(AIUnavailable):
+        questions.write("sys", "req", where="test")
+
+
+def test_inaccurate_feedback_rejected(monkeypatch):
+    def call(system, prompt, **k):
+        if system == questions.SOLVER_SYSTEM:
+            return {"answer": "A", "only_one_correct": True, "clear": True}
+        if system == questions.FEEDBACK_CHECK_SYSTEM:
+            return {"accurate": False, "problem": "wrong formula"}
+        return dict(GOOD)
+    monkeypatch.setattr(questions, "ask_json", call)
+    with pytest.raises(AIUnavailable):
+        questions.write("sys", "req", where="test")
+
+
+def test_bank_has_no_duplicate_choices_and_full_feedback():
+    from aee import ap
+    for problems in ap.bank().values():
+        for p in problems:
+            bodies = [c[3:].replace(" ", "") for c in p["choices"]]
+            assert len(set(bodies)) == 4, p["id"]
+            assert set(p.get("why_wrong", {})) == set("ABCD") - {p["correct_answer"]}, p["id"]
+            assert "Wait" not in p["explanation"], p["id"]

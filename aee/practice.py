@@ -89,7 +89,10 @@ def notes_question(s: TutorSession, key: str, avoid: set[str]) -> GeneratedQuest
     if fresh:
         return random.choice(fresh)
     name = next(c["name"] for c in s.concepts if c["key"] == key)
-    q = questions.write(QUIZ_SYSTEM, f"Key idea: {name}\n\nMaterial:\n{s.source_text[:12000]}",
+    already = "\n".join(f"- {q.prompt}" for q in saved[-8:])
+    avoid_note = (f"\n\nQuestions already written on this idea. Write one that tests a DIFFERENT aspect or "
+                  f"situation, not a reworded version:\n{already}") if already else ""
+    q = questions.write(QUIZ_SYSTEM, f"Key idea: {name}\n\nMaterial:\n{s.source_text[:12000]}{avoid_note}",
                         where="notes_question")
     row = GeneratedQuestion(subject=subject, skill_id=skill_id, **q)
     db.session.add(row)

@@ -34,6 +34,8 @@ def fake_quiz(monkeypatch):
     def fake(system, prompt, **k):
         if system == questions.SOLVER_SYSTEM:
             return {"answer": QUESTION["correct_answer"], "only_one_correct": True, "clear": True}
+        if system == questions.FEEDBACK_CHECK_SYSTEM:
+            return {"accurate": True}
         calls["n"] += 1
         return dict(QUESTION)
     monkeypatch.setattr(questions, "ask_json", fake)

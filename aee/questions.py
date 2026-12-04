@@ -30,9 +30,17 @@ FORMAT = (
 
 SOLVER_SYSTEM = (
     "You are checking a practice question before students see it. Solve it carefully yourself, step by step "
-    "in your head, then decide which choice is correct. Also check that exactly one choice is defensible, that "
-    "the question is clearly worded and spelled correctly. Return only JSON: "
+    "in your head, then decide which choice is correct. Also check that exactly one choice is defensible (no two "
+    "choices mean the same thing or are mathematically equal), and that the question is clearly worded and "
+    "spelled correctly. Return only JSON: "
     '{"answer": "A"|"B"|"C"|"D", "only_one_correct": true|false, "clear": true|false, "note": "short reason"}'
+)
+
+FEEDBACK_CHECK_SYSTEM = (
+    "You are checking the feedback a student will see after a practice question. The correct answer is given. "
+    "Check every factual and mathematical statement in the explanation and in each 'why not' line. Flag "
+    "anything false, misleading, or inconsistent with the question (for example citing a formula the question "
+    "doesn't use). Return only JSON: {\"accurate\": true|false, \"problem\": \"short description or empty\"}"
 )
 
 SELF_CORRECTION = re.compile(r"\b(wait|actually,|hold on|let me re|recalculat|hmm)\b", re.I)
@@ -48,6 +56,9 @@ def clean(data: dict) -> dict:
           and answer in LETTERS)
     if not ok:
         raise AIUnavailable("The AI wrote a question in the wrong format")
+    bodies = [re.sub(r"\s+", "", c[3:]).lower() for c in choices]
+    if len(set(bodies)) < 4:
+        raise AIUnavailable("Two choices are the same")
     explanation = (data.get("explanation") or "").strip()
     if SELF_CORRECTION.search(explanation):
         raise AIUnavailable("The explanation corrected itself midway")
@@ -56,6 +67,18 @@ def clean(data: dict) -> dict:
                  if k.strip().upper()[:1] in LETTERS and k.strip().upper()[:1] != answer and str(v).strip()}
     return {"prompt": data["prompt"].strip(), "choices": choices, "correct_answer": answer,
             "explanation": explanation, "why_wrong": why_wrong}
+
+
+def feedback_check(q: dict) -> bool:
+    """True if the explanation and the why-not lines are accurate."""
+    why = "\n".join(f"Why not {k}: {v}" for k, v in sorted(q.get("why_wrong", {}).items()))
+    try:
+        verdict = ask_json(FEEDBACK_CHECK_SYSTEM,
+                           f"{q['prompt']}\n" + "\n".join(q["choices"]) + f"\nCorrect answer: {q['correct_answer']}"
+                           f"\n\nExplanation: {q['explanation']}\n{why}", model=CAREFUL, max_tokens=300)
+    except AIUnavailable:
+        return False
+    return verdict.get("accurate") is not False
 
 
 def solve_check(q: dict) -> bool:
@@ -80,7 +103,7 @@ def write(system: str, request: str, where: str, tries: int = 3, max_tokens: int
         except AIUnavailable as exc:
             last = exc
             continue
-        if solve_check(q):
+        if solve_check(q) and feedback_check(q):
             q["explanation"] = review(q["explanation"], where=where)
             q["verified"] = True
             return q

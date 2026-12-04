@@ -262,7 +262,7 @@ def judge(result) -> dict:
     body = (f"Student: {p['name']}, {p['who']}\nHelp language: {p['language']}\nAP course they chose: {p['ap']}\n"
             f"Olympiad they chose: {p['olympiad'] or 'none'}\n\nSession log:\n" + "\n".join(result["log"]))
     try:
-        return ask_json(JUDGE_SYSTEM, body[:60000], model=CAREFUL, max_tokens=2000)
+        return ask_json(JUDGE_SYSTEM, body[:60000], model=CAREFUL, max_tokens=4000)
     except Exception as exc:
         return {"error": str(exc)}
 
