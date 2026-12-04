@@ -18,7 +18,11 @@ CONCEPTS = {"title": "Photosynthesis",
 @pytest.fixture
 def fake_ai(monkeypatch):
     calls = {}
-    monkeypatch.setattr(tutor, "ask_json", lambda system, prompt, **k: CONCEPTS)
+    def fake_json(system, prompt, **k):
+        if system == tutor.ASSESS_SYSTEM:
+            return calls.get("assess", {"concept": None, "correct": False})
+        return CONCEPTS
+    monkeypatch.setattr(tutor, "ask_json", fake_json)
     def fake_ask(system, messages, **k):
         calls["system"], calls["messages"] = system, messages
         return calls.get("reply", "Good start. Where do the light reactions happen?")
@@ -112,3 +116,33 @@ def test_ai_outage_keeps_conversation_unchanged(app, client, fake_ai, monkeypatc
 def test_chat_formatting_escapes_html(app):
     out = str(app.jinja_env.filters["chat"]("**bold** <script>alert(1)</script>"))
     assert "<strong>bold</strong>" in out and "<script>" not in out
+
+
+def test_grading_step_records_answer_even_without_tag(app, client, fake_ai):
+    user = sign_in(app, client)
+    start_session(client)
+    s = TutorSession.query.one()
+    fake_ai["assess"] = {"concept": "calvin_cycle", "correct": False}
+    client.post(f"/tutor/{s.id}/message", data={"message": "The Calvin cycle happens in the thylakoids"})
+    row = db.session.get(Mastery, (user.id, f"tutor.{s.id}.calvin_cycle"))
+    assert row is not None and row.p_known < bkt.DEFAULT.init
+
+
+def test_grading_step_ignores_unknown_concepts(app, client, fake_ai):
+    sign_in(app, client)
+    start_session(client)
+    s = TutorSession.query.one()
+    fake_ai["assess"] = {"concept": "made_up_thing", "correct": True}
+    client.post(f"/tutor/{s.id}/message", data={"message": "anything"})
+    assert Attempt.query.count() == 0
+
+
+def test_grading_outage_does_not_block_reply(app, client, fake_ai, monkeypatch):
+    sign_in(app, client)
+    start_session(client)
+    s = TutorSession.query.one()
+    def boom(system, prompt, **k):
+        raise AIUnavailable("down")
+    monkeypatch.setattr(tutor, "ask_json", boom)
+    r = client.post(f"/tutor/{s.id}/message", data={"message": "hello there"})
+    assert r.status_code == 302 and len(s.messages) == 3

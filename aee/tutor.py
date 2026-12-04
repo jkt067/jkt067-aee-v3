@@ -75,9 +75,7 @@ How to teach:
 - Stay grounded in the material. If something isn't in it, say so.
 - Be warm and direct. Never say "you understand" or "you've mastered" this; you can't know that from one answer.
 
-Tracking: when the student's message answers a question you asked about one of these concepts, end your reply with exactly one tag on its own line:
-<assess concept="KEY" correct="true"/>  or  <assess concept="KEY" correct="false"/>
-Use only these keys. Leave the tag out if the message wasn't an answer (greetings, questions, "I don't know" before any attempt).
+Key ideas in this material:
 {concept_list}
 
 The material:
@@ -93,6 +91,36 @@ def parse_assessment(reply: str, allowed_keys: set[str]) -> tuple[str, tuple[str
         if found is None and key in allowed_keys:
             found = (key, correct.lower() == "true")
     return ASSESS_TAG.sub("", reply).strip(), found
+
+
+ASSESS_SYSTEM = (
+    "You check one student message from a tutoring chat. Decide whether the student made a "
+    "substantive claim or answer about one of the listed key ideas, and if so whether it is correct "
+    "according to the material. Greetings, questions, 'I don't know', and vague statements are not "
+    'answers. Return only JSON: {"concept": KEY or null, "correct": true or false}. '
+    "Use only a listed KEY."
+)
+
+
+def assess(s: TutorSession, tutor_question: str, student_message: str) -> tuple[str, bool] | None:
+    """A separate, small grading step: did this message answer something about a key idea?
+
+    Kept apart from the chat reply on purpose. Asking the chat model to tag its own
+    replies was unreliable: in real conversations it mostly forgot to.
+    """
+    keys = {c["key"] for c in s.concepts}
+    concept_list = "\n".join(f'- {c["key"]}: {c["name"]}' for c in s.concepts)
+    try:
+        data = ask_json(ASSESS_SYSTEM,
+                        f"Key ideas:\n{concept_list}\n\nMaterial (excerpt):\n{s.source_text[:6000]}\n\n"
+                        f"Tutor's last question:\n{tutor_question}\n\nStudent's message:\n{student_message}",
+                        max_tokens=100)
+    except AIUnavailable:
+        return None  # grading is a bonus; never block the conversation on it
+    key = data.get("concept")
+    if key in keys and isinstance(data.get("correct"), bool):
+        return key, data["correct"]
+    return None
 
 
 def skill_id(s: TutorSession, key: str) -> str:
@@ -179,8 +207,10 @@ def message(session_id):
         return render_template("message.html", title="The tutor is unavailable",
                                text="Your message wasn't lost. Go back and send it again in a minute."), 503
 
-    reply, assessment = parse_assessment(raw, {c["key"] for c in s.concepts})
+    reply, tagged = parse_assessment(raw, {c["key"] for c in s.concepts})
     reply = review(reply, current_user.id, "tutor")
+    last_question = next((m.content for m in reversed(s.messages) if m.role == "assistant"), "")
+    assessment = assess(s, last_question, text) or tagged
     s.messages.append(TutorMessage(role="user", content=text))
     s.messages.append(TutorMessage(role="assistant", content=reply or "Can you say a bit more?"))
     db.session.commit()
