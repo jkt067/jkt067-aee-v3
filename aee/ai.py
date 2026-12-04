@@ -17,7 +17,31 @@ class AIUnavailable(Exception):
     """Raised when the AI can't be reached, so pages can show a friendly message."""
 
 
+class DailyLimitReached(Exception):
+    """This student has used today's AI allowance."""
+
+
+def count_call():
+    """Count one AI call for the signed-in student; refuse past the daily limit."""
+    from datetime import date
+
+    from flask_login import current_user
+
+    from .models import AIUsage, db
+    if not current_user or not current_user.is_authenticated:
+        return
+    row = db.session.get(AIUsage, (current_user.id, date.today()))
+    if row is None:
+        row = AIUsage(user_id=current_user.id, day=date.today(), calls=0)
+        db.session.add(row)
+    if row.calls >= current_app.config.get("AI_DAILY_LIMIT", 300):
+        raise DailyLimitReached("Daily limit reached")
+    row.calls += 1
+    db.session.commit()
+
+
 def ask(system: str, messages: list[dict], model: str = FAST, max_tokens: int = 1000) -> str:
+    count_call()
     key = current_app.config.get("ANTHROPIC_API_KEY")
     if not key:
         raise AIUnavailable("ANTHROPIC_API_KEY is not set")

@@ -32,10 +32,21 @@ class Config:
     # Cookies only over HTTPS when deployed.
     SESSION_COOKIE_SECURE = os.environ.get("RAILWAY_ENVIRONMENT") is not None
     SESSION_COOKIE_SAMESITE = "Lax"
+    SESSION_COOKIE_HTTPONLY = True
+    # The "remember me" cookie must follow the same rules, or another website could
+    # make a signed-in student's browser submit forms here (cross-site request forgery).
+    REMEMBER_COOKIE_SAMESITE = "Lax"
+    REMEMBER_COOKIE_HTTPONLY = True
+    REMEMBER_COOKIE_SECURE = os.environ.get("RAILWAY_ENVIRONMENT") is not None
+
+    # Most AI calls one student can make per day. Keeps a free app affordable and
+    # stops one runaway script from spending the whole budget.
+    AI_DAILY_LIMIT = int(os.environ.get("AI_DAILY_LIMIT", "300"))
 
 
 class TestConfig(Config):
     TESTING = True
+    REMEMBER_COOKIE_SECURE = False
     SECRET_KEY = "test"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     SESSION_COOKIE_SECURE = False

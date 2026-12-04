@@ -132,6 +132,15 @@ class Test(db.Model):
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
 
 
+class AIUsage(db.Model):
+    """How many AI calls each student made each day (for the daily limit)."""
+    __tablename__ = "v3_ai_usage"
+
+    user_id = db.Column(db.String(64), primary_key=True)
+    day = db.Column(db.Date, primary_key=True)
+    calls = db.Column(db.Integer, nullable=False, default=0)
+
+
 class Feedback(db.Model):
     """Anything a student tells us through the feedback button."""
     __tablename__ = "v3_feedback"

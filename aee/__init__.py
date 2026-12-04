@@ -52,6 +52,26 @@ def create_app(config_class=Config):
         safe = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", safe)
         return Markup(safe.replace("\n", "<br>"))
 
+    @app.after_request
+    def security_headers(resp):
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("X-Frame-Options", "DENY")
+        resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        return resp
+
+    from .ai import DailyLimitReached
+
+    @app.errorhandler(DailyLimitReached)
+    def daily_limit(_):
+        return render_template("message.html", title="That's a lot of studying for one day",
+                               text="You've reached today's limit for AI help, which keeps AEE free for everyone. "
+                                    "Everything you've done is saved. It resets tomorrow."), 429
+
+    @app.errorhandler(413)
+    def too_big(_):
+        return render_template("message.html", title="That file is too big",
+                               text="Files can be up to 10 MB. Try a smaller PDF, or paste the text instead."), 413
+
     @app.errorhandler(404)
     def not_found(_):
         return render_template("message.html", title="Page not found",

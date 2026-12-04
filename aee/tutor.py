@@ -12,6 +12,8 @@
 import io
 import re
 
+from werkzeug.exceptions import RequestEntityTooLarge
+
 from flask import Blueprint, abort, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
@@ -19,7 +21,7 @@ from . import bkt
 from .governance import review
 from .account import language_instruction
 from .ai import CAREFUL
-from .ai import FAST, AIUnavailable, ask, ask_json
+from .ai import FAST, AIUnavailable, DailyLimitReached, ask, ask_json
 from .mastery import get_p_known, record_attempt
 from .models import TutorMessage, TutorSession, db
 
@@ -117,7 +119,7 @@ def assess(s: TutorSession, tutor_question: str, student_message: str) -> tuple[
                         f"Key ideas:\n{concept_list}\n\nMaterial (excerpt):\n{s.source_text[:6000]}\n\n"
                         f"Tutor's last question:\n{tutor_question}\n\nStudent's message:\n{student_message}",
                         max_tokens=100)
-    except AIUnavailable:
+    except (AIUnavailable, DailyLimitReached):
         return None  # grading is a bonus; never block the conversation on it
     key = data.get("concept")
     if key in keys and isinstance(data.get("correct"), bool):
@@ -152,6 +154,8 @@ def new():
         text = extract_text(upload) if upload and upload.filename else request.form.get("text", "")
     except ValueError as exc:
         return render_template("message.html", title="Couldn't read that file", text=str(exc)), 400
+    except RequestEntityTooLarge:
+        raise  # handled by the friendly "too big" page
     except Exception:
         return render_template("message.html", title="Couldn't read that file",
                                text="The file might be scanned images or damaged. Try pasting the text instead."), 400

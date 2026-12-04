@@ -275,3 +275,46 @@ def test_migration_adds_new_columns_to_old_tables(tmp_path):
         from sqlalchemy import inspect
         cols = {c["name"] for c in inspect(_db.engine).get_columns("v3_tutor_sessions")}
         assert {"share_token", "shared_from"} <= cols
+
+
+# ----- safety and cost -----
+
+def test_daily_ai_limit_shows_friendly_page(app, client, notes, monkeypatch):
+    from aee import ai
+    user = sign_in(app, client)
+    s = notes(user.id)
+    app.config["AI_DAILY_LIMIT"] = 2
+    app.config["ANTHROPIC_API_KEY"] = "test-key"
+
+    class FakeClient:
+        class messages:
+            @staticmethod
+            def create(**k):
+                class R: content = [type("B", (), {"type": "text", "text": "Good. What's next?"})()]
+                return R()
+    import anthropic
+    monkeypatch.setattr(anthropic, "Anthropic", lambda **k: FakeClient())
+    monkeypatch.setattr(tutor, "assess", lambda *a: None)
+    for _ in range(2):
+        assert client.post(f"/tutor/{s.id}/message", data={"message": "hi"}).status_code == 302
+    r = client.post(f"/tutor/{s.id}/message", data={"message": "hi"})
+    assert r.status_code == 429 and b"resets tomorrow" in r.data
+
+
+def test_security_headers_present(client):
+    r = client.get("/")
+    assert r.headers["X-Frame-Options"] == "DENY"
+    assert r.headers["X-Content-Type-Options"] == "nosniff"
+
+
+def test_remember_cookie_is_same_site(app):
+    assert app.config["REMEMBER_COOKIE_SAMESITE"] == "Lax"
+    assert app.config["SESSION_COOKIE_SAMESITE"] == "Lax"
+
+
+def test_huge_upload_is_refused_nicely(app, client):
+    import io
+    sign_in(app, client)
+    big = io.BytesIO(b"x" * (11 * 1024 * 1024))
+    r = client.post("/tutor/new", data={"file": (big, "big.txt")}, content_type="multipart/form-data")
+    assert r.status_code == 413 and b"too big" in r.data
