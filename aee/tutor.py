@@ -1,0 +1,183 @@
+"""Socratic tutor.
+
+1. The student uploads a PDF or text file, or pastes text.
+2. Claude pulls out 3 to 6 key concepts. These become the only skills BKT can
+   track for this document. (The old app let the AI invent concept names in
+   the middle of chats, which filled the database with junk "concepts".)
+3. The tutor teaches by asking one question at a time. When a student answers
+   one of its questions, it adds a hidden tag saying which concept was tested
+   and whether the answer was right. The app strips the tag out of the reply,
+   and if the concept is on the list, records the attempt for BKT.
+"""
+import io
+import re
+
+from flask import Blueprint, abort, redirect, render_template, request, url_for
+from flask_login import current_user, login_required
+
+from . import bkt
+from .ai import FAST, AIUnavailable, ask, ask_json
+from .mastery import get_p_known, record_attempt
+from .models import TutorMessage, TutorSession, db
+
+bp = Blueprint("tutor", __name__, url_prefix="/tutor")
+
+MAX_SOURCE_CHARS = 20000   # about 8 pages; keeps each AI call fast and cheap
+MAX_MESSAGE_CHARS = 4000
+HISTORY_TURNS = 20         # how many recent messages the tutor sees
+
+ASSESS_TAG = re.compile(r'<assess\s+concept="([^"]+)"\s+correct="(true|false)"\s*/?>', re.I)
+
+
+def extract_text(upload) -> str:
+    """Text from an uploaded .pdf, .txt or .md file."""
+    name = (upload.filename or "").lower()
+    data = upload.read()
+    if name.endswith(".pdf"):
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(data))
+        return "\n".join((page.extract_text() or "") for page in reader.pages)
+    if name.endswith((".txt", ".md")):
+        return data.decode("utf-8", errors="replace")
+    raise ValueError("Please upload a PDF, .txt or .md file.")
+
+
+CONCEPT_SYSTEM = (
+    "You read study material and list its key concepts. Return only a JSON object "
+    '{"title": short title for the material, "concepts": [{"key": snake_case id, '
+    '"name": short readable name}]} with 3 to 6 concepts that a student would need '
+    "to understand. Concepts must be ideas from the material, not study skills."
+)
+
+
+def find_concepts(text: str) -> tuple[str, list[dict]]:
+    data = ask_json(CONCEPT_SYSTEM, text[:MAX_SOURCE_CHARS])
+    concepts, seen = [], set()
+    for c in data.get("concepts", [])[:6]:
+        key = re.sub(r"[^a-z0-9_]", "", str(c.get("key", "")).lower().replace(" ", "_"))[:60]
+        if key and key not in seen and c.get("name"):
+            seen.add(key)
+            concepts.append({"key": key, "name": str(c["name"])[:80]})
+    if not concepts:
+        raise AIUnavailable("No concepts found")
+    return str(data.get("title") or "Untitled reading")[:120], concepts
+
+
+def tutor_system_prompt(s: TutorSession) -> str:
+    concept_list = "\n".join(f'- {c["key"]}: {c["name"]}' for c in s.concepts)
+    return f"""You are a Socratic tutor helping a high school student understand the material below.
+
+How to teach:
+- Ask ONE clear question at a time, then wait. Keep replies short (under 120 words).
+- Don't hand over answers. Guide with questions, and build on what the student says.
+- If the student is stuck after two tries, give a hint. If still stuck, explain that one step, then ask a follow-up question to check understanding.
+- Stay grounded in the material. If something isn't in it, say so.
+- Be warm and direct. Never say "you understand" or "you've mastered" this; you can't know that from one answer.
+
+Tracking: when the student's message answers a question you asked about one of these concepts, end your reply with exactly one tag on its own line:
+<assess concept="KEY" correct="true"/>  or  <assess concept="KEY" correct="false"/>
+Use only these keys. Leave the tag out if the message wasn't an answer (greetings, questions, "I don't know" before any attempt).
+{concept_list}
+
+The material:
+<material>
+{s.source_text[:MAX_SOURCE_CHARS]}
+</material>"""
+
+
+def parse_assessment(reply: str, allowed_keys: set[str]) -> tuple[str, tuple[str, bool] | None]:
+    """Strip any assess tags from the reply; return the cleaned reply and the first valid one."""
+    found = None
+    for key, correct in ASSESS_TAG.findall(reply):
+        if found is None and key in allowed_keys:
+            found = (key, correct.lower() == "true")
+    return ASSESS_TAG.sub("", reply).strip(), found
+
+
+def skill_id(s: TutorSession, key: str) -> str:
+    return f"tutor.{s.id}.{key}"
+
+
+def own_session(session_id: int) -> TutorSession:
+    s = db.session.get(TutorSession, session_id)
+    if s is None or s.user_id != current_user.id:
+        abort(404)
+    return s
+
+
+@bp.route("/")
+@login_required
+def index():
+    sessions = (TutorSession.query.filter_by(user_id=current_user.id)
+                .order_by(TutorSession.created_at.desc()).all())
+    return render_template("tutor/index.html", sessions=sessions)
+
+
+@bp.route("/new", methods=["POST"])
+@login_required
+def new():
+    try:
+        upload = request.files.get("file")
+        text = extract_text(upload) if upload and upload.filename else request.form.get("text", "")
+    except ValueError as exc:
+        return render_template("message.html", title="Couldn't read that file", text=str(exc)), 400
+    except Exception:
+        return render_template("message.html", title="Couldn't read that file",
+                               text="The file might be scanned images or damaged. Try pasting the text instead."), 400
+
+    text = text.strip()
+    if len(text) < 200:
+        return render_template("message.html", title="Not enough text",
+                               text="Paste or upload at least a paragraph or two of material."), 400
+    try:
+        title, concepts = find_concepts(text)
+    except AIUnavailable:
+        return render_template("message.html", title="The tutor is unavailable",
+                               text="Please try again in a minute."), 503
+
+    s = TutorSession(user_id=current_user.id, title=title, source_text=text[:MAX_SOURCE_CHARS], concepts=concepts)
+    opener = (f"Let's work through **{title}**. I'll ask questions instead of lecturing. "
+              f"To start: in your own words, what do you think this material is mainly about?")
+    s.messages.append(TutorMessage(role="assistant", content=opener))
+    db.session.add(s)
+    db.session.commit()
+    return redirect(url_for("tutor.chat", session_id=s.id))
+
+
+@bp.route("/<int:session_id>")
+@login_required
+def chat(session_id):
+    s = own_session(session_id)
+    progress = [{**c, "p": get_p_known(current_user.id, skill_id(s, c["key"]))} for c in s.concepts]
+    return render_template("tutor/chat.html", s=s, progress=progress, threshold=bkt.MASTERY_THRESHOLD)
+
+
+@bp.route("/<int:session_id>/message", methods=["POST"])
+@login_required
+def message(session_id):
+    s = own_session(session_id)
+    text = (request.form.get("message") or "").strip()[:MAX_MESSAGE_CHARS]
+    if not text:
+        return redirect(url_for("tutor.chat", session_id=s.id))
+
+    history = [{"role": m.role, "content": m.content} for m in s.messages[-HISTORY_TURNS:]]
+    # The API needs the conversation to start with a user turn.
+    if history and history[0]["role"] != "user":
+        history.insert(0, {"role": "user", "content": "(The student opened the tutoring session.)"})
+    history.append({"role": "user", "content": text})
+
+    try:
+        raw = ask(tutor_system_prompt(s), history, model=FAST, max_tokens=600)
+    except AIUnavailable:
+        return render_template("message.html", title="The tutor is unavailable",
+                               text="Your message wasn't lost. Go back and send it again in a minute."), 503
+
+    reply, assessment = parse_assessment(raw, {c["key"] for c in s.concepts})
+    s.messages.append(TutorMessage(role="user", content=text))
+    s.messages.append(TutorMessage(role="assistant", content=reply or "Can you say a bit more?"))
+    db.session.commit()
+
+    if assessment:
+        key, correct = assessment
+        record_attempt(current_user.id, "tutor", skill_id(s, key), f"tutor{s.id}", correct)
+    return redirect(url_for("tutor.chat", session_id=s.id) + "#latest")

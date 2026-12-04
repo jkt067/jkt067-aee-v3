@@ -37,3 +37,18 @@ a.card.link:hover { border-color:var(--accent); }
 .bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; margin:6px 0 2px; }
 .bar span { display:block; height:100%; background:var(--accent); }
 .verdict { font-size:1.3rem; font-weight:700; margin:0 0 10px; }
+
+.upload { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin:18px 0; }
+.upload textarea { width:100%; font:inherit; margin:8px 0; }
+.list { list-style:none; padding:0; }
+.list li { padding:10px 0; border-bottom:1px solid var(--line); }
+.tutor-layout { display:grid; grid-template-columns: 1fr 240px; gap:20px; }
+@media (max-width: 760px) { .tutor-layout { grid-template-columns: 1fr; } }
+.chat { display:flex; flex-direction:column; gap:10px; }
+.msg { padding:10px 14px; border-radius:12px; max-width:85%; }
+.msg.assistant { background:#fff; border:1px solid var(--line); align-self:flex-start; }
+.msg.user { background:#e6f0ec; align-self:flex-end; }
+.chat form textarea { width:100%; font:inherit; }
+.concepts { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; align-self:start; }
+.concepts h3 { margin:0 0 8px; font-size:1rem; }
+.concepts .c { font-size:.9rem; margin-bottom:10px; }

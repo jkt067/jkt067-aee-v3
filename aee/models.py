@@ -68,6 +68,30 @@ class GeneratedQuestion(db.Model):
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
 
 
+class TutorSession(db.Model):
+    """One document a student uploaded, plus the key concepts pulled from it."""
+    __tablename__ = "v3_tutor_sessions"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.String(64), db.ForeignKey("v3_users.id"), index=True, nullable=False)
+    title = db.Column(db.String(255), nullable=False)
+    source_text = db.Column(db.Text, nullable=False)
+    concepts = db.Column(db.JSON, nullable=False, default=list)  # [{"key": "...", "name": "..."}]
+    created_at = db.Column(db.DateTime(timezone=True), default=_now)
+    messages = db.relationship("TutorMessage", backref="session", order_by="TutorMessage.id",
+                               cascade="all, delete-orphan")
+
+
+class TutorMessage(db.Model):
+    __tablename__ = "v3_tutor_messages"
+
+    id = db.Column(db.Integer, primary_key=True)
+    session_id = db.Column(db.Integer, db.ForeignKey("v3_tutor_sessions.id"), index=True, nullable=False)
+    role = db.Column(db.String(16), nullable=False)  # "user" or "assistant"
+    content = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), default=_now)
+
+
 class Feedback(db.Model):
     """Anything a student tells us through the feedback button."""
     __tablename__ = "v3_feedback"

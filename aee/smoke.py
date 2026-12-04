@@ -11,7 +11,7 @@ import sys
 import time
 
 from . import bkt, create_app
-from .models import Attempt, Feedback, Mastery, User, db
+from .models import Attempt, Feedback, Mastery, TutorSession, User, db
 
 TEST_USER = "smoke-test-user"
 results = []
@@ -81,6 +81,29 @@ def run():
         r = c.post("/ap/ap_biology/answer", data={"item_id": iid, "choice": wrong})
         check("AP wrong answer is graded", r.status_code == 200 and b"Not quite" in r.data)
 
+    # Socratic tutor (two real Claude calls: concepts, then a tutoring reply)
+    material = ("Photosynthesis is how plants turn light into chemical energy. In the light "
+                "reactions, which happen in the thylakoid membranes, chlorophyll absorbs light and "
+                "water is split, releasing oxygen and producing ATP and NADPH. In the Calvin cycle, "
+                "which happens in the stroma, the plant uses that ATP and NADPH to fix carbon "
+                "dioxide into sugar. Without light, the Calvin cycle soon stops, because it runs "
+                "out of ATP and NADPH from the light reactions.")
+    t = time.time()
+    r = c.post("/tutor/new", data={"text": material})
+    sess = db_do(lambda: [(x.id, len(x.concepts)) for x in TutorSession.query.filter_by(user_id=TEST_USER)])
+    check("tutor reads material and finds concepts", r.status_code == 302 and sess and sess[0][1] >= 3,
+          f"{sess[0][1] if sess else 0} concepts, {time.time() - t:.1f}s")
+    if sess:
+        sid = sess[0][0]
+        t = time.time()
+        r = c.post(f"/tutor/{sid}/message",
+                   data={"message": "It's about plants using light to make sugar, and the light reactions make ATP."})
+        reply = db_do(lambda: TutorSession.query.get(sid).messages[-1].content)
+        check("tutor replies to a student message", r.status_code == 302 and len(reply) > 20,
+              f"{time.time() - t:.1f}s")
+        check("tutor reply has no leftover tracking tag", "<assess" not in reply)
+        check("tutor chat page loads", c.get(f"/tutor/{sid}").status_code == 200)
+
     c.post("/feedback", data={"message": "smoke test feedback"})
     n = db_do(lambda: Feedback.query.filter_by(user_id=TEST_USER).count())
     check("feedback saves", n == 1)
@@ -94,6 +117,8 @@ def run():
 
 
 def cleanup():
+    for ts in TutorSession.query.filter_by(user_id=TEST_USER).all():
+        db.session.delete(ts)  # also deletes its messages
     for model in (Attempt, Mastery, Feedback):
         model.query.filter_by(user_id=TEST_USER).delete()
     User.query.filter_by(id=TEST_USER).delete()

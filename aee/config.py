@@ -27,6 +27,8 @@ class Config:
 
     ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY")
 
+    MAX_CONTENT_LENGTH = 10 * 1024 * 1024  # 10 MB upload limit
+
     # Cookies only over HTTPS when deployed.
     SESSION_COOKIE_SECURE = os.environ.get("RAILWAY_ENVIRONMENT") is not None
     SESSION_COOKIE_SAMESITE = "Lax"

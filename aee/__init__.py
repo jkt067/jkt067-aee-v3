@@ -25,6 +25,18 @@ def create_app(config_class=Config):
     from .ap import bp as ap_bp
     app.register_blueprint(ap_bp)
 
+    from .tutor import bp as tutor_bp
+    app.register_blueprint(tutor_bp)
+
+    @app.template_filter("chat")
+    def chat_format(text):
+        """Escape the text, then allow **bold** and line breaks. Nothing else gets through."""
+        import re
+        from markupsafe import Markup, escape
+        safe = str(escape(text))
+        safe = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", safe)
+        return Markup(safe.replace("\n", "<br>"))
+
     @app.errorhandler(404)
     def not_found(_):
         return render_template("message.html", title="Page not found",

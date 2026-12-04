@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Hi{% if current_user.name %}, {{ current_user.name.split(' ')[0] }}{% endif %}</h1>
 <section class="modules">
-  <div class="card"><h2>Socratic tutor</h2><p>Coming in the next build step.</p></div>
+  <a class="card link" href="{{ url_for('tutor.index') }}"><h2>Socratic tutor</h2><p>Upload notes or a reading and learn it through questions.</p></a>
   <a class="card link" href="{{ url_for('ap.subjects_page') }}"><h2>AP practice</h2><p>38 subjects, focused on your weakest skills.</p></a>
   <div class="card"><h2>Olympiad prep</h2><p>Coming in the next build step.</p></div>
 </section>
