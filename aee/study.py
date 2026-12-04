@@ -100,8 +100,9 @@ def test_page(test_id):
                        "Today's session begins with the ideas that matter most.")
     else:
         parts = [f"{n} {s.lower()}" for s, n in counts.items() if n]
-        status_line = ", ".join(parts) + (f". {sessions_left} short session{'s' if sessions_left != 1 else ''} "
-                                         "between now and the test is enough to work through the rest.")
+        status_line = ", ".join(parts) + (f". You have {sessions_left} day{'s' if sessions_left != 1 else ''} "
+                                         "for a short session each day; that spacing helps it stick better than "
+                                         "one long session the night before.")
     return render_template("study/test.html", t=t, ideas=ideas, days=days, ready=ready,
                            status_line=status_line, sessions_left=sessions_left)
 
