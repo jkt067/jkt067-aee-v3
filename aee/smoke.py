@@ -98,10 +98,11 @@ def run():
         t = time.time()
         r = c.post(f"/tutor/{sid}/message",
                    data={"message": "It's about plants using light to make sugar, and the light reactions make ATP."})
-        reply = db_do(lambda: TutorSession.query.get(sid).messages[-1].content)
+        reply = db_do(lambda: db.session.get(TutorSession, sid).messages[-1].content)
         check("tutor replies to a student message", r.status_code == 302 and len(reply) > 20,
               f"{time.time() - t:.1f}s")
         check("tutor reply has no leftover tracking tag", "<assess" not in reply)
+        print("[SMOKE] sample tutor reply: " + reply.replace("\n", " ")[:400], flush=True)
         check("tutor chat page loads", c.get(f"/tutor/{sid}").status_code == 200)
 
     c.post("/feedback", data={"message": "smoke test feedback"})
