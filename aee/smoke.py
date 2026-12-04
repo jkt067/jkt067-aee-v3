@@ -45,6 +45,9 @@ def run():
         db.session.commit()
     db_do(setup)
 
+    live_site_checks()
+    google_handoff_check(app)
+
     c = app.test_client()
     r = c.get("/health")
     check("health: app + database", r.status_code == 200, r.get_data(as_text=True).strip())
@@ -122,6 +125,8 @@ def run():
         check("olympiad solution is graded", r.status_code == 200 and bool(verdict),
               f"{verdict.group(1) if verdict else 'no verdict'}, {time.time() - t:.1f}s")
 
+    deep_scenarios(app, c, db_do)
+
     r = c.get("/review/")
     check("review page shows weak spots", r.status_code == 200 and b"Practice" in r.data)
     r = c.get("/dashboard")
@@ -139,12 +144,161 @@ def run():
     return 0 if all(results) else 1
 
 
+SITE = "https://aiequityengine.org"
+
+
+def live_site_checks():
+    """Hit the real public domain the way a browser would."""
+    import requests
+    for path, want, must_contain in [("/", 200, b"Sign in with Google"), ("/health", 200, b'"ok"'),
+                                     ("/static/style.css", 200, b"--hl"), ("/wp-login.php", 404, b"Page not found"),
+                                     ("/dashboard", 302, b"")]:
+        try:
+            t = time.time()
+            r = requests.get(SITE + path, timeout=20, allow_redirects=False)
+            check(f"live site {path} -> {want}", r.status_code == want and must_contain in r.content,
+                  f"got {r.status_code}, {time.time() - t:.2f}s")
+        except Exception as exc:
+            check(f"live site {path} -> {want}", False, str(exc)[:120])
+
+
+def google_handoff_check(app):
+    """Sign-in step 1: we send the browser to Google with the right redirect address,
+    and Google accepts it (no redirect_uri_mismatch / invalid_client error page)."""
+    import requests
+    from urllib.parse import parse_qs, urlparse
+    c = app.test_client()
+    r = c.get("/auth/login")
+    loc = r.headers.get("Location", "")
+    q = parse_qs(urlparse(loc).query)
+    redirect_uri = (q.get("redirect_uri") or [""])[0]
+    check("sign-in sends browser to Google", r.status_code == 302 and "accounts.google.com" in loc,
+          f"redirect_uri={redirect_uri}")
+    check("sign-in returns to the live domain", redirect_uri.startswith(SITE + "/auth/"), redirect_uri)
+    if "accounts.google.com" in loc:
+        try:
+            g = requests.get(loc, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+            body = g.text.lower()
+            bad = [e for e in ("redirect_uri_mismatch", "invalid_client", "deleted_client", "unauthorized_client")
+                   if e in body]
+            check("Google accepts our sign-in request", g.status_code == 200 and not bad,
+                  f"status {g.status_code}{', errors: ' + ', '.join(bad) if bad else ''}")
+        except Exception as exc:
+            check("Google accepts our sign-in request", False, str(exc)[:120])
+
+
+def tiny_pdf(text: str) -> bytes:
+    """A minimal one-page PDF with real extractable text (no extra libraries needed)."""
+    lines = [text[i:i + 80] for i in range(0, len(text), 80)]
+    ops = "BT /F1 11 Tf 50 750 Td 14 TL " + " ".join(
+        "(" + ln.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)") + ") '" for ln in lines) + " ET"
+    objs = ["<< /Type /Catalog /Pages 2 0 R >>", "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+            "/Resources << /Font << /F1 5 0 R >> >> >>",
+            f"<< /Length {len(ops)} >>\nstream\n{ops}\nendstream",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, offsets = "%PDF-1.4\n", []
+    for i, o in enumerate(objs, 1):
+        offsets.append(len(out))
+        out += f"{i} 0 obj\n{o}\nendobj\n"
+    xref = len(out)
+    out += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n" + "".join(f"{o:010d} 00000 n \n" for o in offsets)
+    out += f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF"
+    return out.encode("latin-1")
+
+
+def deep_scenarios(app, c, db_do):
+    import io
+    from .ap import bank, skills_for
+    from .models import GovernanceLog, OlympiadHints, TutorSession
+
+    # A. Mastery climbs to "likely mastered" after repeated correct answers, then practice moves on
+    p0 = bank()["ap_calculus_ab"][0]
+    for _ in range(4):
+        c.post("/ap/ap_calculus_ab/answer", data={"item_id": p0["id"], "choice": p0["correct_answer"]})
+    p = db_do(lambda: db.session.get(Mastery, (TEST_USER, p0["skill_id"])).p_known)
+    check("4 right answers reach mastery", p >= bkt.MASTERY_THRESHOLD, f"p_known {p:.3f}")
+    r = c.get("/ap/ap_calculus_ab")
+    skill_name = dict(skills_for("ap_calculus_ab"))[p0["skill_id"]]
+    check("practice moves off a mastered unit", r.status_code == 200 and skill_name.encode() not in r.data)
+
+    # B. Real PDF upload through the tutor
+    pdf = tiny_pdf("Newton's first law says an object keeps its velocity unless a net force acts on it. "
+                   "The second law says net force equals mass times acceleration, F = ma. The third law says "
+                   "forces come in equal and opposite pairs acting on different objects. Friction is a force "
+                   "that opposes sliding between surfaces, and its size depends on the normal force.")
+    r = c.post("/tutor/new", data={"file": (io.BytesIO(pdf), "physics notes.pdf")}, content_type="multipart/form-data")
+    sessions = db_do(lambda: [(x.id, x.title, len(x.concepts)) for x in
+                              TutorSession.query.filter_by(user_id=TEST_USER).order_by(TutorSession.id).all()])
+    check("PDF upload is read and studied", r.status_code == 302 and sessions and sessions[-1][2] >= 3,
+          f"'{sessions[-1][1] if sessions else ''}', {sessions[-1][2] if sessions else 0} concepts")
+
+    # C. Multi-turn tutoring: a clearly correct answer should get tracked by BKT
+    if sessions:
+        sid = sessions[-1][0]
+        turns = ["It's about Newton's three laws of motion.",
+                 "The second law: net force equals mass times acceleration, so F = ma.",
+                 "If I push a wall, the wall pushes back on me with an equal and opposite force."]
+        for msg in turns:
+            c.post(f"/tutor/{sid}/message", data={"message": msg})
+        n = db_do(lambda: Attempt.query.filter(Attempt.user_id == TEST_USER,
+                                               Attempt.skill_id.like(f"tutor.{sid}.%")).count())
+        msgs = db_do(lambda: len(db.session.get(TutorSession, sid).messages))
+        check("3-turn tutoring conversation is saved", msgs == 7, f"{msgs} messages")
+        check("tutor tracks answers for BKT", n >= 1, f"{n} tracked answers")
+
+    # D. All three hints, saved once
+    r = c.get("/olympiad/IPhO")
+    m = re.search(r'name="problem_id" value="([^"]+)"', r.get_data(as_text=True))
+    if m:
+        pid = m.group(1)
+        for _ in range(3):
+            c.post("/olympiad/IPhO/hint", data={"problem_id": pid})
+        r = c.get(f"/olympiad/IPhO?problem={pid}")
+        check("all 3 olympiad hints show", b"Hint 3:" in r.data and b"Show hint" not in r.data)
+        saved = db_do(lambda: OlympiadHints.query.filter_by(problem_id=pid).count())
+        check("hints generated once and saved", saved == 1)
+
+    # E. Privacy: a second student can't see the first student's tutor session
+    other = "smoke-test-user-2"
+    def add_other():
+        if not db.session.get(User, other):
+            db.session.add(User(id=other, email="smoke2@aee.invalid", name="Other"))
+            db.session.commit()
+    db_do(add_other)
+    c2 = app.test_client()
+    with c2.session_transaction() as s2:
+        s2["_user_id"] = other
+        s2["_fresh"] = True
+    if sessions:
+        check("other students get 404 on your session", c2.get(f"/tutor/{sessions[-1][0]}").status_code == 404)
+    check("other student's review page is empty", b"No weak spots yet" in c2.get("/review/").data)
+
+    # F. Every link on the review page works
+    html = c.get("/review/").get_data(as_text=True)
+    links = sorted(set(re.findall(r'href="(/(?:ap|tutor|olympiad)/[^"]+)"', html)))
+    bad = [l for l in links if c.get(l.replace("&amp;", "&")).status_code != 200]
+    check("every review link opens practice", links and not bad, f"{len(links)} links, {len(bad)} broken")
+
+    # G. Logout really logs out
+    c3 = app.test_client()
+    with c3.session_transaction() as s3:
+        s3["_user_id"] = TEST_USER
+        s3["_fresh"] = True
+    c3.get("/auth/logout")
+    check("sign out ends the session", c3.get("/dashboard").status_code == 302)
+
+    n = db_do(lambda: GovernanceLog.query.filter_by(user_id=TEST_USER).count())
+    print(f"[SMOKE] governance changed or flagged {n} AI replies this run", flush=True)
+
+
 def cleanup():
-    for ts in TutorSession.query.filter_by(user_id=TEST_USER).all():
-        db.session.delete(ts)  # also deletes its messages
-    for model in (Attempt, Mastery, Feedback, GovernanceLog):
-        model.query.filter_by(user_id=TEST_USER).delete()
-    User.query.filter_by(id=TEST_USER).delete()
+    for uid in (TEST_USER, "smoke-test-user-2"):
+        for ts in TutorSession.query.filter_by(user_id=uid).all():
+            db.session.delete(ts)
+        for model in (Attempt, Mastery, Feedback, GovernanceLog):
+            model.query.filter_by(user_id=uid).delete()
+        User.query.filter_by(id=uid).delete()
     db.session.commit()
 
 
