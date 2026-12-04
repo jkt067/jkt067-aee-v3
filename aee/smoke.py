@@ -381,4 +381,9 @@ def cleanup():
 
 
 if __name__ == "__main__":
+    import os
+    if os.environ.get("RUN_SIM"):
+        from .simulate import run as simulate
+        simulate(os.environ.get("SIM_ONLY") or None)
+        sys.exit(0)
     sys.exit(run())
