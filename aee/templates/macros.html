@@ -1,0 +1,5 @@
+{% macro meter(p, label=true) -%}
+{% set pct = (p * 100) | round | int %}
+<div class="hl-track" role="img" aria-label="Estimated mastery {{ pct }} percent"><span class="hl-fill{% if p >= 0.95 %} done{% endif %}" style="width: {{ [pct, 3] | max }}%"></span></div>
+{% if label %}<div class="pct">{{ pct }}%{% if p >= 0.95 %}, likely mastered{% endif %}</div>{% endif %}
+{%- endmacro %}

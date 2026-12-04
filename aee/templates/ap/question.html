@@ -1,15 +1,16 @@
 {% extends "base.html" %}
+{% from "macros.html" import meter %}
 {% block title %}{{ subject.name }} · AI Equity Engine{% endblock %}
 {% block content %}
-<p class="meta"><a href="{{ url_for('ap.subjects_page') }}">AP practice</a> › {{ subject.name }} › {{ q.skill_name }}</p>
-<div class="meta">Estimated mastery of this skill: {{ (p_known * 100) | round | int }}%
-  <div class="bar"><span style="width: {{ (p_known * 100) | round | int }}%"></span></div></div>
-<form class="question" method="post" action="{{ url_for('ap.answer', subject_id=subject.id) }}">
+<p class="crumbs"><a href="{{ url_for('ap.subjects_page') }}">AP practice</a> / {{ subject.name }}</p>
+<div class="skillmeter"><span>{{ q.skill_name }}</span><div>{{ meter(p_known) }}</div></div>
+<form class="sheet" method="post" action="{{ url_for('ap.answer', subject_id=subject.id) }}">
   <p class="prompt">{{ q.prompt }}</p>
   <input type="hidden" name="item_id" value="{{ q.item_id }}">
   {% for c in q.choices %}
-  <label class="choice"><input type="radio" name="choice" value="{{ c[0] }}" required> {{ c }}</label>
+  <label class="choice"><input type="radio" name="choice" value="{{ c[0] }}" required><span>{{ c }}</span></label>
   {% endfor %}
-  <button class="button" type="submit">Check answer</button>
+  <div class="actions"><button class="button" type="submit">Check answer</button>
+    <a href="{{ url_for('ap.practice', subject_id=subject.id) }}">Skip</a></div>
 </form>
 {% endblock %}

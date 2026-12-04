@@ -101,6 +101,20 @@ class OlympiadHints(db.Model):
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
 
 
+class GovernanceLog(db.Model):
+    """A record of every AI reply the governance check changed or flagged."""
+    __tablename__ = "v3_governance_log"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.String(64))
+    where = db.Column(db.String(64))
+    original = db.Column(db.Text)
+    shown = db.Column(db.Text)
+    rewrites = db.Column(db.JSON)
+    flags = db.Column(db.JSON)
+    created_at = db.Column(db.DateTime(timezone=True), default=_now)
+
+
 class Feedback(db.Model):
     """Anything a student tells us through the feedback button."""
     __tablename__ = "v3_feedback"

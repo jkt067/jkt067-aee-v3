@@ -1,18 +1,20 @@
 {% extends "base.html" %}
+{% from "macros.html" import meter %}
 {% block title %}{{ comp_name }} · AI Equity Engine{% endblock %}
 {% block content %}
-<p class="meta"><a href="{{ url_for('olympiad.index') }}">Olympiad prep</a> › {{ comp_name }} › {{ p.topic }}</p>
-<div class="question">
+<p class="crumbs"><a href="{{ url_for('olympiad.index') }}">Olympiad prep</a> / {{ comp_name }} / {{ p.topic }}</p>
+<div class="sheet">
   <p class="verdict {{ result.verdict }}">{{ {"correct": "Correct", "partial": "Partial credit", "incorrect": "Not yet"}[result.verdict] }}</p>
   <p>{{ result.feedback }}</p>
-  {% if result.first_gap %}<p><strong>Where it breaks:</strong> {{ result.first_gap }}</p>{% endif %}
+  {% if result.first_gap %}<p class="why"><strong>Where it breaks:</strong> {{ result.first_gap }}</p>{% endif %}
   <details><summary>Your solution</summary><p class="statement">{{ solution }}</p></details>
-  <details><summary>Reference solution sketch</summary><div class="sketch">{{ p.solution_sketch }}</div></details>
-  <p class="meta">
-    {% if counted %}Estimated mastery of {{ p.topic }}: {{ (before * 100) | round | int }}% → {{ (after * 100) | round | int }}%
-    {% else %}You solved it with {{ hints_used }} hint{{ "s" if hints_used > 1 }}, so your mastery estimate wasn't changed. Try the next one without hints to show you've got it.{% endif %}
-  </p>
-  <p class="row"><a class="button" href="{{ url_for('olympiad.practice', comp=comp) }}">Next problem</a>
-    <a href="{{ url_for('olympiad.practice', comp=comp, problem=p.id) }}">Try this one again</a></p>
+  <details><summary>Reference solution</summary><div class="sketch">{{ p.solution_sketch }}</div></details>
+  {% if counted %}
+  <div class="change"><span>{{ p.topic }}: {{ (before * 100) | round | int }}% to</span><div>{{ meter(after) }}</div></div>
+  {% else %}
+  <p class="small muted">You solved it with {{ hints_used }} hint{{ "s" if hints_used > 1 }}, so your estimate didn't change. Solve the next one without hints to move it up.</p>
+  {% endif %}
+  <div class="actions"><a class="button" href="{{ url_for('olympiad.practice', comp=comp) }}">Next problem</a>
+    <a href="{{ url_for('olympiad.practice', comp=comp, problem=p.id) }}">Try this one again</a></div>
 </div>
 {% endblock %}

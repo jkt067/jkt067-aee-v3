@@ -3,7 +3,7 @@ from flask import Blueprint, jsonify, redirect, render_template, request, url_fo
 from flask_login import current_user, login_required
 from sqlalchemy import text
 
-from .models import Feedback, Mastery, db
+from .models import Feedback, db
 
 bp = Blueprint("main", __name__)
 
@@ -18,9 +18,9 @@ def index():
 @bp.route("/dashboard")
 @login_required
 def dashboard():
-    mastery = (Mastery.query.filter_by(user_id=current_user.id)
-               .order_by(Mastery.updated_at.desc()).limit(10).all())
-    return render_template("dashboard.html", mastery=mastery)
+    from .review import week_summary, weak_spots
+    return render_template("dashboard.html", spots=weak_spots(current_user.id, limit=3),
+                           week=week_summary(current_user.id))
 
 
 @bp.route("/feedback", methods=["POST"])

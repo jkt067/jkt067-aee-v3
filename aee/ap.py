@@ -20,6 +20,7 @@ from flask import Blueprint, abort, render_template, request
 from flask_login import current_user, login_required
 
 from . import bkt
+from .governance import review
 from .ai import AIUnavailable, ask_json
 from .mastery import get_p_known, record_attempt, recently_seen_items
 from .models import GeneratedQuestion, db
@@ -65,16 +66,19 @@ def skills_for(subject_id: str) -> list[tuple[str, str]]:
             for d in subjects()[subject_id]["skill_domains"]]
 
 
-def pick_skill(user_id: str, subject_id: str) -> tuple[str, str]:
+def pick_skill(user_id: str, subject_id: str, prefer: str | None = None) -> tuple[str, str]:
     """The weakest skill that isn't mastered yet (or the weakest overall if all are)."""
+    for sid, name in skills_for(subject_id):
+        if sid == prefer:
+            return sid, name
     scored = [(get_p_known(user_id, sid), random.random(), sid, name) for sid, name in skills_for(subject_id)]
     open_skills = [s for s in scored if not bkt.is_mastered(s[0])] or scored
     _, _, sid, name = min(open_skills)
     return sid, name
 
 
-def next_question(user_id: str, subject_id: str) -> dict:
-    skill_id, skill_name = pick_skill(user_id, subject_id)
+def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None) -> dict:
+    skill_id, skill_name = pick_skill(user_id, subject_id, prefer_skill)
     recent = set(recently_seen_items(user_id, "ap"))
 
     if bank().get(subject_id):
@@ -124,7 +128,8 @@ def validate_generated(data: dict) -> dict:
     if not ok:
         raise AIUnavailable("The AI wrote a question in the wrong format")
     return {"prompt": data["prompt"].strip(), "choices": choices,
-            "correct_answer": answer, "explanation": (data.get("explanation") or "").strip()}
+            "correct_answer": answer,
+            "explanation": review((data.get("explanation") or "").strip(), where="ap_generated")}
 
 
 def lookup(item_id: str) -> dict | None:
@@ -154,7 +159,7 @@ def practice(subject_id):
     if subject_id not in subjects():
         abort(404)
     try:
-        q = next_question(current_user.id, subject_id)
+        q = next_question(current_user.id, subject_id, request.args.get("skill"))
     except AIUnavailable:
         return render_template("message.html", title="Couldn't load a question",
                                text="The question writer is having trouble right now. Please try again in a minute."), 503

@@ -38,7 +38,7 @@ def test_difficulty_follows_mastery():
 def test_practice_page_loads(app, client):
     sign_in(app, client)
     r = client.get("/olympiad/IMO")
-    assert r.status_code == 200 and b"Submit for feedback" in r.data
+    assert r.status_code == 200 and b"Get feedback" in r.data
 
 
 def test_correct_solution_raises_mastery(app, client, fake_ai):
@@ -73,7 +73,7 @@ def test_hinted_solve_does_not_change_mastery(app, client, fake_ai):
     p = a_problem()
     client.post("/olympiad/IMO/hint", data={"problem_id": p["id"]})
     r = client.post("/olympiad/IMO/submit", data={"problem_id": p["id"], "solution": "Using the hint, parity works."})
-    assert b"wasn't changed" in r.data
+    assert b"estimate didn" in r.data
     assert Mastery.query.count() == 0 and Attempt.query.count() == 0
 
 

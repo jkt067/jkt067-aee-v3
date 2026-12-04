@@ -1,10 +1,10 @@
 {% extends "base.html" %}
+{% from "macros.html" import meter %}
 {% block title %}{{ comp_name }} · AI Equity Engine{% endblock %}
 {% block content %}
-<p class="meta"><a href="{{ url_for('olympiad.index') }}">Olympiad prep</a> › {{ comp_name }} › {{ p.topic }} · difficulty {{ p.difficulty }}/10</p>
-<div class="meta">Estimated mastery of {{ p.topic }}: {{ (p_known * 100) | round | int }}%
-  <div class="bar"><span style="width: {{ (p_known * 100) | round | int }}%"></span></div></div>
-<div class="question">
+<p class="crumbs"><a href="{{ url_for('olympiad.index') }}">Olympiad prep</a> / {{ comp_name }} / {{ p.topic }}, difficulty {{ p.difficulty }} of 10</p>
+<div class="skillmeter"><span>{{ p.topic }}</span><div>{{ meter(p_known) }}</div></div>
+<div class="sheet">
   <p class="statement">{{ p.statement }}</p>
   <div id="hints">
     {% for h in hints %}<div class="hint"><strong>Hint {{ loop.index }}:</strong> {{ h }}</div>{% endfor %}
@@ -12,17 +12,17 @@
   {% if hints | length < 3 %}
   <form method="post" action="{{ url_for('olympiad.hint', comp=comp) }}">
     <input type="hidden" name="problem_id" value="{{ p.id }}">
-    <button class="button ghost" type="submit">Show hint {{ hints | length + 1 }} of 3</button>
+    <button class="button ghost small" type="submit">Show hint {{ hints | length + 1 }} of 3</button>
   </form>
   {% endif %}
-  <form method="post" action="{{ url_for('olympiad.submit', comp=comp) }}">
+  <form method="post" action="{{ url_for('olympiad.submit', comp=comp) }}" style="margin-top:16px">
     <input type="hidden" name="problem_id" value="{{ p.id }}">
     <textarea name="solution" rows="10" placeholder="Explain your reasoning step by step, then give your answer." required></textarea>
-    <div class="row">
-      <button class="button" type="submit">Submit for feedback</button>
+    <div class="actions">
+      <button class="button" type="submit">Get feedback</button>
       <a href="{{ url_for('olympiad.practice', comp=comp) }}">Skip this problem</a>
     </div>
   </form>
-  <p class="muted">{{ p.source or "AI-generated practice problem" }}. Grading takes about 10 seconds.</p>
+  <p class="small muted" style="margin:16px 0 0">AI-generated practice problem. Feedback takes about 10 seconds.</p>
 </div>
 {% endblock %}

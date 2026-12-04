@@ -1,20 +1,35 @@
 {% extends "base.html" %}
-{% block title %}Dashboard · AI Equity Engine{% endblock %}
+{% from "macros.html" import meter %}
+{% block title %}Home · AI Equity Engine{% endblock %}
 {% block content %}
-<h1>Hi{% if current_user.name %}, {{ current_user.name.split(' ')[0] }}{% endif %}</h1>
-<section class="modules">
-  <a class="card link" href="{{ url_for('tutor.index') }}"><h2>Socratic tutor</h2><p>Upload notes or a reading and learn it through questions.</p></a>
-  <a class="card link" href="{{ url_for('ap.subjects_page') }}"><h2>AP practice</h2><p>38 subjects, focused on your weakest skills.</p></a>
-  <a class="card link" href="{{ url_for('olympiad.index') }}"><h2>Olympiad prep</h2><p>Competition problems with step-by-step hints.</p></a>
+<div class="greet">
+  <h1>Hi{% if current_user.name %}, {{ current_user.name.split(' ')[0] }}{% endif %}</h1>
+  {% if week.answers %}
+  <p class="week">This week: <strong>{{ week.answers }}</strong> answer{{ 's' if week.answers != 1 }}, <strong>{{ week.correct }}</strong> right{% if week.mastered %}, <strong>{{ week.mastered }}</strong> skill{{ 's' if week.mastered != 1 }} likely mastered{% endif %}</p>
+  {% endif %}
+</div>
+
+<section class="panel">
+  <h2>Up next</h2>
+  {% if spots %}
+    <p class="muted small">Your weakest spots so far. Ten minutes on these is worth more than an hour on what you already know.</p>
+    {% for s in spots %}
+    <div class="spot">
+      <div>{{ s.name }}<span class="where">{{ s.where }}</span></div>
+      <div class="hl-wrap">{{ meter(s.p) }}</div>
+      <a class="button small ghost" href="{{ s.url }}">Practice</a>
+    </div>
+    {% endfor %}
+    <p class="small" style="margin:14px 0 0"><a href="{{ url_for('review.index') }}">See all weak spots</a></p>
+  {% else %}
+    <p class="empty">Nothing to review yet. Start with something you have a test on soon: upload the notes and the tutor will take it from there.</p>
+    <a class="button" href="{{ url_for('tutor.index') }}">Upload notes</a>
+  {% endif %}
 </section>
-<h2>Your skills</h2>
-{% if mastery %}
-  <ul class="mastery">
-  {% for m in mastery %}
-    <li><span>{{ m.skill_id }}</span><span>{{ (m.p_known * 100) | round | int }}% · {{ m.attempts }} attempts</span></li>
-  {% endfor %}
-  </ul>
-{% else %}
-  <p class="muted">No practice yet. Your skill estimates will show up here once you start.</p>
-{% endif %}
+
+<div class="modules">
+  <a class="module primary" href="{{ url_for('tutor.index') }}"><h3>Study my notes</h3><p>Upload a packet or reading and get quizzed on it.</p></a>
+  <a class="module" href="{{ url_for('ap.subjects_page') }}"><h3>AP practice</h3><p>38 subjects, aimed at the units you're weakest in.</p></a>
+  <a class="module" href="{{ url_for('olympiad.index') }}"><h3>Olympiad prep</h3><p>Write full solutions and see where your reasoning breaks.</p></a>
+</div>
 {% endblock %}

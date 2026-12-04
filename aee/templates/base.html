@@ -3,18 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}AI Equity Engine{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>{% block title %}AI Equity Engine: free tutoring on your own notes{% endblock %}</title>
+  <meta name="description" content="Free AI tutoring that quizzes you on your own class notes, one question at a time, and tracks which ideas still need work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=5">
+  <meta name="theme-color" content="#F6F8FB">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="{{ url_for('main.index') }}">AI Equity Engine</a>
-    <nav>
+    <a class="brand" href="{{ url_for('main.index') }}"><span class="mark" aria-hidden="true"></span>AI Equity Engine</a>
+    <nav aria-label="Main">
       {% if current_user.is_authenticated %}
-        <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
-        <a href="{{ url_for('auth.logout') }}">Sign out</a>
+        <a href="{{ url_for('main.dashboard') }}">Home</a>
+        <a href="{{ url_for('review.index') }}">Review</a>
+        <a class="optional" href="{{ url_for('auth.logout') }}">Sign out</a>
       {% else %}
-        <a class="button" href="{{ url_for('auth.login') }}">Sign in with Google</a>
+        <a class="button small" href="{{ url_for('auth.login') }}">Sign in</a>
       {% endif %}
     </nav>
   </header>
@@ -24,7 +30,7 @@
     <summary>Feedback</summary>
     <form method="post" action="{{ url_for('main.feedback') }}">
       <textarea name="message" rows="3" placeholder="What's broken or confusing?" required></textarea>
-      <button type="submit">Send</button>
+      <button class="button small" type="submit">Send feedback</button>
     </form>
   </details>
   {% endif %}

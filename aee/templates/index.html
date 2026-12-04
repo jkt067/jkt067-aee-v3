@@ -1,13 +1,39 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero">
-  <h1>Free tutoring that adapts to you</h1>
-  <p>Learn by answering questions, not by being handed answers. AI Equity Engine tracks which skills you've mastered and focuses your practice on the ones you haven't.</p>
-  <a class="button big" href="{{ url_for('auth.login') }}">Sign in with Google</a>
+  <div>
+    <h1>Study your own notes with a tutor that asks the questions.</h1>
+    <p>Upload the packet for tomorrow's test. AEE quizzes you on it one question at a time, gives hints instead of answers, and keeps track of which ideas still need work.</p>
+    <a class="button big" href="{{ url_for('auth.login') }}">Sign in with Google</a>
+    <p class="small muted" style="margin-top:12px">Free for every student. No ads.</p>
+  </div>
+  <div class="demo" aria-label="Example tutoring session">
+    <div class="file">Bio unit 4 notes.pdf · 6 key ideas found</div>
+    <div class="chat">
+      <div class="msg user">It's about plants using light to make sugar, and the light reactions make ATP.</div>
+      <div class="msg assistant">Good start. You've got the main idea, and you caught that ATP comes from the light reactions. Now, where exactly do the light reactions happen in the cell? Can you name the structure?</div>
+    </div>
+    <div class="concepts-mini">
+      <div>Light reactions<div class="hl-track"><span class="hl-fill" style="width:55%"></span></div></div>
+      <div>Calvin cycle<div class="hl-track"><span class="hl-fill" style="width:20%"></span></div></div>
+    </div>
+  </div>
 </section>
-<section class="modules">
-  <div class="card"><h2>Socratic tutor</h2><p>Upload notes or a reading and learn it through guided questions.</p></div>
-  <div class="card"><h2>AP practice</h2><p>Practice problems across AP subjects, with mastery tracking.</p></div>
-  <div class="card"><h2>Olympiad prep</h2><p>Competition problems with step-by-step hints when you're stuck.</p></div>
+
+<section class="how">
+  <div>
+    <h3>Your notes, not a textbook</h3>
+    <p>Upload a PDF or paste text. The tutor teaches from exactly what your class covers.</p>
+  </div>
+  <div>
+    <h3>Questions, not lectures</h3>
+    <p>It asks, you answer, it builds on what you said. Hints come when you're stuck.</p>
+  </div>
+  <div>
+    <h3>It remembers what you missed</h3>
+    <p>Every answer updates an estimate for each idea, so review time goes to the ones that need it.</p>
+  </div>
 </section>
+
+<p class="footer-note">Also inside: practice for 38 AP subjects and olympiad problems in math, physics, chemistry, computing, biology and astronomy.</p>
 {% endblock %}

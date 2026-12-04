@@ -1,24 +1,24 @@
 {% extends "base.html" %}
+{% from "macros.html" import meter %}
 {% block title %}{{ s.title }} · AI Equity Engine{% endblock %}
 {% block content %}
-<p class="meta"><a href="{{ url_for('tutor.index') }}">Socratic tutor</a> › {{ s.title }}</p>
+<p class="crumbs"><a href="{{ url_for('tutor.index') }}">Study my notes</a> / {{ s.title }}</p>
 <div class="tutor-layout">
   <div class="chat">
     {% for m in s.messages %}
     <div class="msg {{ m.role }}" {% if loop.last %}id="latest"{% endif %}>{{ m.content | chat }}</div>
     {% endfor %}
-    <form method="post" action="{{ url_for('tutor.message', session_id=s.id) }}">
-      <textarea name="message" rows="3" placeholder="Your answer or question..." required autofocus></textarea>
-      <button class="button" type="submit">Send</button>
+    <form class="composer" method="post" action="{{ url_for('tutor.message', session_id=s.id) }}">
+      <textarea name="message" rows="3" placeholder="Your answer or question..." required autofocus>{{ prefill }}</textarea>
+      <div><button class="button" type="submit">Send</button></div>
     </form>
   </div>
-  <aside class="concepts">
-    <h3>Key concepts</h3>
+  <aside class="concepts" aria-label="Key ideas in this material">
+    <h3>Key ideas</h3>
     {% for c in progress %}
-    <div class="c">{{ c.name }}
-      <div class="bar"><span style="width: {{ (c.p * 100) | round | int }}%"></span></div>
-      <span class="muted">{{ (c.p * 100) | round | int }}% estimated{% if c.p >= threshold %} · likely mastered{% endif %}</span></div>
+    <div class="concept">{{ c.name }}{{ meter(c.p) }}</div>
     {% endfor %}
+    <p class="small muted" style="margin:0">These update as you answer the tutor's questions.</p>
   </aside>
 </div>
 {% endblock %}

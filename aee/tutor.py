@@ -16,6 +16,7 @@ from flask import Blueprint, abort, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
 from . import bkt
+from .governance import review
 from .ai import FAST, AIUnavailable, ask, ask_json
 from .mastery import get_p_known, record_attempt
 from .models import TutorMessage, TutorSession, db
@@ -149,7 +150,13 @@ def new():
 def chat(session_id):
     s = own_session(session_id)
     progress = [{**c, "p": get_p_known(current_user.id, skill_id(s, c["key"]))} for c in s.concepts]
-    return render_template("tutor/chat.html", s=s, progress=progress, threshold=bkt.MASTERY_THRESHOLD)
+    prefill = ""
+    focus = request.args.get("review")
+    names = {c["key"]: c["name"] for c in s.concepts}
+    if focus in names:
+        prefill = f"Can we review {names[focus]}? Ask me a question about it."
+    return render_template("tutor/chat.html", s=s, progress=progress, threshold=bkt.MASTERY_THRESHOLD,
+                           prefill=prefill)
 
 
 @bp.route("/<int:session_id>/message", methods=["POST"])
@@ -173,6 +180,7 @@ def message(session_id):
                                text="Your message wasn't lost. Go back and send it again in a minute."), 503
 
     reply, assessment = parse_assessment(raw, {c["key"] for c in s.concepts})
+    reply = review(reply, current_user.id, "tutor")
     s.messages.append(TutorMessage(role="user", content=text))
     s.messages.append(TutorMessage(role="assistant", content=reply or "Can you say a bit more?"))
     db.session.commit()

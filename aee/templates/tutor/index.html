@@ -1,22 +1,25 @@
 {% extends "base.html" %}
-{% block title %}Socratic tutor · AI Equity Engine{% endblock %}
+{% block title %}Study my notes · AI Equity Engine{% endblock %}
 {% block content %}
-<h1>Socratic tutor</h1>
-<p class="muted">Give it something you're studying. It teaches by asking you questions, one at a time.</p>
-<form class="upload" method="post" action="{{ url_for('tutor.new') }}" enctype="multipart/form-data">
-  <label><strong>Upload a PDF or text file</strong><br><input type="file" name="file" accept=".pdf,.txt,.md"></label>
-  <p class="muted">or paste the text:</p>
+<h1>Study my notes</h1>
+<p class="muted">Give it whatever your test is on. It finds the key ideas, then teaches by asking you questions one at a time.</p>
+<form class="panel upload" method="post" action="{{ url_for('tutor.new') }}" enctype="multipart/form-data">
+  <label class="drop"><strong>Choose a PDF or text file</strong>
+    <input type="file" name="file" accept=".pdf,.txt,.md"></label>
+  <div class="or">or paste the text</div>
   <textarea name="text" rows="6" placeholder="Paste notes, a textbook section, an article..."></textarea>
-  <button class="button" type="submit">Start</button>
-  <p class="muted">Reading the material takes a few seconds.</p>
+  <div><button class="button" type="submit">Start studying</button>
+    <span class="small muted" style="margin-left:10px">Reading it takes a few seconds.</span></div>
 </form>
 {% if sessions %}
 <h2>Your sessions</h2>
+<section class="panel">
 <ul class="list">
   {% for s in sessions %}
   <li><a href="{{ url_for('tutor.chat', session_id=s.id) }}">{{ s.title }}</a>
-    <span class="muted"> · {{ s.created_at.strftime('%b %d') }}</span></li>
+    <span class="muted small">{{ s.created_at.strftime('%b %-d') }}</span></li>
   {% endfor %}
 </ul>
+</section>
 {% endif %}
 {% endblock %}

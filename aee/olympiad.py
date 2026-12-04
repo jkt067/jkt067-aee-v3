@@ -27,6 +27,7 @@ from flask import Blueprint, abort, redirect, render_template, request, session,
 from flask_login import current_user, login_required
 
 from . import bkt
+from .governance import review
 from .ai import CAREFUL, FAST, AIUnavailable, ask_json
 from .mastery import get_p_known, record_attempt, recently_seen_items
 from .models import OlympiadHints, db
@@ -69,7 +70,9 @@ def topics(comp: str) -> list[str]:
     return [t for t, n in counts.items() if n >= 3]  # skip one-off topics
 
 
-def pick_topic(user_id: str, comp: str) -> str:
+def pick_topic(user_id: str, comp: str, prefer: str | None = None) -> str:
+    if prefer in topics(comp):
+        return prefer
     scored = [(get_p_known(user_id, skill_id(comp, t)), random.random(), t) for t in topics(comp)]
     open_topics = [s for s in scored if not bkt.is_mastered(s[0])] or scored
     return min(open_topics)[2]
@@ -80,8 +83,8 @@ def target_difficulty(p_known: float, lo: int, hi: int) -> int:
     return round(lo + p_known * (hi - lo))
 
 
-def next_problem(user_id: str, comp: str) -> dict:
-    topic = pick_topic(user_id, comp)
+def next_problem(user_id: str, comp: str, prefer_topic: str | None = None) -> dict:
+    topic = pick_topic(user_id, comp, prefer_topic)
     pool = [p for p in bank()[comp] if p["topic"] == topic]
     lo, hi = min(p["difficulty"] for p in pool), max(p["difficulty"] for p in pool)
     target = target_difficulty(get_p_known(user_id, skill_id(comp, topic)), lo, hi)
@@ -135,8 +138,8 @@ def grade(problem: dict, solution: str) -> dict:
     verdict = str(data.get("verdict", "")).lower()
     if verdict not in ("correct", "partial", "incorrect"):
         raise AIUnavailable("Grader returned an unknown verdict")
-    return {"verdict": verdict, "feedback": str(data.get("feedback", "")),
-            "first_gap": str(data.get("first_gap", ""))}
+    return {"verdict": verdict, "feedback": review(str(data.get("feedback", "")), where="olympiad"),
+            "first_gap": review(str(data.get("first_gap", "")), where="olympiad")}
 
 
 def hints_used(problem_id: str) -> int:
@@ -158,7 +161,7 @@ def practice(comp):
     if request.args.get("problem") in by_id():
         p = by_id()[request.args["problem"]]
     else:
-        p = next_problem(current_user.id, comp)
+        p = next_problem(current_user.id, comp, request.args.get("topic"))
     shown = hints_used(p["id"])
     hints = []
     if shown:

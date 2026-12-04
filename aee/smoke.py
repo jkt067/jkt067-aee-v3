@@ -11,7 +11,7 @@ import sys
 import time
 
 from . import bkt, create_app
-from .models import Attempt, Feedback, Mastery, TutorSession, User, db
+from .models import Attempt, Feedback, GovernanceLog, Mastery, TutorSession, User, db
 
 TEST_USER = "smoke-test-user"
 results = []
@@ -122,6 +122,11 @@ def run():
         check("olympiad solution is graded", r.status_code == 200 and bool(verdict),
               f"{verdict.group(1) if verdict else 'no verdict'}, {time.time() - t:.1f}s")
 
+    r = c.get("/review/")
+    check("review page shows weak spots", r.status_code == 200 and b"Practice" in r.data)
+    r = c.get("/dashboard")
+    check("dashboard shows Up next", r.status_code == 200 and b"Up next" in r.data)
+
     c.post("/feedback", data={"message": "smoke test feedback"})
     n = db_do(lambda: Feedback.query.filter_by(user_id=TEST_USER).count())
     check("feedback saves", n == 1)
@@ -137,7 +142,7 @@ def run():
 def cleanup():
     for ts in TutorSession.query.filter_by(user_id=TEST_USER).all():
         db.session.delete(ts)  # also deletes its messages
-    for model in (Attempt, Mastery, Feedback):
+    for model in (Attempt, Mastery, Feedback, GovernanceLog):
         model.query.filter_by(user_id=TEST_USER).delete()
     User.query.filter_by(id=TEST_USER).delete()
     db.session.commit()

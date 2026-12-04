@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import meter %}
+{% block title %}Review · AI Equity Engine{% endblock %}
+{% block content %}
+<h1>Review your weak spots</h1>
+<p class="muted">Everything you've practiced but haven't nailed yet, weakest first, from your notes, AP and olympiad practice.</p>
+<section class="panel">
+  {% for s in spots %}
+  <div class="spot">
+    <div>{{ s.name }}<span class="where">{{ s.where }}, {{ s.attempts }} answer{{ "s" if s.attempts != 1 }}</span></div>
+    <div class="hl-wrap">{{ meter(s.p) }}</div>
+    <a class="button small ghost" href="{{ s.url }}">Practice</a>
+  </div>
+  {% else %}
+  <p class="empty">No weak spots yet. Once you've answered a few questions anywhere in AEE, the ideas that need more work show up here.</p>
+  <a class="button" href="{{ url_for('tutor.index') }}">Upload notes</a>
+  {% endfor %}
+</section>
+{% endblock %}
