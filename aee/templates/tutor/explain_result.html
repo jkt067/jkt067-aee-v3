@@ -7,11 +7,17 @@
   <p class="verdict {{ {'solid':'correct','partial':'partial','missing':'incorrect'}[verdict] }}">{{ {"solid": "You've got it", "partial": "Almost there", "missing": "Not there yet"}[verdict] }}</p>
   {% if result.got_right %}<p><strong>What you explained well:</strong> {{ result.got_right }}</p>{% endif %}
   {% if result.gaps %}<p class="why"><strong>What's missing:</strong> {{ result.gaps }}</p>{% endif %}
-  {% if result.follow_up %}<p><strong>Think about this next:</strong> {{ result.follow_up }}</p>{% endif %}
+  {% if result.follow_up %}
+  <p><strong>Think about this next:</strong> {{ result.follow_up }}</p>
+  <form method="post" action="{{ url_for('tutor.continue_in_chat', session_id=s.id) }}">
+    <input type="hidden" name="question" value="{{ result.follow_up }}">
+    <button class="button" type="submit">Answer this with the tutor</button>
+  </form>
+  {% endif %}
   <details><summary>Your explanation</summary><p class="statement">{{ text }}</p></details>
   <div class="change"><span>{{ c.name }}: {{ (before * 100) | round | int }}% to</span><div>{{ meter(after) }}</div></div>
   {% if verdict == "partial" %}<p class="small muted">A partly-right explanation is mixed evidence, so the estimate didn't change.</p>{% endif %}
-  <div class="actions"><a class="button" href="{{ url_for('tutor.explain', session_id=s.id, key=c.key) }}">Try again</a>
+  <div class="actions"><a class="button ghost" href="{{ url_for('tutor.explain', session_id=s.id, key=c.key) }}">Try again</a>
     <a href="{{ url_for('tutor.chat', session_id=s.id) }}">Back to the tutor</a></div>
 </div>
 {% endblock %}

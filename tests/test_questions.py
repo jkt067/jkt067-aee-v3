@@ -110,3 +110,38 @@ def test_bank_has_no_duplicate_choices_and_full_feedback():
             assert len(set(bodies)) == 4, p["id"]
             assert set(p.get("why_wrong", {})) == set("ABCD") - {p["correct_answer"]}, p["id"]
             assert "Wait" not in p["explanation"], p["id"]
+
+
+def test_ap_falls_back_to_checked_question_when_writer_fails(app, client, monkeypatch):
+    from aee import ap
+    from aee.mastery import record_attempt
+    from aee.models import GeneratedQuestion, db
+    user = sign_in(app, client)
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None: ("ap_biology.feedback_loops", "Feedback loops"))
+    old = GeneratedQuestion(subject="ap_biology", skill_id="ap_biology.other", prompt="A checked question from another unit",
+                            choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="A", verified=True)
+    db.session.add(old)
+    db.session.commit()
+    monkeypatch.setattr(questions, "ask_json", fake("C"))  # solver always disagrees
+    q = ap.next_question(user.id, "ap_biology")
+    assert q["item_id"] == f"gen{old.id}"
+
+
+def test_follow_up_continues_in_chat(app, client):
+    from aee.models import TutorSession, db
+    user = sign_in(app, client)
+    s = TutorSession(user_id=user.id, title="Cells", source_text="x" * 50,
+                     concepts=[{"key": "osmosis", "name": "Osmosis", "summary": "s"}])
+    db.session.add(s)
+    db.session.commit()
+    r = client.post(f"/tutor/{s.id}/continue", data={"question": "Why doesn't a plant cell burst?"})
+    assert r.status_code == 302
+    assert "Why doesn&#39;t a plant cell burst?" in client.get(f"/tutor/{s.id}").get_data(as_text=True)
+
+
+def test_tutor_prompt_states_help_language_first():
+    from types import SimpleNamespace
+    from aee.tutor import tutor_system_prompt
+    s = SimpleNamespace(concepts=[{"key": "k", "name": "K"}], source_text="notes")
+    prompt = tutor_system_prompt(s, SimpleNamespace(help_language="Spanish"))
+    assert prompt.startswith("The student asked for help in Spanish")

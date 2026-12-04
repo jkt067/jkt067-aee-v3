@@ -21,7 +21,7 @@ from flask_login import current_user, login_required
 
 from . import bkt, questions
 from .governance import review
-from .ai import AIUnavailable, ask_json
+from .ai import CAREFUL, AIUnavailable, ask_json
 from .mastery import get_p_known, record_attempt, recently_seen_items
 from .models import GeneratedQuestion, db
 
@@ -95,6 +95,16 @@ def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None
     try:
         q = random.choice(fresh) if fresh else generate_question(subject_id, skill_id, skill_name)
     except AIUnavailable:
+        # Couldn't write a checked question right now. Reuse a checked one for this skill, then any
+        # checked one in this subject, never the one just answered.
+        reuse = [q for q in saved if f"gen{q.id}" not in last] or [
+            q for q in GeneratedQuestion.query.filter_by(subject=subject_id, verified=True).all()
+            if f"gen{q.id}" not in last]
+        if reuse:
+            q = random.choice(reuse)
+            label = dict(skills_for(subject_id)).get(q.skill_id, skill_name)
+            return {"item_id": f"gen{q.id}", "skill_id": q.skill_id, "skill_name": label,
+                    "prompt": q.prompt, "choices": q.choices}
         # Last resort: repeat the hand-written question seen longest ago, never the one just answered.
         older = [p for p in pool if p["id"] not in last] or pool
         if not older:
@@ -118,7 +128,8 @@ def generate_question(subject_id: str, skill_id: str, skill_name: str) -> Genera
     question = questions.write(GENERATOR_SYSTEM,
                                f"Subject: {subject['name']} ({subject['description']})\n"
                                f"Skill: {skill_name}\nStyle: {subject.get('tutor_style', '')}\n"
-                               "Write one medium-difficulty question.", where="ap_generated")
+                               "Write one medium-difficulty question.", where="ap_generated",
+                               model=CAREFUL)
     q = GeneratedQuestion(subject=subject_id, skill_id=skill_id, **question)
     db.session.add(q)
     db.session.commit()

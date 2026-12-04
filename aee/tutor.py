@@ -70,7 +70,10 @@ def find_concepts(text: str) -> tuple[str, list[dict]]:
 
 def tutor_system_prompt(s: TutorSession, user=None) -> str:
     concept_list = "\n".join(f'- {c["key"]}: {c["name"]}' for c in s.concepts)
-    return f"""You are a Socratic tutor helping a high school student understand the material below.
+    lang = getattr(user, "help_language", None) or "English"
+    first = (f"The student asked for help in {lang}: every reply you write must be in {lang}, with English "
+             f"technical terms in parentheses.\n\n") if language_instruction(user) else ""
+    return first + f"""You are a Socratic tutor helping a high school student understand the material below.
 
 How to teach:
 - Ask ONE clear question at a time, then wait. Keep replies short (under 120 words). End with exactly one question.
@@ -275,6 +278,18 @@ def explain(session_id, key):
         after = record_attempt(current_user.id, "explain", sid, f"explain{s.id}", verdict == "solid").p_known
     return render_template("tutor/explain_result.html", s=s, c=concept, text=text, verdict=verdict,
                            result=result, before=before, after=after)
+
+
+@bp.route("/<int:session_id>/continue", methods=["POST"])
+@login_required
+def continue_in_chat(session_id):
+    """Carry the follow-up question from explain-it-back into the tutor chat, so it can be answered."""
+    s = own_session(session_id)
+    question = (request.form.get("question") or "").strip()[:600]
+    if question:
+        s.messages.append(TutorMessage(role="assistant", content=question))
+        db.session.commit()
+    return redirect(url_for("tutor.chat", session_id=s.id) + "#latest")
 
 
 @bp.route("/<int:session_id>/delete", methods=["POST"])

@@ -93,12 +93,12 @@ def solve_check(q: dict) -> bool:
         and verdict.get("clear") is not False
 
 
-def write(system: str, request: str, where: str, tries: int = 3, max_tokens: int = 900) -> dict:
+def write(system: str, request: str, where: str, tries: int = 3, max_tokens: int = 900, model: str = FAST) -> dict:
     """Write a question, check it independently, and retry if the check fails."""
     last = None
     for _ in range(tries):
         try:
-            q = clean(ask_json(f"{system}\n\n{STYLE_RULES}\n\n{FORMAT}", request, model=FAST,
+            q = clean(ask_json(f"{system}\n\n{STYLE_RULES}\n\n{FORMAT}", request, model=model,
                                max_tokens=max_tokens))
         except AIUnavailable as exc:
             last = exc

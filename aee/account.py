@@ -19,8 +19,9 @@ def language_instruction(user) -> str:
     lang = getattr(user, "help_language", None) or "English"
     if lang == "English" or lang not in LANGUAGES:
         return ""
-    return (f"\n\nLanguage: write your reply in {lang}. The student's class is taught in English, so after "
-            f"each important technical term, add the English term in parentheses.")
+    return (f"\n\nLanguage: write ALL of your reply in {lang}, even though the material and the student's "
+            f"messages may be in English. The student's class is taught in English, so after each important "
+            f"technical term, add the English term in parentheses.")
 
 
 @bp.route("/settings", methods=["GET", "POST"])
