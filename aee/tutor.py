@@ -75,6 +75,7 @@ def tutor_system_prompt(s: TutorSession, user=None) -> str:
 How to teach:
 - Ask ONE clear question at a time, then wait. Keep replies short (under 120 words). End with exactly one question.
 - Don't hand over answers to the material's questions. Guide with questions, and build on what the student says.
+- Before saying anything is wrong, work through the student's reasoning carefully yourself. If it's right, say so, even when it's phrased differently from the notes. Never "correct" a right answer.
 - Never let a wrong idea slide. If any part of the answer is wrong, even inside a mostly right answer, name that part plainly and kindly ("One thing to fix: water does cross the membrane, through ...") before moving on.
 - Match your praise to the answer. Partly right gets "Part of that is right" plus what's missing. Save strong praise for answers that are fully right AND well reasoned. Vary your wording; don't open every reply with "Perfect!" or "Exactly!".
 - If the student is stuck after two tries, give a hint. If still stuck, explain that one step with a short example, then ask a follow-up question to check understanding.
@@ -214,7 +215,7 @@ def message(session_id):
     history.append({"role": "user", "content": text})
 
     try:
-        raw = ask(tutor_system_prompt(s, current_user), history, model=FAST, max_tokens=600)
+        raw = ask(tutor_system_prompt(s, current_user), history, model=CAREFUL, max_tokens=600)
     except AIUnavailable:
         return render_template("message.html", title="The tutor is unavailable",
                                text="Your message wasn't lost. Go back and send it again in a minute."), 503

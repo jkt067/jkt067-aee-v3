@@ -261,10 +261,13 @@ def judge(result) -> dict:
     p = result["persona"]
     body = (f"Student: {p['name']}, {p['who']}\nHelp language: {p['language']}\nAP course they chose: {p['ap']}\n"
             f"Olympiad they chose: {p['olympiad'] or 'none'}\n\nSession log:\n" + "\n".join(result["log"]))
-    try:
-        return ask_json(JUDGE_SYSTEM, body[:60000], model=CAREFUL, max_tokens=4000)
-    except Exception as exc:
-        return {"error": str(exc)}
+    err = None
+    for _ in range(2):
+        try:
+            return ask_json(JUDGE_SYSTEM, body[:60000], model=CAREFUL, max_tokens=4000)
+        except Exception as exc:
+            err = exc
+    return {"error": str(err)}
 
 
 def cleanup(app):
