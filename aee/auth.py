@@ -48,6 +48,7 @@ def login():
 
 
 @bp.route("/callback")
+@bp.route("/google/callback")  # same address the old site registered with Google
 def callback():
     try:
         token = oauth.google.authorize_access_token()

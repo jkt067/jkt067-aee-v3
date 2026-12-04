@@ -70,3 +70,8 @@ def test_unknown_page_is_friendly_404(client):
     r = client.get("/wp-login.php")
     assert r.status_code == 404
     assert b"Page not found" in r.data
+
+
+def test_old_google_callback_address_still_routes(client):
+    # No ?code from Google, so sign-in can't finish, but the route must exist (not 404).
+    assert client.get("/auth/google/callback").status_code == 400
