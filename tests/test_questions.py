@@ -145,3 +145,27 @@ def test_tutor_prompt_states_help_language_first():
     s = SimpleNamespace(concepts=[{"key": "k", "name": "K"}], source_text="notes")
     prompt = tutor_system_prompt(s, SimpleNamespace(help_language="Spanish"))
     assert prompt.startswith("The student asked for help in Spanish")
+
+
+def test_tutor_outage_offers_practice_that_still_works(app, client, monkeypatch):
+    from aee import tutor
+    from aee.ai import AIUnavailable
+    from aee.models import TutorSession, db
+    user = sign_in(app, client)
+    s = TutorSession(user_id=user.id, title="Cells", source_text="x" * 50,
+                     concepts=[{"key": "osmosis", "name": "Osmosis", "summary": "s"}])
+    db.session.add(s)
+    db.session.commit()
+
+    def down(*a, **k):
+        raise AIUnavailable("credit balance is too low")
+    monkeypatch.setattr(tutor, "ask", down)
+    r = client.post(f"/tutor/{s.id}/message", data={"message": "what is osmosis"})
+    page = r.get_data(as_text=True)
+    assert r.status_code == 503 and "AP practice" in page and "what is osmosis" in page
+
+
+def test_cost_math():
+    from aee.ai import CAREFUL, dollars
+    # 5,000 cached prompt tokens read + 200 new + 250 out on Sonnet
+    assert round(dollars(CAREFUL, 200, 250, 0, 5000), 5) == round((200 * 3 + 250 * 15 + 5000 * 0.3) / 1e6, 5)

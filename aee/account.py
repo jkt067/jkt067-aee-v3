@@ -1,12 +1,13 @@
 """Settings (help language, delete my data) and a private stats page for the founder."""
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from flask import Blueprint, abort, redirect, render_template, request, url_for
 from flask_login import current_user, login_required, logout_user
 from sqlalchemy import func
 
-from .models import (Attempt, Feedback, GovernanceLog, Mastery, Test, TutorSession, User, db)
+from .ai import dollars
+from .models import (AICost, Attempt, Feedback, GovernanceLog, Mastery, Test, TutorSession, User, db)
 
 bp = Blueprint("account", __name__)
 
@@ -90,4 +91,15 @@ def stats():
                     .order_by(Feedback.created_at.desc()).limit(30).all(),
         "flags": GovernanceLog.query.order_by(GovernanceLog.created_at.desc()).limit(20).all(),
     }
+    today = date.today()
+    rows = AICost.query.filter(AICost.day >= today.replace(day=1)).all()
+
+    def cost(rs):
+        return sum(dollars(r.model, r.input_tokens, r.output_tokens, r.cache_write_tokens, r.cache_read_tokens)
+                   for r in rs)
+    data["cost_today"] = cost([r for r in rows if r.day == today])
+    data["cost_month"] = cost(rows)
+    data["calls_month"] = sum(r.calls for r in rows)
+    days_so_far = today.day
+    data["cost_projected"] = data["cost_month"] / days_so_far * 30 if days_so_far else 0
     return render_template("account/admin.html", d=data)

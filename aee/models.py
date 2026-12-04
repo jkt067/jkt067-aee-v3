@@ -134,6 +134,19 @@ class Test(db.Model):
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
 
 
+class AICost(db.Model):
+    """Tokens used per day and model, to see what the app actually costs."""
+    __tablename__ = "v3_ai_cost"
+
+    day = db.Column(db.Date, primary_key=True)
+    model = db.Column(db.String(64), primary_key=True)
+    calls = db.Column(db.Integer, nullable=False, default=0)
+    input_tokens = db.Column(db.BigInteger, nullable=False, default=0)
+    output_tokens = db.Column(db.BigInteger, nullable=False, default=0)
+    cache_write_tokens = db.Column(db.BigInteger, nullable=False, default=0)
+    cache_read_tokens = db.Column(db.BigInteger, nullable=False, default=0)
+
+
 class AIUsage(db.Model):
     """How many AI calls each student made each day (for the daily limit)."""
     __tablename__ = "v3_ai_usage"

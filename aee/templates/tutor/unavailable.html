@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Tutor paused · AI Equity Engine{% endblock %}
+{% block content %}
+<section class="notice">
+  <h1>The tutor can't reply right now</h1>
+  <p>Your notes and progress are safe. While the tutor is paused, everything below still works.</p>
+  <div class="actions" style="justify-content:center;flex-wrap:wrap">
+    <a class="button" href="{{ url_for('study.daily') }}">Review questions you've already seen</a>
+    <a class="button ghost" href="{{ url_for('ap.subjects_page') }}">AP practice</a>
+    <a class="button ghost" href="{{ url_for('olympiad.index') }}">Olympiad problems</a>
+  </div>
+  <details style="margin-top:18px"><summary>Your message (copy it to send later)</summary><p class="statement">{{ text }}</p></details>
+  <p class="small muted"><a href="{{ url_for('tutor.chat', session_id=s.id) }}">Back to the chat</a> to try again in a minute.</p>
+</section>
+{% endblock %}

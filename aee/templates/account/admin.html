@@ -14,6 +14,15 @@
   <div><span class="num">{{ d.share_saves }}</span>saved from a share</div>
   <div><span class="num">{{ d.tests }}</span>tests added</div>
 </div>
+<section class="panel"><h2>AI cost</h2>
+  <div class="stats">
+    <div><span class="num">${{ "%.2f"|format(d.cost_today) }}</span>today</div>
+    <div><span class="num">${{ "%.2f"|format(d.cost_month) }}</span>this month so far</div>
+    <div><span class="num">${{ "%.2f"|format(d.cost_projected) }}</span>month at this pace</div>
+    <div><span class="num">{{ d.calls_month }}</span>AI calls this month</div>
+  </div>
+  <p class="small muted">Estimated from token counts at list prices. Your Anthropic Console billing page is the exact number.</p>
+</section>
 <section class="panel"><h2>Answers per day (last 14 days)</h2>
   {% set peak = (d.by_day | map(attribute=1) | max) if d.by_day else 1 %}
   {% for day, n in d.by_day %}<div class="barrow"><span>{{ day[5:] }}</span><div class="hl-track"><span class="hl-fill" style="width: {{ (n / peak * 100) | round }}%"></span></div><span>{{ n }}</span></div>{% else %}<p class="muted">No answers yet.</p>{% endfor %}

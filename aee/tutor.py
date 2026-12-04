@@ -221,8 +221,7 @@ def message(session_id):
     try:
         raw = ask(tutor_system_prompt(s, current_user), history, model=CAREFUL, max_tokens=600)
     except AIUnavailable:
-        return render_template("message.html", title="The tutor is unavailable",
-                               text="Your message wasn't lost. Go back and send it again in a minute."), 503
+        return render_template("tutor/unavailable.html", s=s, text=text), 503
 
     reply, tagged = parse_assessment(raw, {c["key"] for c in s.concepts})
     reply = review(reply, current_user.id, "tutor")
