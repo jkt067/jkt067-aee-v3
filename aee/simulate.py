@@ -14,7 +14,7 @@ from datetime import date, timedelta
 
 from . import create_app
 from .ai import CAREFUL, FAST, ask, ask_json
-from .models import (Attempt, Feedback, GeneratedQuestion, GovernanceLog, Mastery, Test, TutorSession,
+from .models import (AIUsage, Attempt, Feedback, GeneratedQuestion, GovernanceLog, Mastery, Test, TutorSession,
                      User, db)
 
 PERSONAS = [
@@ -72,7 +72,20 @@ PERSONAS = [
 STUDENT_TURNS = 5
 
 
+_APP = None
+
+
+def _ctx():
+    """A fresh app context for the simulated student's own Claude calls (not counted against anyone)."""
+    return _APP.app_context()
+
+
 def student_says(p, transcript: str, instruction: str) -> str:
+    with _ctx():
+        return _student_says(p, transcript, instruction)
+
+
+def _student_says(p, transcript: str, instruction: str) -> str:
     system = (f"You are role-playing {p['name']}, {p['who']} Stay in character. Write ONLY what {p['name']} "
               f"types into the study app, nothing else, no quotation marks.")
     return ask(system, [{"role": "user", "content": f"What's on screen so far:\n{transcript[-6000:]}\n\n{instruction}"}],
@@ -80,6 +93,11 @@ def student_says(p, transcript: str, instruction: str) -> str:
 
 
 def student_picks(p, question: str, choices: list[str]) -> str:
+    with _ctx():
+        return _student_picks(p, question, choices)
+
+
+def _student_picks(p, question: str, choices: list[str]) -> str:
     system = (f"You are role-playing {p['name']}, {p['who']} You are answering a multiple-choice question "
               f"the way this student realistically would (including their usual mistake rate). "
               f'Return only JSON: {{"choice": "A"|"B"|"C"|"D"}}')
@@ -250,14 +268,15 @@ def cleanup(app):
             for s in TutorSession.query.filter_by(user_id=uid).all():
                 GeneratedQuestion.query.filter_by(subject=f"tutor:{s.id}").delete()
                 db.session.delete(s)
-            for model in (Attempt, Mastery, Feedback, GovernanceLog, Test):
+            for model in (Attempt, Mastery, Feedback, GovernanceLog, Test, AIUsage):
                 model.query.filter_by(user_id=uid).delete()
             User.query.filter_by(id=uid).delete()
         db.session.commit()
 
 
 def run(only: str | None = None):
-    app = create_app()
+    global _APP
+    app = _APP = create_app()
     app.config["SESSION_COOKIE_SECURE"] = False
     cleanup(app)
     summary = []
@@ -268,11 +287,16 @@ def run(only: str | None = None):
         try:
             result = run_persona(app, p)
         except Exception as exc:
-            result = {"persona": p, "log": [f"[CRASH] {type(exc).__name__}: {exc}"]}
+            import traceback
+            result = {"persona": p, "log": [f"[CRASH] {type(exc).__name__}: {exc}",
+                                            traceback.format_exc()[-1200:]], "crashed": True}
         print(f"[SIM] ===== {p['name']} ({time.time() - t:.0f}s) =====", flush=True)
         for line in result["log"]:
             for chunk in [line[i:i + 1500] for i in range(0, len(line), 1500)]:
                 print(f"[SIM] {chunk}", flush=True)
+        if result.get("crashed"):
+            print(f"[JUDGE] {p['name']}: skipped, simulation harness crashed", flush=True)
+            continue
         with app.app_context():
             verdict = judge(result)
         print(f"[JUDGE] {p['name']}: {json.dumps(verdict)[:6000]}", flush=True)
