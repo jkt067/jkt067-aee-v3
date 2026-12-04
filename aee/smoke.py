@@ -1,0 +1,104 @@
+"""End-to-end smoke test against the REAL database and REAL Claude.
+
+Runs as a separate Railway cron service (`python -m aee.smoke`), so the whole
+app can be checked without anyone signing in by hand. It signs in as a
+dedicated test user directly (no Google needed), clicks through every page a
+student would use, prints PASS/FAIL for each step, then deletes the test
+user's data. Exit code is 0 only if every check passed.
+"""
+import re
+import sys
+import time
+
+from . import bkt, create_app
+from .models import Attempt, Feedback, Mastery, User, db
+
+TEST_USER = "smoke-test-user"
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append(ok)
+    print(f"[SMOKE] {'PASS' if ok else 'FAIL'}  {name}" + (f"  ({detail})" if detail else ""), flush=True)
+    return ok
+
+
+def item_id(html):
+    m = re.search(r'name="item_id" value="([^"]+)"', html)
+    return m.group(1) if m else None
+
+
+def run():
+    """Requests run OUTSIDE a long-lived app context on purpose: Flask shares `g`
+    across requests inside one context, which would cache the logged-out user."""
+    app = create_app()
+    app.config["SESSION_COOKIE_SECURE"] = False  # the test client talks plain http
+    from .ap import lookup
+
+    def db_do(fn):
+        with app.app_context():
+            return fn()
+
+    def setup():
+        cleanup()
+        db.session.add(User(id=TEST_USER, email="smoke@aee.invalid", name="Smoke Test"))
+        db.session.commit()
+    db_do(setup)
+
+    c = app.test_client()
+    r = c.get("/health")
+    check("health: app + database", r.status_code == 200, r.get_data(as_text=True).strip())
+    check("logged-out dashboard redirects to sign-in", c.get("/dashboard").status_code == 302)
+
+    c = app.test_client()
+    with c.session_transaction() as s:
+        s["_user_id"] = TEST_USER
+        s["_fresh"] = True
+
+    check("dashboard loads", c.get("/dashboard").status_code == 200)
+    check("AP subject list loads", c.get("/ap/").status_code == 200)
+
+    # Hand-written question bank
+    r = c.get("/ap/ap_chemistry")
+    iid = item_id(r.get_data(as_text=True))
+    check("AP bank question loads", r.status_code == 200 and bool(iid), f"item {iid}")
+    if iid:
+        q = db_do(lambda: lookup(iid))
+        r = c.post("/ap/ap_chemistry/answer", data={"item_id": iid, "choice": q["correct_answer"]})
+        p = db_do(lambda: (db.session.get(Mastery, (TEST_USER, q["skill_id"])) or Mastery(p_known=-1)).p_known)
+        check("AP correct answer saves and raises mastery",
+              r.status_code == 200 and p > bkt.DEFAULT.init, f"p_known {p:.3f}")
+
+    # AI-written question (calls Claude the first time for each skill)
+    t = time.time()
+    r = c.get("/ap/ap_biology")
+    iid = item_id(r.get_data(as_text=True))
+    check("AP AI-written question loads", r.status_code == 200 and bool(iid),
+          f"status {r.status_code}, {time.time() - t:.1f}s")
+    if iid:
+        q = db_do(lambda: lookup(iid))
+        wrong = next(L for L in "ABCD" if L != q["correct_answer"])
+        r = c.post("/ap/ap_biology/answer", data={"item_id": iid, "choice": wrong})
+        check("AP wrong answer is graded", r.status_code == 200 and b"Not quite" in r.data)
+
+    c.post("/feedback", data={"message": "smoke test feedback"})
+    n = db_do(lambda: Feedback.query.filter_by(user_id=TEST_USER).count())
+    check("feedback saves", n == 1)
+
+    check("unknown page gives friendly 404", c.get("/definitely-not-a-page").status_code == 404)
+
+    db_do(cleanup)
+    passed = sum(results)
+    print(f"[SMOKE] {passed}/{len(results)} checks passed", flush=True)
+    return 0 if all(results) else 1
+
+
+def cleanup():
+    for model in (Attempt, Mastery, Feedback):
+        model.query.filter_by(user_id=TEST_USER).delete()
+    User.query.filter_by(id=TEST_USER).delete()
+    db.session.commit()
+
+
+if __name__ == "__main__":
+    sys.exit(run())
