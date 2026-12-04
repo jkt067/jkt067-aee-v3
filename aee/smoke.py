@@ -144,6 +144,7 @@ def run():
     return 0 if all(results) else 1
 
 
+BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 AEE-smoke-check", "Accept": "text/html,application/xhtml+xml"}
 SITE = "https://aiequityengine.org"
 
 
@@ -155,7 +156,7 @@ def live_site_checks():
                                      ("/dashboard", 302, b"")]:
         try:
             t = time.time()
-            r = requests.get(SITE + path, timeout=20, allow_redirects=False)
+            r = requests.get(SITE + path, timeout=20, allow_redirects=False, headers=BROWSER)
             check(f"live site {path} -> {want}", r.status_code == want and must_contain in r.content,
                   f"got {r.status_code}, {time.time() - t:.2f}s")
         except Exception as exc:
@@ -177,7 +178,7 @@ def google_handoff_check(app):
     check("sign-in returns to the live domain", redirect_uri.startswith(SITE + "/auth/"), redirect_uri)
     if "accounts.google.com" in loc:
         try:
-            g = requests.get(loc, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+            g = requests.get(loc, timeout=20, headers=BROWSER)
             body = g.text.lower()
             bad = [e for e in ("redirect_uri_mismatch", "invalid_client", "deleted_client", "unauthorized_client")
                    if e in body]
