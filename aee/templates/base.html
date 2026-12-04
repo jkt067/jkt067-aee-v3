@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=5">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=6">
   <meta name="theme-color" content="#F6F8FB">
 </head>
 <body>
@@ -18,7 +18,7 @@
       {% if current_user.is_authenticated %}
         <a href="{{ url_for('main.dashboard') }}">Home</a>
         <a href="{{ url_for('review.index') }}">Review</a>
-        <a class="optional" href="{{ url_for('auth.logout') }}">Sign out</a>
+        <a href="{{ url_for('account.settings') }}">Settings</a>
       {% else %}
         <a class="button small" href="{{ url_for('auth.login') }}">Sign in</a>
       {% endif %}
@@ -34,5 +34,21 @@
     </form>
   </details>
   {% endif %}
+  <script>
+    // Any form that waits on the AI: disable its button and say what's happening,
+    // so students don't double-submit or think it froze.
+    document.addEventListener("submit", function (e) {
+      var btn = e.target.querySelector("button[type=submit]");
+      if (!btn || btn.disabled) return;
+      var wait = e.target.getAttribute("data-wait");
+      btn.disabled = true;
+      if (wait) { btn.dataset.label = btn.textContent; btn.textContent = wait; btn.classList.add("waiting"); }
+    });
+    window.addEventListener("pageshow", function () {  // coming back with the browser's Back button
+      document.querySelectorAll("button[disabled]").forEach(function (b) {
+        b.disabled = false; if (b.dataset.label) b.textContent = b.dataset.label; b.classList.remove("waiting");
+      });
+    });
+  </script>
 </body>
 </html>

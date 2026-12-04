@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "macros_q.html" import choices_form %}
+{% block title %}{{ s.title }} · AI Equity Engine{% endblock %}
+{% block content %}
+<div class="progress-row"><span>{{ s.title }}</span><span>Question {{ state.i + 1 }} of {{ [n, s.concepts|length]|min }}</span></div>
+{% call choices_form(q, url_for('share.answer', token=token)) %}{% endcall %}
+{% endblock %}

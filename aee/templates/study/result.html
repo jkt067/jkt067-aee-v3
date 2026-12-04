@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "macros.html" import meter %}
+{% from "macros_q.html" import graded %}
+{% block title %}{{ r.kind }} · AI Equity Engine{% endblock %}
+{% block content %}
+<div class="progress-row"><span>{{ r.kind }}</span><span>{{ r.i }} of {{ r.queue|length }} done</span></div>
+<div class="steps" aria-hidden="true">{% for _ in r.queue %}<span class="{{ 'done' if loop.index0 < r.i else '' }}"></span>{% endfor %}</div>
+<div class="sheet">
+  {{ graded(q, choice) }}
+  <div class="change"><span>{{ skill_name }}: {{ (before * 100) | round | int }}% to</span><div>{{ meter(after) }}</div></div>
+  <div class="actions"><a class="button" href="{{ url_for('study.question') }}" autofocus>{{ "Next question" if r.i < r.queue|length else "Finish" }}</a></div>
+</div>
+{% endblock %}

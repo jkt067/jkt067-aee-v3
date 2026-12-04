@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Daily review · AI Equity Engine{% endblock %}
+{% block content %}
+<section class="notice">
+  <h1>Nothing to review yet</h1>
+  <p>Daily review pulls from ideas you've already practiced. Upload notes for something you're studying and answer a few questions first.</p>
+  <div class="actions" style="justify-content:center"><a class="button" href="{{ url_for('tutor.index') }}">Upload notes</a></div>
+</section>
+{% endblock %}

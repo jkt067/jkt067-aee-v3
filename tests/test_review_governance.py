@@ -30,7 +30,7 @@ def test_dashboard_shows_up_next(app, client):
     user = sign_in(app, client)
     record_attempt(user.id, "ap", ap.skills_for("ap_chemistry")[0][0], "x", False)
     r = client.get("/dashboard")
-    assert b"Up next" in r.data and b"AP Chemistry" in r.data
+    assert b"Daily review" in r.data and b"AP Chemistry" in r.data
 
 
 def test_ap_skill_link_practices_that_skill(app, client):

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Explain it back · AI Equity Engine{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('tutor.chat', session_id=s.id) }}">{{ s.title }}</a> / Explain it back</p>
+<h1>Explain {{ c.name }}</h1>
+<p class="muted">Teach it like you're explaining it to a friend who missed class. Being able to explain something is the best sign you actually understand it, and AEE will tell you exactly what's missing.</p>
+{% if error %}<p class="alert">{{ error }}</p>{% endif %}
+<form class="sheet" method="post" data-wait="Reading your explanation…">
+  <textarea name="explanation" rows="9" required placeholder="In my own words, {{ c.name }} is…">{{ text or "" }}</textarea>
+  <div class="actions"><button class="button" type="submit">Check my explanation</button>
+    <a href="{{ url_for('tutor.chat', session_id=s.id) }}">Back to the tutor</a></div>
+</form>
+{% endblock %}

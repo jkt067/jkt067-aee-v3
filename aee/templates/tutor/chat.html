@@ -8,7 +8,7 @@
     {% for m in s.messages %}
     <div class="msg {{ m.role }}" {% if loop.last %}id="latest"{% endif %}>{{ m.content | chat }}</div>
     {% endfor %}
-    <form class="composer" method="post" action="{{ url_for('tutor.message', session_id=s.id) }}">
+    <form data-wait="Thinking…" class="composer" method="post" action="{{ url_for('tutor.message', session_id=s.id) }}">
       <textarea name="message" rows="3" placeholder="Your answer or question..." required autofocus>{{ prefill }}</textarea>
       <div><button class="button" type="submit">Send</button></div>
     </form>
@@ -16,9 +16,25 @@
   <aside class="concepts" aria-label="Key ideas in this material">
     <h3>Key ideas</h3>
     {% for c in progress %}
-    <div class="concept">{{ c.name }}{{ meter(c.p) }}</div>
+    <div class="concept">{{ c.name }}{{ meter(c.p) }}
+      <a class="small" href="{{ url_for('tutor.explain', session_id=s.id, key=c.key) }}">Explain it back</a></div>
     {% endfor %}
-    <p class="small muted" style="margin:0">These update as you answer the tutor's questions.</p>
+    <p class="small muted">These update as you answer the tutor's questions.</p>
+    <div id="share" class="sharebox">
+      {% if s.share_token %}
+        <strong>Share with classmates</strong>
+        <input class="copy" readonly value="{{ url_for('share.landing', token=s.share_token, _external=True) }}" onclick="this.select()">
+        <button class="button small ghost" type="button" onclick="navigator.clipboard && navigator.clipboard.writeText(this.previousElementSibling.value); this.textContent='Copied'">Copy link</button>
+        <p class="small muted">They can try 3 questions without an account. Your chat and progress stay private.</p>
+      {% else %}
+        <form method="post" action="{{ url_for('share.make_link', session_id=s.id) }}">
+          <button class="button small ghost" type="submit">Share with classmates</button>
+        </form>
+      {% endif %}
+    </div>
+    <form method="post" action="{{ url_for('tutor.delete', session_id=s.id) }}" onsubmit="return confirm('Delete these notes and the chat?')">
+      <button class="linkish small" type="submit">Delete these notes</button>
+    </form>
   </aside>
 </div>
 {% endblock %}

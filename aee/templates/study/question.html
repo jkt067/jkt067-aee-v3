@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "macros.html" import meter %}
+{% from "macros_q.html" import choices_form %}
+{% block title %}{{ r.kind }} · AI Equity Engine{% endblock %}
+{% block content %}
+<div class="progress-row"><span>{{ r.kind }}</span><span>Question {{ r.i + 1 }} of {{ r.queue|length }}</span></div>
+<div class="steps" aria-hidden="true">{% for _ in r.queue %}<span class="{{ 'done' if loop.index0 < r.i else ('now' if loop.index0 == r.i else '') }}"></span>{% endfor %}</div>
+<div class="skillmeter"><span>{{ q.skill_name }} <span class="where">({{ q.where }})</span></span><div>{{ meter(p_known) }}</div></div>
+{% call choices_form(q, url_for('study.answer')) %}<a href="{{ r.back }}">Stop for now</a>{% endcall %}
+{% endblock %}

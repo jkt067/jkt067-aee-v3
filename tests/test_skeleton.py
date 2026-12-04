@@ -1,5 +1,7 @@
 """Basic checks that the skeleton works. Run with: pytest"""
 import pytest
+from flask import g
+from flask.testing import FlaskClient
 
 from aee import create_app
 from aee.auth import save_user
@@ -7,9 +9,22 @@ from aee.config import TestConfig
 from aee.models import Feedback, User, db
 
 
+class FreshUserClient(FlaskClient):
+    """Each request looks up the signed-in user again, like separate browsers would.
+
+    The tests hold one app context open (so they can query the database), and
+    Flask-Login caches the current user on it; without this, a second test
+    client would see the first client's user.
+    """
+    def open(self, *args, **kwargs):
+        g.pop("_login_user", None)
+        return super().open(*args, **kwargs)
+
+
 @pytest.fixture
 def app():
     app = create_app(TestConfig)
+    app.test_client_class = FreshUserClient
     with app.app_context():
         yield app
         db.drop_all()

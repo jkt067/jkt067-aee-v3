@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ s.title }}: practice quiz · AI Equity Engine{% endblock %}
+{% block content %}
+<section class="share-hero">
+  <p class="muted">A classmate shared their notes</p>
+  <h1>{{ s.title }}</h1>
+  <ul class="ideas">{% for c in s.concepts %}<li>{{ c.name }}</li>{% endfor %}</ul>
+  {% if state and state.i >= [n, s.concepts|length]|min %}
+    <p class="score">You got {{ state.right }} of {{ state.i }}.</p>
+    <p>Save these notes to keep practicing. AEE remembers which ideas you missed and brings them back before your test.</p>
+    <a class="button big" href="{{ url_for('share.save', token=token) }}">Save and keep studying</a>
+  {% else %}
+    <p>Try {{ [n, s.concepts|length]|min }} quick questions on these notes. No account needed.</p>
+    <a class="button big" href="{{ url_for('share.try_question', token=token) }}">Try {{ [n, s.concepts|length]|min }} questions</a>
+    {% if current_user.is_authenticated %}<p class="small" style="margin-top:12px"><a href="{{ url_for('share.save', token=token) }}">Or save them to my notes now</a></p>{% endif %}
+  {% endif %}
+  <p class="small muted" style="margin-top:28px">AI Equity Engine is a free tutor that quizzes you on your own class notes.</p>
+</section>
+{% endblock %}

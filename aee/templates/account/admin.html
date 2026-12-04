@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Stats · AI Equity Engine{% endblock %}
+{% block content %}
+<h1>Stats</h1>
+<p class="muted small">Real students only (test accounts excluded).</p>
+<div class="stats">
+  <div><span class="num">{{ d.active_week }}</span>active this week</div>
+  <div><span class="num">{{ d.returned }}</span>came back from last week</div>
+  <div><span class="num">{{ d.new_week }}</span>new this week</div>
+  <div><span class="num">{{ d.users }}</span>students total</div>
+  <div><span class="num">{{ d.answers_week }}</span>answers this week</div>
+  <div><span class="num">{{ d.notes }}</span>notes uploaded</div>
+  <div><span class="num">{{ d.shared }}</span>notes shared</div>
+  <div><span class="num">{{ d.share_saves }}</span>saved from a share</div>
+  <div><span class="num">{{ d.tests }}</span>tests added</div>
+</div>
+<section class="panel"><h2>Answers per day (last 14 days)</h2>
+  {% set peak = (d.by_day | map(attribute=1) | max) if d.by_day else 1 %}
+  {% for day, n in d.by_day %}<div class="barrow"><span>{{ day[5:] }}</span><div class="hl-track"><span class="hl-fill" style="width: {{ (n / peak * 100) | round }}%"></span></div><span>{{ n }}</span></div>{% else %}<p class="muted">No answers yet.</p>{% endfor %}
+</section>
+<section class="panel"><h2>Feedback</h2>
+  {% for f in d.feedback %}<p><strong>{{ f.created_at.strftime('%b %-d') }}</strong> {{ f.message }} <span class="small muted">{{ f.page or "" }}</span></p>{% else %}<p class="muted">None yet.</p>{% endfor %}
+</section>
+<section class="panel"><h2>Governance log</h2>
+  {% for g in d.flags %}<p class="small"><strong>{{ g.where }}</strong> {{ "flagged" if g.flags else "rewrote" }}: {{ g.original[:180] }}</p>{% else %}<p class="muted">Nothing changed or flagged.</p>{% endfor %}
+</section>
+{% endblock %}

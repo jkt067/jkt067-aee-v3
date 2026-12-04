@@ -10,12 +10,12 @@
     {% for h in hints %}<div class="hint"><strong>Hint {{ loop.index }}:</strong> {{ h }}</div>{% endfor %}
   </div>
   {% if hints | length < 3 %}
-  <form method="post" action="{{ url_for('olympiad.hint', comp=comp) }}">
+  <form data-wait="Writing a hint…" method="post" action="{{ url_for('olympiad.hint', comp=comp) }}">
     <input type="hidden" name="problem_id" value="{{ p.id }}">
     <button class="button ghost small" type="submit">Show hint {{ hints | length + 1 }} of 3</button>
   </form>
   {% endif %}
-  <form method="post" action="{{ url_for('olympiad.submit', comp=comp) }}" style="margin-top:16px">
+  <form data-wait="Checking your reasoning…" method="post" action="{{ url_for('olympiad.submit', comp=comp) }}" style="margin-top:16px">
     <input type="hidden" name="problem_id" value="{{ p.id }}">
     <textarea name="solution" rows="10" placeholder="Explain your reasoning step by step, then give your answer." required></textarea>
     <div class="actions">

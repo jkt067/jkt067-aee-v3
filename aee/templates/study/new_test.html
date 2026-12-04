@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Add a test · AI Equity Engine{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('main.dashboard') }}">Home</a> / Add a test</p>
+<h1>What's your next test?</h1>
+<p class="muted">AEE will plan a short session for each day until then, aimed at the ideas you're least sure of.</p>
+{% if error %}<p class="alert">{{ error }}</p>{% endif %}
+<form class="sheet" method="post">
+  <label class="field"><span>Test name</span>
+    <input type="text" name="name" maxlength="120" placeholder="Chem unit 4 test" value="{{ form.name if form else '' }}" required></label>
+  <label class="field"><span>Date</span>
+    <input type="date" name="date" min="{{ today }}" value="{{ form.date if form else '' }}" required></label>
+  <fieldset class="field"><legend>What it covers</legend>
+    {% if notes %}
+      <p class="small muted">Your notes</p>
+      {% for n in notes %}<label class="check"><input type="checkbox" name="notes" value="{{ n.id }}"> {{ n.title }}</label>{% endfor %}
+    {% else %}
+      <p class="small muted">Upload notes first and they'll show up here, or pick an AP subject below. <a href="{{ url_for('tutor.index') }}">Upload notes</a></p>
+    {% endif %}
+    <details><summary class="small">AP subjects</summary>
+      {% for cat, items in catalog.items() %}{% for s in items %}
+      <label class="check"><input type="checkbox" name="ap" value="{{ s.id }}"> {{ s.name }}</label>
+      {% endfor %}{% endfor %}
+    </details>
+  </fieldset>
+  <div class="actions"><button class="button" type="submit">Make my plan</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,172 @@
+"""Daily review and Test countdown.
+
+Both run the same kind of session: a short queue of quick questions chosen by
+the scheduler in practice.py. The queue lives in the browser session, so a
+student can leave and come back to the same set.
+"""
+from datetime import date, timedelta
+
+from flask import Blueprint, abort, redirect, render_template, request, session, url_for
+from flask_login import current_user, login_required
+
+from . import ap, bkt, practice
+from .ai import AIUnavailable
+from .mastery import get_p_known, record_attempt
+from .models import Test, TutorSession, db
+
+bp = Blueprint("study", __name__)
+
+
+# ---------- Tests ----------
+
+def test_skills(t: Test) -> list[str]:
+    skills = []
+    for sid in t.tutor_session_ids:
+        s = db.session.get(TutorSession, sid)
+        if s and s.user_id == t.user_id:
+            skills += [f"tutor.{s.id}.{c['key']}" for c in s.concepts]
+    for subject in t.ap_subjects:
+        if subject in ap.subjects():
+            skills += [sid for sid, _ in ap.skills_for(subject)]
+    return skills
+
+
+def own_test(test_id: int) -> Test:
+    t = db.session.get(Test, test_id)
+    if t is None or t.user_id != current_user.id:
+        abort(404)
+    return t
+
+
+def upcoming_tests(user_id: str) -> list[dict]:
+    tests = (Test.query.filter(Test.user_id == user_id, Test.date >= date.today())
+             .order_by(Test.date).all())
+    return [{"t": t, "days": (t.date - date.today()).days,
+             "ready": practice.readiness(user_id, test_skills(t))} for t in tests]
+
+
+@bp.route("/tests/new", methods=["GET", "POST"])
+@login_required
+def new_test():
+    notes = TutorSession.query.filter_by(user_id=current_user.id).order_by(TutorSession.created_at.desc()).all()
+    if request.method == "GET":
+        return render_template("study/new_test.html", notes=notes, catalog=ap.catalog(),
+                               today=date.today().isoformat())
+    name = (request.form.get("name") or "").strip()[:120]
+    try:
+        when = date.fromisoformat(request.form.get("date", ""))
+    except ValueError:
+        when = None
+    note_ids = [int(x) for x in request.form.getlist("notes") if x.isdigit()]
+    note_ids = [n.id for n in notes if n.id in note_ids]
+    subjects = [s for s in request.form.getlist("ap") if s in ap.subjects()]
+    error = None
+    if not name:
+        error = "Give the test a name, like \"Chem unit 4\"."
+    elif when is None or when < date.today():
+        error = "Pick a date that's today or later."
+    elif not note_ids and not subjects:
+        error = "Choose at least one set of notes or an AP subject the test covers."
+    if error:
+        return render_template("study/new_test.html", notes=notes, catalog=ap.catalog(),
+                               today=date.today().isoformat(), error=error, form=request.form), 400
+    t = Test(user_id=current_user.id, name=name, date=when, tutor_session_ids=note_ids, ap_subjects=subjects)
+    db.session.add(t)
+    db.session.commit()
+    return redirect(url_for("study.test_page", test_id=t.id))
+
+
+@bp.route("/tests/<int:test_id>")
+@login_required
+def test_page(test_id):
+    t = own_test(test_id)
+    skills = test_skills(t)
+    ideas = []
+    for sid in skills:
+        label = practice.skill_label(sid)
+        if label:
+            ideas.append({"name": label[0], "where": label[1], "p": get_p_known(current_user.id, sid)})
+    ideas.sort(key=lambda i: i["p"])
+    days = (t.date - date.today()).days
+    ready = practice.readiness(current_user.id, skills)
+    strong = sum(1 for i in ideas if i["p"] >= bkt.MASTERY_THRESHOLD)
+    return render_template("study/test.html", t=t, ideas=ideas, days=days, ready=ready, strong=strong,
+                           sessions_left=max(days, 0) + 1)
+
+
+@bp.route("/tests/<int:test_id>/delete", methods=["POST"])
+@login_required
+def delete_test(test_id):
+    db.session.delete(own_test(test_id))
+    db.session.commit()
+    return redirect(url_for("main.dashboard"))
+
+
+# ---------- Review sessions (daily or for a test) ----------
+
+def start_queue(kind: str, skills: list[str], back: str):
+    session["review"] = {"kind": kind, "queue": skills, "i": 0, "right": 0, "back": back, "item": None}
+
+
+@bp.route("/review/daily")
+@login_required
+def daily():
+    skills = practice.plan(current_user.id)
+    if not skills:
+        return render_template("study/empty_daily.html")
+    start_queue("Daily review", skills, url_for("main.dashboard"))
+    return redirect(url_for("study.question"))
+
+
+@bp.route("/tests/<int:test_id>/session")
+@login_required
+def test_session(test_id):
+    t = own_test(test_id)
+    skills = practice.plan(current_user.id, test_skills(t))
+    if not skills:
+        abort(404)
+    start_queue(t.name, skills, url_for("study.test_page", test_id=t.id))
+    return redirect(url_for("study.question"))
+
+
+@bp.route("/review/question")
+@login_required
+def question():
+    r = session.get("review")
+    if not r:
+        return redirect(url_for("main.dashboard"))
+    if r["i"] >= len(r["queue"]):
+        return render_template("study/done.html", r=r)
+    skill_id = r["queue"][r["i"]]
+    try:
+        q = practice.quick_question(current_user.id, skill_id)
+    except AIUnavailable:
+        r["i"] += 1  # skip an idea we can't make a question for right now
+        session["review"] = r
+        return redirect(url_for("study.question"))
+    r["item"] = q["item_id"]
+    session["review"] = r
+    return render_template("study/question.html", r=r, q=q, p_known=get_p_known(current_user.id, skill_id))
+
+
+@bp.route("/review/answer", methods=["POST"])
+@login_required
+def answer():
+    r = session.get("review")
+    item_id = request.form.get("item_id", "")
+    choice = request.form.get("choice", "").strip().upper()[:1]
+    if not r or item_id != r.get("item") or r["i"] >= len(r["queue"]):
+        return redirect(url_for("study.question"))  # stale or double submit
+    g = practice.grade(item_id, choice)
+    if g is None:
+        abort(400)
+    skill_id = r["queue"][r["i"]]
+    before = get_p_known(current_user.id, skill_id)
+    row = record_attempt(current_user.id, "review", skill_id, item_id, g["correct"])
+    r["i"] += 1
+    r["right"] += int(g["correct"])
+    r["item"] = None
+    session["review"] = r
+    label = practice.skill_label(skill_id)
+    return render_template("study/result.html", r=r, q=g, choice=choice, before=before, after=row.p_known,
+                           skill_name=label[0] if label else "", where=label[1] if label else "")

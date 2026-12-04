@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Settings · AI Equity Engine{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+{% if saved %}<p class="ok">Saved.</p>{% endif %}
+{% if error %}<p class="alert">{{ error }}</p>{% endif %}
+<form class="sheet" method="post">
+  <label class="field"><span>Language for hints and explanations</span>
+    <select name="help_language">{% for l in languages %}<option {{ "selected" if l == (current_user.help_language or "English") }}>{{ l }}</option>{% endfor %}</select></label>
+  <p class="small muted">Your notes and questions stay in their original language. The tutor's replies, olympiad feedback and explain-it-back feedback switch to this language, with key terms in English so they match your class.</p>
+  <div class="actions"><button class="button" type="submit">Save</button></div>
+</form>
+<section class="sheet" style="margin-top:24px">
+  <h2>Account</h2>
+  <p>Signed in as {{ current_user.email }}.</p>
+  <p><a class="button ghost" href="{{ url_for('auth.logout') }}">Sign out</a></p>
+  <details><summary>Delete my data</summary>
+    <p class="small">This permanently deletes your account, uploaded notes, chats, answers and progress. It can't be undone.</p>
+    <form method="post" action="{{ url_for('account.delete_data') }}">
+      <label class="field"><span>Type DELETE to confirm</span><input type="text" name="confirm" autocomplete="off"></label>
+      <button class="button danger" type="submit">Delete everything</button>
+    </form>
+  </details>
+</section>
+{% endblock %}

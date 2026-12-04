@@ -18,9 +18,14 @@ def index():
 @bp.route("/dashboard")
 @login_required
 def dashboard():
+    from .models import TutorSession
+    from .practice import plan
     from .review import week_summary, weak_spots
+    from .study import upcoming_tests
     return render_template("dashboard.html", spots=weak_spots(current_user.id, limit=3),
-                           week=week_summary(current_user.id))
+                           week=week_summary(current_user.id), tests=upcoming_tests(current_user.id),
+                           daily=len(plan(current_user.id)),
+                           has_notes=TutorSession.query.filter_by(user_id=current_user.id).count() > 0)
 
 
 @bp.route("/feedback", methods=["POST"])

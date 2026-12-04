@@ -28,6 +28,7 @@ from flask_login import current_user, login_required
 
 from . import bkt
 from .governance import review
+from .account import language_instruction
 from .ai import CAREFUL, FAST, AIUnavailable, ask_json
 from .mastery import get_p_known, record_attempt, recently_seen_items
 from .models import OlympiadHints, db
@@ -131,8 +132,8 @@ GRADE_SYSTEM = (
 )
 
 
-def grade(problem: dict, solution: str) -> dict:
-    data = ask_json(GRADE_SYSTEM,
+def grade(problem: dict, solution: str, user=None) -> dict:
+    data = ask_json(GRADE_SYSTEM + language_instruction(user),
                     f"Problem:\n{problem['statement']}\n\nReference sketch:\n{problem['solution_sketch']}"
                     f"\n\nStudent's solution:\n{solution}", model=CAREFUL, max_tokens=800)
     verdict = str(data.get("verdict", "")).lower()
@@ -201,7 +202,7 @@ def submit(comp):
         return render_template("message.html", title="Write a bit more",
                                text="Explain your reasoning, not just the answer."), 400
     try:
-        result = grade(p, solution)
+        result = grade(p, solution, current_user)
     except AIUnavailable:
         return render_template("message.html", title="The grader is unavailable",
                                text="Go back: your solution is still in the box. Try submitting again in a minute."), 503

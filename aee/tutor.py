@@ -17,6 +17,8 @@ from flask_login import current_user, login_required
 
 from . import bkt
 from .governance import review
+from .account import language_instruction
+from .ai import CAREFUL
 from .ai import FAST, AIUnavailable, ask, ask_json
 from .mastery import get_p_known, record_attempt
 from .models import TutorMessage, TutorSession, db
@@ -64,7 +66,7 @@ def find_concepts(text: str) -> tuple[str, list[dict]]:
     return str(data.get("title") or "Untitled reading")[:120], concepts
 
 
-def tutor_system_prompt(s: TutorSession) -> str:
+def tutor_system_prompt(s: TutorSession, user=None) -> str:
     concept_list = "\n".join(f'- {c["key"]}: {c["name"]}' for c in s.concepts)
     return f"""You are a Socratic tutor helping a high school student understand the material below.
 
@@ -81,7 +83,7 @@ Key ideas in this material:
 The material:
 <material>
 {s.source_text[:MAX_SOURCE_CHARS]}
-</material>"""
+</material>""" + language_instruction(user)
 
 
 def parse_assessment(reply: str, allowed_keys: set[str]) -> tuple[str, tuple[str, bool] | None]:
@@ -202,7 +204,7 @@ def message(session_id):
     history.append({"role": "user", "content": text})
 
     try:
-        raw = ask(tutor_system_prompt(s), history, model=FAST, max_tokens=600)
+        raw = ask(tutor_system_prompt(s, current_user), history, model=FAST, max_tokens=600)
     except AIUnavailable:
         return render_template("message.html", title="The tutor is unavailable",
                                text="Your message wasn't lost. Go back and send it again in a minute."), 503
@@ -219,3 +221,55 @@ def message(session_id):
         key, correct = assessment
         record_attempt(current_user.id, "tutor", skill_id(s, key), f"tutor{s.id}", correct)
     return redirect(url_for("tutor.chat", session_id=s.id) + "#latest")
+
+
+EXPLAIN_SYSTEM = (
+    "A student is explaining one key idea in their own words, to show they understand it. Compare their "
+    "explanation with the study material. Return only JSON: {\"verdict\": \"solid\"|\"partial\"|\"missing\", "
+    "\"got_right\": what they explained well (1-2 sentences, specific), \"gaps\": the most important thing "
+    "missing or wrong, or \"\" if none (1-2 sentences), \"follow_up\": one question that pushes their "
+    "understanding further}. solid = accurate and covers the core of the idea; partial = right direction "
+    "with a real gap or error; missing = mostly wrong or off-topic. Speak to the student as 'you'."
+)
+
+
+@bp.route("/<int:session_id>/explain/<key>", methods=["GET", "POST"])
+@login_required
+def explain(session_id, key):
+    s = own_session(session_id)
+    concept = next((c for c in s.concepts if c["key"] == key), None)
+    if concept is None:
+        abort(404)
+    if request.method == "GET":
+        return render_template("tutor/explain.html", s=s, c=concept)
+    text = (request.form.get("explanation") or "").strip()[:MAX_MESSAGE_CHARS]
+    if len(text) < 20:
+        return render_template("tutor/explain.html", s=s, c=concept, text=text,
+                               error="Write at least a couple of sentences, as if teaching a friend."), 400
+    try:
+        data = ask_json(EXPLAIN_SYSTEM + language_instruction(current_user),
+                        f"Key idea: {concept['name']}\n\nMaterial:\n{s.source_text[:12000]}\n\n"
+                        f"Student's explanation:\n{text}", model=CAREFUL, max_tokens=600)
+    except AIUnavailable:
+        return render_template("tutor/explain.html", s=s, c=concept, text=text,
+                               error="The checker is unavailable right now. Your explanation is still here; try again in a minute."), 503
+    verdict = str(data.get("verdict", "")).lower()
+    if verdict not in ("solid", "partial", "missing"):
+        verdict = "partial"
+    result = {k: review(str(data.get(k, "")), current_user.id, "explain") for k in ("got_right", "gaps", "follow_up")}
+    sid = skill_id(s, key)
+    before = get_p_known(current_user.id, sid)
+    after = before
+    if verdict != "partial":  # a partial explanation is mixed evidence; leave the estimate alone
+        after = record_attempt(current_user.id, "explain", sid, f"explain{s.id}", verdict == "solid").p_known
+    return render_template("tutor/explain_result.html", s=s, c=concept, text=text, verdict=verdict,
+                           result=result, before=before, after=after)
+
+
+@bp.route("/<int:session_id>/delete", methods=["POST"])
+@login_required
+def delete(session_id):
+    s = own_session(session_id)
+    db.session.delete(s)
+    db.session.commit()
+    return redirect(url_for("tutor.index"))

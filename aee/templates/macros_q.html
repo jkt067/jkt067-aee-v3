@@ -1,0 +1,20 @@
+{% macro choices_form(q, action, wait="Checking…") -%}
+<form class="sheet" method="post" action="{{ action }}" data-wait="{{ wait }}">
+  <p class="prompt">{{ q.prompt }}</p>
+  <input type="hidden" name="item_id" value="{{ q.item_id if q.item_id is defined else 'gen' ~ q.id }}">
+  {% for c in q.choices %}
+  <label class="choice"><input type="radio" name="choice" value="{{ c[0] }}" required><span>{{ c }}</span></label>
+  {% endfor %}
+  <div class="actions"><button class="button" type="submit">Check answer</button>{{ caller() if caller else "" }}</div>
+</form>
+{%- endmacro %}
+
+{% macro graded(q, choice) -%}
+<p class="verdict {{ 'correct' if q.correct else 'incorrect' }}">{% if q.correct %}Correct{% else %}Not quite{% endif %}</p>
+{% if not q.correct %}<p class="muted">The answer is {{ q.correct_answer }}.</p>{% endif %}
+<p class="prompt">{{ q.prompt }}</p>
+{% for c in q.choices %}
+<div class="choice {% if c[0] == q.correct_answer %}right{% elif c[0] == choice %}wrong{% endif %}"><span>{{ c }}</span></div>
+{% endfor %}
+{% if q.explanation %}<p class="why">{{ q.explanation }}</p>{% endif %}
+{%- endmacro %}

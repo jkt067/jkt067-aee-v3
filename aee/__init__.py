@@ -34,6 +34,15 @@ def create_app(config_class=Config):
     from .review import bp as review_bp
     app.register_blueprint(review_bp)
 
+    from .study import bp as study_bp
+    app.register_blueprint(study_bp)
+
+    from .share import bp as share_bp
+    app.register_blueprint(share_bp)
+
+    from .account import bp as account_bp
+    app.register_blueprint(account_bp)
+
     @app.template_filter("chat")
     def chat_format(text):
         """Escape the text, then allow **bold** and line breaks. Nothing else gets through."""
@@ -56,5 +65,7 @@ def create_app(config_class=Config):
 
     with app.app_context():
         db.create_all()  # creates the v3_ tables if they don't exist yet
+        from . import migrations
+        migrations.run(db)  # adds columns that were introduced after a table existed
 
     return app

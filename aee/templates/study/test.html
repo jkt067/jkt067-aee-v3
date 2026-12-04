@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import meter %}
+{% block title %}{{ t.name }} · AI Equity Engine{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('main.dashboard') }}">Home</a> / {{ t.name }}</p>
+<div class="countdown">
+  <div class="days"><span class="num">{{ days }}</span><span>{{ "day" if days == 1 else "days" }} left{% if days == 0 %}: it's today{% endif %}</span></div>
+  <div>
+    <h1>{{ t.name }}</h1>
+    <p class="muted">{{ t.date.strftime('%A, %B %-d') }} · {{ strong }} of {{ ideas|length }} ideas look solid</p>
+    <div class="ready">Estimated readiness{{ meter(ready) }}</div>
+  </div>
+</div>
+<section class="panel">
+  <h2>Today's session</h2>
+  <p class="muted">5 quick questions on the ideas that need it most. About 5 minutes. Doing one a day until the test beats one long cram.</p>
+  <a class="button big" href="{{ url_for('study.test_session', test_id=t.id) }}">Start today's session</a>
+</section>
+<section class="panel">
+  <h2>Every idea on this test</h2>
+  <p class="small muted">Weakest first. Ideas you haven't practiced start at 20%.</p>
+  {% for i in ideas %}
+  <div class="spot"><div>{{ i.name }}<span class="where">{{ i.where }}</span></div><div class="hl-wrap">{{ meter(i.p) }}</div><span></span></div>
+  {% endfor %}
+</section>
+<form method="post" action="{{ url_for('study.delete_test', test_id=t.id) }}" onsubmit="return confirm('Remove this test?')">
+  <button class="linkish small" type="submit">Remove this test</button>
+</form>
+{% endblock %}

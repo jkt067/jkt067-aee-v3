@@ -11,7 +11,7 @@ import sys
 import time
 
 from . import bkt, create_app
-from .models import Attempt, Feedback, GovernanceLog, Mastery, TutorSession, User, db
+from .models import Attempt, Feedback, GovernanceLog, Mastery, Test, TutorSession, User, db
 
 TEST_USER = "smoke-test-user"
 results = []
@@ -130,7 +130,7 @@ def run():
     r = c.get("/review/")
     check("review page shows weak spots", r.status_code == 200 and b"Practice" in r.data)
     r = c.get("/dashboard")
-    check("dashboard shows Up next", r.status_code == 200 and b"Up next" in r.data)
+    check("dashboard shows daily review", r.status_code == 200 and b"Daily review" in r.data)
 
     c.post("/feedback", data={"message": "smoke test feedback"})
     n = db_do(lambda: Feedback.query.filter_by(user_id=TEST_USER).count())
@@ -280,6 +280,82 @@ def deep_scenarios(app, c, db_do):
     bad = [l for l in links if c.get(l.replace("&amp;", "&")).status_code != 200]
     check("every review link opens practice", links and not bad, f"{len(links)} links, {len(bad)} broken")
 
+    # H. Test countdown: create a test on the uploaded notes, run today's session with a real question
+    from datetime import date, timedelta
+    if sessions:
+        sid = sessions[-1][0]
+        r = c.post("/tests/new", data={"name": "Physics quiz", "date": (date.today() + timedelta(days=3)).isoformat(),
+                                       "notes": str(sid)})
+        check("test countdown is created", r.status_code == 302 and "/tests/" in r.headers.get("Location", ""))
+        if r.status_code == 302:
+            page = c.get(r.headers["Location"])
+            check("test page shows countdown and ideas", b"days left" in page.data and b"Estimated readiness" in page.data)
+            tid = r.headers["Location"].rstrip("/").split("/")[-1]
+            c.get(f"/tests/{tid}/session")
+            t = time.time()
+            q = c.get("/review/question")
+            iid = item_id(q.get_data(as_text=True))
+            check("test session serves a question on the notes", q.status_code == 200 and bool(iid),
+                  f"{time.time() - t:.1f}s")
+            if iid:
+                r = c.post("/review/answer", data={"item_id": iid, "choice": "A"})
+                check("test session grades the answer", r.status_code == 200 and (b"Correct" in r.data or b"Not quite" in r.data))
+                r2 = c.post("/review/answer", data={"item_id": iid, "choice": "A"})
+                check("double-submit doesn't double count", r2.status_code == 302)
+            check("dashboard shows the countdown", b"Physics quiz" in c.get("/dashboard").data)
+
+    # I. Daily review across everything practiced
+    c.get("/review/daily")
+    q = c.get("/review/question")
+    check("daily review serves a question", q.status_code == 200 and (bool(item_id(q.get_data(as_text=True)))
+                                                                      or b"Done for today" in q.data))
+
+    # J. Share: anonymous classmate tries 3 questions, then saves as a signed-in student
+    if sessions:
+        sid = sessions[-1][0]
+        c.post(f"/tutor/{sid}/share")
+        token = db_do(lambda: db.session.get(TutorSession, sid).share_token)
+        anon = app.test_client()
+        check("share link opens for someone signed out", token and b"No account needed" in anon.get(f"/s/{token}").data)
+        right = 0
+        for n in range(3):
+            q = anon.get(f"/s/{token}/try")
+            iid = item_id(q.get_data(as_text=True))
+            if not iid:
+                break
+            a = anon.post(f"/s/{token}/answer", data={"item_id": iid, "choice": "B"})
+            right += a.status_code == 200
+        check("signed-out classmate answers 3 questions", right == 3, f"{right} answered")
+        check("share page shows their score", b"You got" in anon.get(f"/s/{token}").data)
+        with anon.session_transaction() as sa:
+            sa["_user_id"] = other
+            sa["_fresh"] = True
+        anon.get(f"/s/{token}/save")
+        copies = db_do(lambda: TutorSession.query.filter_by(user_id=other, shared_from=sid).count())
+        check("classmate saves a copy to their account", copies == 1)
+
+    # K. Explain it back, graded by Sonnet
+    if sessions:
+        sid, key = sessions[-1][0], db_do(lambda: db.session.get(TutorSession, sessions[-1][0]).concepts[0]["key"])
+        t = time.time()
+        r = c.post(f"/tutor/{sid}/explain/{key}", data={
+            "explanation": "Newton's second law says the net force on an object equals its mass times its "
+                           "acceleration, so a bigger net force on the same mass gives a bigger acceleration."})
+        check("explain-it-back gives feedback", r.status_code == 200 and b"class=\"verdict" in r.data,
+              f"{time.time() - t:.1f}s")
+
+    # L. Help language: tutor answers in Spanish when chosen
+    if sessions:
+        sid = sessions[-1][0]
+        c.post("/settings", data={"help_language": "Spanish"})
+        c.post(f"/tutor/{sid}/message", data={"message": "No entiendo la segunda ley."})
+        reply = db_do(lambda: db.session.get(TutorSession, sid).messages[-1].content.lower())
+        spanish = sum(w in reply for w in (" la ", " el ", " que ", " es ", " de ", "¿"))
+        check("tutor replies in the chosen language", spanish >= 3, reply[:80])
+        c.post("/settings", data={"help_language": "English"})
+
+    check("stats page hidden from students", c.get("/admin").status_code == 404)
+
     # G. Logout really logs out
     c3 = app.test_client()
     with c3.session_transaction() as s3:
@@ -295,8 +371,10 @@ def deep_scenarios(app, c, db_do):
 def cleanup():
     for uid in (TEST_USER, "smoke-test-user-2"):
         for ts in TutorSession.query.filter_by(user_id=uid).all():
+            from .models import GeneratedQuestion
+            GeneratedQuestion.query.filter_by(subject=f"tutor:{ts.id}").delete()
             db.session.delete(ts)
-        for model in (Attempt, Mastery, Feedback, GovernanceLog):
+        for model in (Attempt, Mastery, Feedback, GovernanceLog, Test):
             model.query.filter_by(user_id=uid).delete()
         User.query.filter_by(id=uid).delete()
     db.session.commit()

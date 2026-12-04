@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Done · AI Equity Engine{% endblock %}
+{% block content %}
+<section class="notice">
+  <h1>Done for today</h1>
+  <p class="score">{{ r.right }} of {{ r.queue|length }} right</p>
+  <p>{% if r.right == r.queue|length %}Clean sweep. Tomorrow's set will move on to other ideas.{% elif r.right >= r.queue|length // 2 %}Good session. The ones you missed will come back soon, while they're still fresh.{% else %}These were the hard ones, which is exactly what review is for. They'll come back tomorrow.{% endif %}</p>
+  <div class="actions" style="justify-content:center"><a class="button" href="{{ r.back }}">Back</a></div>
+</section>
+{% endblock %}

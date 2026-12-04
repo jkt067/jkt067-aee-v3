@@ -9,7 +9,7 @@ The flow:
 from datetime import datetime, timezone
 
 from authlib.integrations.flask_client import OAuth
-from flask import Blueprint, current_app, redirect, render_template, session, url_for
+from flask import Blueprint, current_app, redirect, render_template, request, session, url_for
 from flask_login import LoginManager, login_user, logout_user
 
 from .models import User, db
@@ -40,6 +40,9 @@ def load_user(user_id):
 
 @bp.route("/login")
 def login():
+    nxt = request.args.get("next", "")
+    if nxt.startswith("/") and not nxt.startswith("//"):  # only same-site paths, never another website
+        session["next_url"] = nxt
     if not current_app.config["GOOGLE_CLIENT_ID"]:
         return render_template("message.html", title="Sign-in isn't set up",
                                text="GOOGLE_CLIENT_ID is missing on the server."), 503

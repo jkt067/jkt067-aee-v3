@@ -25,6 +25,7 @@ class User(db.Model, UserMixin):
     picture = db.Column(db.String(1024))
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
     last_login_at = db.Column(db.DateTime(timezone=True), default=_now)
+    help_language = db.Column(db.String(32), default="English")  # language for hints and explanations
 
 
 class Attempt(db.Model):
@@ -77,6 +78,8 @@ class TutorSession(db.Model):
     title = db.Column(db.String(255), nullable=False)
     source_text = db.Column(db.Text, nullable=False)
     concepts = db.Column(db.JSON, nullable=False, default=list)  # [{"key": "...", "name": "..."}]
+    share_token = db.Column(db.String(32), unique=True, index=True)  # set when the student shares it
+    shared_from = db.Column(db.Integer)  # the session this was copied from, if any
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
     messages = db.relationship("TutorMessage", backref="session", order_by="TutorMessage.id",
                                cascade="all, delete-orphan")
@@ -112,6 +115,20 @@ class GovernanceLog(db.Model):
     shown = db.Column(db.Text)
     rewrites = db.Column(db.JSON)
     flags = db.Column(db.JSON)
+    created_at = db.Column(db.DateTime(timezone=True), default=_now)
+
+
+class Test(db.Model):
+    """An upcoming test the student is preparing for, and what it covers."""
+    __tablename__ = "v3_tests"
+    __test__ = False  # tells pytest this isn't a test class
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.String(64), db.ForeignKey("v3_users.id"), index=True, nullable=False)
+    name = db.Column(db.String(120), nullable=False)
+    date = db.Column(db.Date, nullable=False)
+    tutor_session_ids = db.Column(db.JSON, nullable=False, default=list)
+    ap_subjects = db.Column(db.JSON, nullable=False, default=list)
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
 
 

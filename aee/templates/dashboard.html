@@ -9,27 +9,52 @@
   {% endif %}
 </div>
 
-<section class="panel">
-  <h2>Up next</h2>
-  {% if spots %}
-    <p class="muted small">Your weakest spots so far. Ten minutes on these is worth more than an hour on what you already know.</p>
-    {% for s in spots %}
-    <div class="spot">
-      <div>{{ s.name }}<span class="where">{{ s.where }}</span></div>
-      <div class="hl-wrap">{{ meter(s.p) }}</div>
-      <a class="button small ghost" href="{{ s.url }}">Practice</a>
-    </div>
-    {% endfor %}
-    <p class="small" style="margin:14px 0 0"><a href="{{ url_for('review.index') }}">See all weak spots</a></p>
-  {% else %}
-    <p class="empty">Nothing to review yet. Start with something you have a test on soon: upload the notes and the tutor will take it from there.</p>
-    <a class="button" href="{{ url_for('tutor.index') }}">Upload notes</a>
-  {% endif %}
+{% if not has_notes and not week.answers and not tests %}
+<section class="panel start">
+  <h2>Start here</h2>
+  <ol class="steps-list">
+    <li><strong>Upload notes for your next test.</strong> A PDF, or paste text. The tutor finds the key ideas and starts asking you questions.</li>
+    <li><strong>Add the test date.</strong> AEE plans a 5-minute session for each day until then.</li>
+    <li><strong>Come back for the daily review.</strong> It brings back what you missed, right before you'd forget it.</li>
+  </ol>
+  <a class="button big" href="{{ url_for('tutor.index') }}">Upload notes</a>
 </section>
+{% endif %}
+
+{% for x in tests %}
+<a class="testcard" href="{{ url_for('study.test_page', test_id=x.t.id) }}">
+  <span class="num">{{ x.days }}</span>
+  <span class="label">{{ "day" if x.days == 1 else "days" }}{% if x.days == 0 %} (today){% endif %}</span>
+  <span class="name">{{ x.t.name }}</span>
+  <span class="hl-wrap">{{ meter(x.ready) }}</span>
+</a>
+{% endfor %}
+
+{% if daily %}
+<section class="panel daily">
+  <div><h2>Daily review</h2><p class="muted">{{ daily }} quick question{{ 's' if daily != 1 }} on what you're most likely to forget. About {{ daily }} minute{{ 's' if daily != 1 }}.</p></div>
+  <a class="button" href="{{ url_for('study.daily') }}">Start review</a>
+</section>
+{% endif %}
+
+{% if spots %}
+<section class="panel">
+  <h2>Weakest spots</h2>
+  {% for s in spots %}
+  <div class="spot">
+    <div>{{ s.name }}<span class="where">{{ s.where }}</span></div>
+    <div class="hl-wrap">{{ meter(s.p) }}</div>
+    <a class="button small ghost" href="{{ s.url }}">Practice</a>
+  </div>
+  {% endfor %}
+  <p class="small" style="margin:14px 0 0"><a href="{{ url_for('review.index') }}">See all weak spots</a></p>
+</section>
+{% endif %}
 
 <div class="modules">
   <a class="module primary" href="{{ url_for('tutor.index') }}"><h3>Study my notes</h3><p>Upload a packet or reading and get quizzed on it.</p></a>
-  <a class="module" href="{{ url_for('ap.subjects_page') }}"><h3>AP practice</h3><p>38 subjects, aimed at the units you're weakest in.</p></a>
+  <a class="module" href="{{ url_for('study.new_test') }}"><h3>Add a test</h3><p>Get a day-by-day plan until test day.</p></a>
+  <a class="module" href="{{ url_for('ap.subjects_page') }}"><h3>AP practice</h3><p>38 subjects, aimed at your weakest units.</p></a>
   <a class="module" href="{{ url_for('olympiad.index') }}"><h3>Olympiad prep</h3><p>Write full solutions and see where your reasoning breaks.</p></a>
 </div>
 {% endblock %}

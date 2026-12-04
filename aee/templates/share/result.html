@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "macros_q.html" import graded %}
+{% block title %}{{ s.title }} · AI Equity Engine{% endblock %}
+{% block content %}
+<div class="progress-row"><span>{{ s.title }}</span><span>{{ state.i }} of {{ [n, s.concepts|length]|min }} done</span></div>
+<div class="sheet">
+  {{ graded(q, choice) }}
+  <div class="actions">
+    {% if last %}<a class="button" href="{{ url_for('share.landing', token=token) }}">See how you did</a>
+    {% else %}<a class="button" href="{{ url_for('share.try_question', token=token) }}">Next question</a>{% endif %}
+  </div>
+</div>
+{% endblock %}
