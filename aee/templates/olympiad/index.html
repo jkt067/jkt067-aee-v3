@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Olympiad prep · AI Equity Engine{% endblock %}
+{% block content %}
+<h1>Olympiad prep</h1>
+<p class="muted">Write your solution in your own words. You'll get feedback on where your reasoning holds up and where it breaks, plus up to three hints if you're stuck.</p>
+<div class="modules">
+  {% for code, name in competitions.items() %}
+  <a class="card link" href="{{ url_for('olympiad.practice', comp=code) }}"><h2>{{ name }}</h2><p>{{ counts[code] }} practice problems</p></a>
+  {% endfor %}
+</div>
+<p class="muted">These are AI-generated practice problems written in each olympiad's style, not official competition problems.</p>
+{% endblock %}

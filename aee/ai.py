@@ -10,7 +10,7 @@ import re
 from flask import current_app
 
 FAST = "claude-haiku-4-5"
-CAREFUL = "claude-sonnet-4-5"
+CAREFUL = "claude-sonnet-4-6"
 
 
 class AIUnavailable(Exception):

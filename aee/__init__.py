@@ -28,6 +28,9 @@ def create_app(config_class=Config):
     from .tutor import bp as tutor_bp
     app.register_blueprint(tutor_bp)
 
+    from .olympiad import bp as olympiad_bp
+    app.register_blueprint(olympiad_bp)
+
     @app.template_filter("chat")
     def chat_format(text):
         """Escape the text, then allow **bold** and line breaks. Nothing else gets through."""

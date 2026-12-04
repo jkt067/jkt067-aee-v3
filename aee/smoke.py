@@ -105,6 +105,23 @@ def run():
         print("[SMOKE] sample tutor reply: " + reply.replace("\n", " ")[:400], flush=True)
         check("tutor chat page loads", c.get(f"/tutor/{sid}").status_code == 200)
 
+    # Olympiad: problem page, a real hint, and a real graded solution
+    r = c.get("/olympiad/IMO")
+    m = re.search(r'name="problem_id" value="([^"]+)"', r.get_data(as_text=True))
+    check("olympiad problem loads", r.status_code == 200 and bool(m))
+    if m:
+        pid = m.group(1)
+        t = time.time()
+        c.post("/olympiad/IMO/hint", data={"problem_id": pid})
+        r = c.get(f"/olympiad/IMO?problem={pid}")
+        check("olympiad hint 1 shows", b"Hint 1:" in r.data, f"{time.time() - t:.1f}s")
+        t = time.time()
+        r = c.post("/olympiad/IMO/submit", data={
+            "problem_id": pid, "solution": "I think the answer is 2 because small cases suggest it, but I did not prove it."})
+        verdict = re.search(r'class="verdict (\w+)"', r.get_data(as_text=True))
+        check("olympiad solution is graded", r.status_code == 200 and bool(verdict),
+              f"{verdict.group(1) if verdict else 'no verdict'}, {time.time() - t:.1f}s")
+
     c.post("/feedback", data={"message": "smoke test feedback"})
     n = db_do(lambda: Feedback.query.filter_by(user_id=TEST_USER).count())
     check("feedback saves", n == 1)

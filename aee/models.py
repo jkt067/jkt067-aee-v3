@@ -92,6 +92,15 @@ class TutorMessage(db.Model):
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
 
 
+class OlympiadHints(db.Model):
+    """The three hints for one olympiad problem, written once by the AI and reused."""
+    __tablename__ = "v3_olympiad_hints"
+
+    problem_id = db.Column(db.String(128), primary_key=True)
+    hints = db.Column(db.JSON, nullable=False)  # [hint1, hint2, hint3]
+    created_at = db.Column(db.DateTime(timezone=True), default=_now)
+
+
 class Feedback(db.Model):
     """Anything a student tells us through the feedback button."""
     __tablename__ = "v3_feedback"

@@ -52,3 +52,11 @@ a.card.link:hover { border-color:var(--accent); }
 .concepts { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; align-self:start; }
 .concepts h3 { margin:0 0 8px; font-size:1rem; }
 .concepts .c { font-size:.9rem; margin-bottom:10px; }
+
+.statement { white-space:pre-wrap; font-size:1.05rem; }
+.hint { background:#fff8e6; border:1px solid #f0dca8; border-radius:8px; padding:10px 12px; margin:8px 0; }
+.question textarea { width:100%; font:inherit; margin:10px 0; }
+.row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.button.ghost { background:#fff; color:var(--accent) !important; border:1px solid var(--accent); }
+.verdict.correct { color:#2f8f4e; } .verdict.partial { color:#b7791f; } .verdict.incorrect { color:#c0392b; }
+.sketch { background:#f4f6f8; border-radius:8px; padding:12px; white-space:pre-wrap; }
