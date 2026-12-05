@@ -74,7 +74,9 @@ def test_hinted_solve_does_not_change_mastery(app, client, fake_ai):
     client.post("/olympiad/IMO/hint", data={"problem_id": p["id"]})
     r = client.post("/olympiad/IMO/submit", data={"problem_id": p["id"], "solution": "Using the hint, parity works."})
     assert b"estimate didn" in r.data
-    assert Mastery.query.count() == 0 and Attempt.query.count() == 0
+    assert Mastery.query.count() == 0
+    a = Attempt.query.one()  # the work is recorded, but not as mastery evidence
+    assert a.module == "olympiad-hinted" and a.hints >= 1
 
 
 def test_grader_outage_is_friendly(app, client, monkeypatch):

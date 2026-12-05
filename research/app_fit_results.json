@@ -1,0 +1,49 @@
+{
+  "skills fitted": 83,
+  "of": 110,
+  "AUC": 0.7092,
+  "RMSE": 0.4409,
+  "log loss": 0.574,
+  "calibration": [
+    {
+      "predicted": "0.00-0.30",
+      "n": 4411,
+      "mean predicted": 0.22,
+      "actually right": 0.173
+    },
+    {
+      "predicted": "0.30-0.50",
+      "n": 16207,
+      "mean predicted": 0.4,
+      "actually right": 0.421
+    },
+    {
+      "predicted": "0.50-0.70",
+      "n": 28891,
+      "mean predicted": 0.634,
+      "actually right": 0.633
+    },
+    {
+      "predicted": "0.70-0.85",
+      "n": 44456,
+      "mean predicted": 0.779,
+      "actually right": 0.774
+    },
+    {
+      "predicted": "0.85-0.95",
+      "n": 7424,
+      "mean predicted": 0.898,
+      "actually right": 0.874
+    },
+    {
+      "predicted": "0.95-1.00",
+      "n": 30,
+      "mean predicted": 0.961,
+      "actually right": 0.867
+    }
+  ],
+  "after 'mastered'": {
+    "answers": 47398,
+    "right": 0.776
+  }
+}

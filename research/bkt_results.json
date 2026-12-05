@@ -1,0 +1,155 @@
+{
+  "A. AEE defaults (today)": {
+    "AUC": 0.6766,
+    "RMSE": 0.4646,
+    "log loss": 0.6325,
+    "calibration": [
+      {
+        "predicted": "0.30-0.50",
+        "n": 32593,
+        "mean predicted": 0.379,
+        "actually right": 0.472
+      },
+      {
+        "predicted": "0.50-0.70",
+        "n": 16063,
+        "mean predicted": 0.604,
+        "actually right": 0.691
+      },
+      {
+        "predicted": "0.70-0.85",
+        "n": 12726,
+        "mean predicted": 0.791,
+        "actually right": 0.732
+      },
+      {
+        "predicted": "0.85-0.95",
+        "n": 40037,
+        "mean predicted": 0.892,
+        "actually right": 0.775
+      }
+    ],
+    "after 'mastered'": {
+      "answers": 38071,
+      "right": 0.778
+    }
+  },
+  "B. Per-skill fitted": {
+    "AUC": 0.7127,
+    "RMSE": 0.4396,
+    "log loss": 0.5707,
+    "calibration": [
+      {
+        "predicted": "0.00-0.30",
+        "n": 5251,
+        "mean predicted": 0.208,
+        "actually right": 0.188
+      },
+      {
+        "predicted": "0.30-0.50",
+        "n": 14313,
+        "mean predicted": 0.422,
+        "actually right": 0.421
+      },
+      {
+        "predicted": "0.50-0.70",
+        "n": 24783,
+        "mean predicted": 0.606,
+        "actually right": 0.613
+      },
+      {
+        "predicted": "0.70-0.85",
+        "n": 47487,
+        "mean predicted": 0.77,
+        "actually right": 0.763
+      },
+      {
+        "predicted": "0.85-0.95",
+        "n": 9468,
+        "mean predicted": 0.885,
+        "actually right": 0.875
+      },
+      {
+        "predicted": "0.95-1.00",
+        "n": 117,
+        "mean predicted": 0.962,
+        "actually right": 0.974
+      }
+    ]
+  },
+  "C. Per-skill fitted, capped": {
+    "AUC": 0.6984,
+    "RMSE": 0.453,
+    "log loss": 0.6099,
+    "calibration": [
+      {
+        "predicted": "0.00-0.30",
+        "n": 7774,
+        "mean predicted": 0.215,
+        "actually right": 0.262
+      },
+      {
+        "predicted": "0.30-0.50",
+        "n": 16078,
+        "mean predicted": 0.382,
+        "actually right": 0.476
+      },
+      {
+        "predicted": "0.50-0.70",
+        "n": 12834,
+        "mean predicted": 0.606,
+        "actually right": 0.588
+      },
+      {
+        "predicted": "0.70-0.85",
+        "n": 16789,
+        "mean predicted": 0.782,
+        "actually right": 0.702
+      },
+      {
+        "predicted": "0.85-0.95",
+        "n": 47824,
+        "mean predicted": 0.895,
+        "actually right": 0.788
+      },
+      {
+        "predicted": "0.95-1.00",
+        "n": 120,
+        "mean predicted": 0.964,
+        "actually right": 0.975
+      }
+    ],
+    "after 'mastered'": {
+      "answers": 44928,
+      "right": 0.791
+    }
+  },
+  "D. No learning (skill average)": {
+    "AUC": 0.6199,
+    "RMSE": 0.4642,
+    "log loss": 0.621
+  },
+  "fitted parameter spread": {
+    "init": {
+      "min": 0.0,
+      "median": 0.638,
+      "max": 0.993
+    },
+    "learn": {
+      "min": 0.0,
+      "median": 0.102,
+      "max": 1.0
+    },
+    "guess": {
+      "min": 0.0,
+      "median": 0.175,
+      "max": 1.0
+    },
+    "slip": {
+      "min": 0.0,
+      "median": 0.211,
+      "max": 1.0
+    }
+  },
+  "skills": 110
+}

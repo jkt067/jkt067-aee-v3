@@ -38,7 +38,28 @@ class Attempt(db.Model):
     skill_id = db.Column(db.String(128), nullable=False)  # e.g. "ap_bio.unit3.cell_respiration"
     item_id = db.Column(db.String(128))                   # which question
     correct = db.Column(db.Boolean, nullable=False)
+    choice = db.Column(db.String(8))                      # letter picked, for multiple choice
+    seconds = db.Column(db.Integer)                       # time from seeing the question to answering
+    hints = db.Column(db.Integer)                         # hints used before answering (olympiad)
+    predicted = db.Column(db.Float)                       # BKT's chance of a right answer, made before it
+    p_before = db.Column(db.Float)                        # p_known before this answer
     created_at = db.Column(db.DateTime(timezone=True), default=_now)
+
+
+class SkillParams(db.Model):
+    """BKT numbers learned from AEE's own students for one skill or skill family (see fit.py)."""
+    __tablename__ = "v3_skill_params"
+
+    skill_id = db.Column(db.String(128), primary_key=True)
+    init = db.Column(db.Float, nullable=False)
+    learn = db.Column(db.Float, nullable=False)
+    guess = db.Column(db.Float, nullable=False)
+    slip = db.Column(db.Float, nullable=False)
+    answers = db.Column(db.Integer)
+    students = db.Column(db.Integer)
+    log_loss_default = db.Column(db.Float)
+    log_loss_fitted = db.Column(db.Float)
+    fitted_at = db.Column(db.DateTime(timezone=True), default=_now, onupdate=_now)
 
 
 class Mastery(db.Model):

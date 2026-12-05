@@ -30,8 +30,8 @@ from . import bkt
 from .governance import review
 from .account import language_instruction
 from .ai import CAREFUL, FAST, AIUnavailable, ask_json
-from .mastery import get_p_known, record_attempt, recently_seen_items
-from .models import OlympiadHints, db
+from .mastery import get_p_known, record_attempt, recently_seen_items, seconds_since
+from .models import Attempt, OlympiadHints, db
 
 bp = Blueprint("olympiad", __name__, url_prefix="/olympiad")
 
@@ -211,10 +211,16 @@ def submit(comp):
     before = get_p_known(current_user.id, sid)
     used = hints_used(p["id"])
     solved = result["verdict"] == "correct"
+    secs = seconds_since(request.form.get("shown_at"))
     if solved and used:
-        after, counted = before, False  # hinted solve: no evidence either way
+        # Hinted solve: no evidence about mastery, but keep the record of how they worked.
+        after, counted = before, False
+        db.session.add(Attempt(user_id=current_user.id, module="olympiad-hinted", skill_id=sid, item_id=p["id"],
+                               correct=True, hints=used, seconds=secs))
+        db.session.commit()
     else:
-        after, counted = record_attempt(current_user.id, "olympiad", sid, p["id"], solved).p_known, True
+        after, counted = record_attempt(current_user.id, "olympiad", sid, p["id"], solved, hints=used,
+                                        seconds=secs).p_known, True
     session.get("oly_hints", {}).pop(p["id"], None)
     session.modified = True
     return render_template("olympiad/result.html", comp=comp, comp_name=COMPETITIONS[comp], p=p,

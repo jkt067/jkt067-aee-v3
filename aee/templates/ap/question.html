@@ -7,6 +7,7 @@
 <form class="sheet" method="post" action="{{ url_for('ap.answer', subject_id=subject.id) }}">
   <p class="prompt">{{ q.prompt }}</p>
   <input type="hidden" name="item_id" value="{{ q.item_id }}">
+  <input type="hidden" name="shown_at" value="{{ now_ts() }}">
   {% for c in q.choices %}
   <label class="choice"><input type="radio" name="choice" value="{{ c[0] }}" required><span>{{ c }}</span></label>
   {% endfor %}

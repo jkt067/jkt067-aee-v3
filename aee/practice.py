@@ -16,7 +16,7 @@ student's own material, checked, and saved so they're reused.
 import random
 from datetime import datetime, timezone
 
-from . import ap, bkt, questions
+from . import ap, bkt, fit, questions
 from .ai import AIUnavailable, ask_json
 from .governance import review
 from .mastery import get_p_known, recently_seen_items
@@ -67,7 +67,7 @@ def plan(user_id: str, skill_ids: list[str] | None = None, size: int = DAILY_SIZ
         if skill_label(sid) is None:
             continue
         m = rows.get(sid)
-        p = m.p_known if m else bkt.DEFAULT.init
+        p = m.p_known if m else fit.params_for(sid).init
         scored.append((priority(p, m.updated_at if m else None), random.random(), sid))
     scored.sort(reverse=True)
     return [sid for _, _, sid in scored[:size]]

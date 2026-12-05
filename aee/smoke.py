@@ -383,6 +383,15 @@ def cleanup():
 
 if __name__ == "__main__":
     import os
+    # Weekly: learn BKT numbers from real students' answers (no AI calls, no cost).
+    try:
+        from . import create_app as _create, fit as _fit
+        with _create().app_context():
+            for r in _fit.refit():
+                print(f"[FIT] {r}", flush=True)
+            print("[FIT] refit done", flush=True)
+    except Exception as exc:
+        print(f"[FIT] refit failed: {exc}", flush=True)
     if os.environ.get("RUN_SIM"):
         from .simulate import run as simulate
         simulate(os.environ.get("SIM_ONLY") or None)

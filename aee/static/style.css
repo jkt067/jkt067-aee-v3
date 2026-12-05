@@ -252,3 +252,9 @@ input:focus, select:focus { border-color: var(--ink); outline: none; box-shadow:
 .why-not { border-left: 4px solid var(--hl-deep); background: #FFFBEA; padding: 10px 14px; margin: 8px 0 14px; border-radius: 0 8px 8px 0; }
 .why-not p { margin: 0 0 4px; }
 .why-not p:last-child { margin-bottom: 0; }
+
+/* Stats: falls-short panel */
+.panel h3 { margin: 22px 0 6px; font-size: 1.02rem; }
+.flagq { border-left: 4px solid var(--hl-deep); padding: 6px 12px; margin: 10px 0; background: #FFFBEA; border-radius: 0 8px 8px 0; }
+.flagq p { margin: 2px 0; }
+.barrow.wide { grid-template-columns: 110px 1fr 40px; }

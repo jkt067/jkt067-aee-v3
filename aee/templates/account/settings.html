@@ -14,6 +14,9 @@
   <h2>Account</h2>
   <p>Signed in as {{ current_user.email }}.</p>
   <p><a class="button ghost" href="{{ url_for('auth.logout') }}">Sign out</a></p>
+  <details><summary>How your answers are used</summary>
+    <p class="small">To make the mastery bars more accurate, the app looks at answers from all students combined: which questions people get right, which wrong choices are common, and how long questions take. It never shows your answers or chats to anyone, and nobody reads your chats to do this. Your notes and chats are only used to tutor you.</p>
+  </details>
   <details><summary>Delete my data</summary>
     <p class="small">This permanently deletes your account, uploaded notes, chats, answers and progress. It can't be undone.</p>
     <form method="post" action="{{ url_for('account.delete_data') }}">

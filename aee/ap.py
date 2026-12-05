@@ -22,7 +22,7 @@ from flask_login import current_user, login_required
 from . import bkt, questions
 from .governance import review
 from .ai import CAREFUL, AIUnavailable, ask_json
-from .mastery import get_p_known, record_attempt, recently_seen_items
+from .mastery import get_p_known, record_attempt, recently_seen_items, seconds_since
 from .models import GeneratedQuestion, db
 
 bp = Blueprint("ap", __name__, url_prefix="/ap")
@@ -199,7 +199,8 @@ def answer(subject_id):
         abort(400)
     before = get_p_known(current_user.id, q["skill_id"])
     correct = choice == q["correct_answer"]
-    row = record_attempt(current_user.id, "ap", q["skill_id"], item_id, correct)
+    row = record_attempt(current_user.id, "ap", q["skill_id"], item_id, correct, choice=choice,
+                         seconds=seconds_since(request.form.get("shown_at")))
     return render_template("ap/result.html", subject=subjects()[subject_id], q=q, choice=choice,
                            correct=correct, before=before, after=row.p_known,
                            mastered=bkt.is_mastered(row.p_known))

@@ -14,6 +14,42 @@
   <div><span class="num">{{ d.share_saves }}</span>saved from a share</div>
   <div><span class="num">{{ d.tests }}</span>tests added</div>
 </div>
+<section class="panel"><h2>Where the app falls short</h2>
+  <p class="small muted">Built from real students' answers. Nothing here reads anyone's chat.</p>
+
+  <h3>How accurate are the mastery bars?</h3>
+  {% set m = d.model %}
+  {% if m.answers < 30 %}
+    <p class="muted">Needs at least 30 graded answers from real students ({{ m.answers }} so far). Every answer now saves what the app predicted before it, so this fills in on its own.</p>
+  {% else %}
+    <p>Prediction score: <strong>{{ "%.2f"|format(m.auc) if m.auc is not none else "n/a" }}</strong> on {{ m.answers }} answers.
+      <span class="small muted">0.5 is coin-flipping, 1.0 is perfect. On public data from 4,100 real students, the default model scored 0.68 and per-skill fitting 0.71.</span></p>
+    {% for b in m.bins %}<p class="small">When the app gave a {{ b.label }} chance ({{ b.n }} answers), students were right {{ "%.0f"|format(b.right * 100) }}% of the time{% if (b.right - b.said)|abs > 0.08 %} <strong>— {{ "overconfident" if b.said > b.right else "underconfident" }}</strong>{% endif %}.</p>{% endfor %}
+    {% if m.mastered %}<p class="small">After the app said <em>mastered</em>, the next answer was right {{ "%.0f"|format(m.mastered.right * 100) }}% of the time ({{ m.mastered.n }} answers).</p>{% endif %}
+  {% endif %}
+  <p class="small muted">{% if m.fitted %}Using learned numbers for: {% for f in m.fitted %}{{ f.skill_id.replace("family:", "all ") }} ({{ f.answers }} answers){{ ", " if not loop.last }}{% endfor %}.{% else %}No skill has enough answers to learn its own numbers yet (needs 150 answers from 15 students); everything uses the defaults.{% endif %}</p>
+
+  <h3>Questions to check</h3>
+  {% for q in d.problems %}
+    <div class="flagq"><p class="small"><strong>{{ q.prompt[:160] }}{{ "…" if q.prompt|length > 160 }}</strong></p>
+      <p class="small muted">{{ q.n }} answers · {{ "%.0f"|format(q.right * 100) }}% right{% if q.key %} · key {{ q.key }}{% endif %}</p>
+      {% for r in q.reasons %}<p class="small">• {{ r }}</p>{% endfor %}
+      {% if q.why_top %}<p class="small muted">What it tells students who pick {{ q.top }}: {{ q.why_top }}</p>{% endif %}</div>
+  {% else %}<p class="muted small">Nothing flagged yet. A question shows up here after 5 or more answers if strong students miss it, most students pick the same wrong choice, few get it right, or it's slow.</p>{% endfor %}
+
+  <h3>When students stop chatting with the tutor</h3>
+  {% if d.dropoff.chats %}
+    <p class="small">{{ d.dropoff.chats }} chats, median {{ d.dropoff.median }} student messages.</p>
+    {% set peak = (d.dropoff.buckets | map(attribute=1) | max) or 1 %}
+    {% for label, n in d.dropoff.buckets %}<div class="barrow wide"><span>{{ label }}</span><div class="hl-track"><span class="hl-fill" style="width: {{ (n / peak * 100) | round }}%"></span></div><span>{{ n }}</span></div>{% endfor %}
+    <p class="small muted">Lots of chats ending at 1–2 messages means the opening isn't hooking students.</p>
+  {% else %}<p class="muted small">No real tutor chats yet.</p>{% endif %}
+
+  <h3>How students answer</h3>
+  {% if d.timing %}
+    <p class="small">Median time per question: {{ d.timing.median }} s ({{ d.timing.n }} answers). {{ "%.0f"|format(d.timing.fast_share * 100) }}% answered in under 8 seconds{% if d.timing.fast_right is not none %}, and those were right {{ "%.0f"|format(d.timing.fast_right * 100) }}% of the time{% endif %}. <span class="muted">Very fast and mostly wrong means clicking through without reading.</span></p>
+  {% else %}<p class="muted small">Answer timing starts recording with this update.</p>{% endif %}
+</section>
 <section class="panel"><h2>AI cost</h2>
   <div class="stats">
     <div><span class="num">${{ "%.2f"|format(d.cost_today) }}</span>today</div>

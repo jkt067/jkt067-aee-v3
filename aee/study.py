@@ -11,7 +11,7 @@ from flask_login import current_user, login_required
 
 from . import ap, bkt, practice
 from .ai import AIUnavailable
-from .mastery import get_p_known, record_attempt
+from .mastery import get_p_known, record_attempt, seconds_since
 from .models import Mastery, Test, TutorSession, db
 
 bp = Blueprint("study", __name__)
@@ -175,7 +175,8 @@ def answer():
         abort(400)
     skill_id = r["queue"][r["i"]]
     before = get_p_known(current_user.id, skill_id)
-    row = record_attempt(current_user.id, "review", skill_id, item_id, g["correct"])
+    row = record_attempt(current_user.id, "review", skill_id, item_id, g["correct"], choice=choice,
+                         seconds=seconds_since(request.form.get("shown_at")))
     r["i"] += 1
     r["right"] += int(g["correct"])
     r["item"] = None

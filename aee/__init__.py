@@ -43,6 +43,8 @@ def create_app(config_class=Config):
     from .account import bp as account_bp
     app.register_blueprint(account_bp)
 
+    app.jinja_env.globals["now_ts"] = lambda: int(__import__("time").time())
+
     @app.template_filter("chat")
     def chat_format(text):
         """Escape the text, then allow **bold** and line breaks. Nothing else gets through."""

@@ -17,6 +17,7 @@
   {% endif %}
   <form data-wait="Checking your reasoning…" method="post" action="{{ url_for('olympiad.submit', comp=comp) }}" style="margin-top:16px">
     <input type="hidden" name="problem_id" value="{{ p.id }}">
+    <input type="hidden" name="shown_at" value="{{ now_ts() }}">
     <textarea name="solution" rows="10" placeholder="Explain your reasoning step by step, then give your answer." required></textarea>
     <div class="actions">
       <button class="button" type="submit">Get feedback</button>

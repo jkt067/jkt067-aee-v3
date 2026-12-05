@@ -102,4 +102,9 @@ def stats():
     data["calls_month"] = sum(r.calls for r in rows)
     days_so_far = today.day
     data["cost_projected"] = data["cost_month"] / days_so_far * 30 if days_so_far else 0
+    from . import insights
+    data["model"] = insights.model_accuracy()
+    data["problems"] = insights.question_problems()
+    data["dropoff"] = insights.tutor_dropoff()
+    data["timing"] = insights.answer_timing()
     return render_template("account/admin.html", d=data)
