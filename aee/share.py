@@ -14,6 +14,7 @@ from flask_login import current_user, login_required
 
 from . import practice
 from .ai import AIUnavailable
+from .models import GeneratedQuestion
 from .models import TutorMessage, TutorSession, db
 
 bp = Blueprint("share", __name__)
@@ -53,12 +54,20 @@ def try_question(token):
     if state["i"] >= min(PREVIEW_QUESTIONS, len(s.concepts)):
         return redirect(url_for("share.landing", token=token))
     key = s.concepts[state["i"]]["key"]
+    used = set(state.get("used", []))
     try:
-        q = practice.notes_question(s, key, avoid=set())
+        q = practice.notes_question(s, key, avoid=used)
     except AIUnavailable:
-        return render_template("message.html", title="Questions are loading slowly",
-                               text="Please try again in a minute."), 503
+        # Couldn't write a checked question on this idea right now: use any checked question
+        # on these notes the classmate hasn't seen, rather than stopping them at the door.
+        spare = [g for g in GeneratedQuestion.query.filter_by(subject=f"tutor:{s.id}", verified=True).all()
+                 if f"gen{g.id}" not in used]
+        if not spare:
+            return render_template("message.html", title="Questions are loading slowly",
+                                   text="Please try again in a minute."), 503
+        q = spare[0]
     state["item"] = f"gen{q.id}"
+    state["used"] = sorted(used | {state["item"]})
     session[f"share_{token}"] = state
     return render_template("share/question.html", s=s, token=token, q=q, state=state, n=PREVIEW_QUESTIONS)
 

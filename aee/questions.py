@@ -78,7 +78,18 @@ def feedback_check(q: dict) -> bool:
                            f"\n\nExplanation: {q['explanation']}\n{why}", model=CAREFUL, max_tokens=300)
     except AIUnavailable:
         return False
-    return verdict.get("accurate") is not False
+    if verdict.get("accurate") is False:
+        _log(f"feedback rejected: {str(verdict.get('problem', ''))[:200]}")
+        return False
+    return True
+
+
+def _log(msg):
+    try:
+        from flask import current_app
+        current_app.logger.warning("[QCHECK] %s", msg)
+    except Exception:
+        pass
 
 
 def solve_check(q: dict) -> bool:
@@ -89,8 +100,12 @@ def solve_check(q: dict) -> bool:
     except AIUnavailable:
         return False
     answer = str(verdict.get("answer", "")).strip().upper()[:1]
-    return answer == q["correct_answer"] and verdict.get("only_one_correct") is not False \
+    ok = answer == q["correct_answer"] and verdict.get("only_one_correct") is not False \
         and verdict.get("clear") is not False
+    if not ok:
+        _log(f"solver rejected (key {q['correct_answer']}, solver {answer}, one_correct "
+             f"{verdict.get('only_one_correct')}, clear {verdict.get('clear')}): {verdict.get('note', '')[:200]}")
+    return ok
 
 
 def write(system: str, request: str, where: str, tries: int = 3, max_tokens: int = 900, model: str = FAST) -> dict:

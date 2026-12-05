@@ -133,3 +133,33 @@ def test_again_requeues_the_idea(app, client):
     client.post("/review/again")
     with client.session_transaction() as sess:
         assert sess["review"]["queue"] == ["a", "a", "b"] and sess["review"]["again"] == 1
+
+
+def test_share_falls_back_to_other_checked_questions(app, client, monkeypatch):
+    from aee import practice
+    from aee.ai import AIUnavailable
+    from aee.models import GeneratedQuestion, User
+    db.session.add(User(id="owner", email="o@x.org", name="O"))
+    s = TutorSession(user_id="owner", title="Cells", source_text="x" * 50, share_token="tok123",
+                     concepts=[{"key": "a", "name": "A"}, {"key": "b", "name": "B"}, {"key": "c", "name": "C"}])
+    db.session.add(s)
+    db.session.commit()
+    for k in ("a", "b", "c"):
+        db.session.add(GeneratedQuestion(subject=f"tutor:{s.id}", skill_id=f"tutor.{s.id}.a", prompt=f"Question {k} here?",
+                                         choices=["A) 1", "B) 2", "C) 3", "D) 4"], correct_answer="A", verified=True))
+    db.session.commit()
+
+    def flaky(sess, key, avoid):
+        if key == "a":
+            return next(g for g in GeneratedQuestion.query.all() if f"gen{g.id}" not in avoid)
+        raise AIUnavailable("checker rejected everything")
+    monkeypatch.setattr(practice, "notes_question", flaky)
+    anon = app.test_client()
+    seen = set()
+    for _ in range(3):
+        page = anon.get("/s/tok123/try").get_data(as_text=True)
+        item = page.split('name="item_id" value="')[1].split('"')[0]
+        assert item not in seen
+        seen.add(item)
+        anon.post("/s/tok123/answer", data={"item_id": item, "choice": "A"})
+    assert "You got" in anon.get("/s/tok123").get_data(as_text=True)
