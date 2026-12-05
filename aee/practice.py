@@ -130,3 +130,13 @@ def readiness(user_id: str, skill_ids: list[str]) -> float:
     if not skill_ids:
         return 0.0
     return sum(get_p_known(user_id, s) for s in skill_ids) / len(skill_ids)
+
+
+def has_fresh(user_id: str, skill_id: str) -> bool:
+    """Is there a saved question on this idea the student hasn't seen recently? (No AI needed.)"""
+    parts = skill_id.split(".")
+    if parts[0] == "tutor" and len(parts) == 3:
+        avoid = set(recently_seen_items(user_id, "review", limit=100))
+        saved = GeneratedQuestion.query.filter_by(subject=f"tutor:{parts[1]}", skill_id=skill_id, verified=True).all()
+        return any(f"gen{q.id}" not in avoid for q in saved)
+    return ap.has_fresh(user_id, parts[0], skill_id)

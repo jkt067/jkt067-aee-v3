@@ -14,7 +14,12 @@
   {% if q.explanation %}<p class="why">{{ q.explanation }}</p>{% endif %}
   <div class="change"><span>Estimate went from {{ (before * 100) | round | int }}% to</span><div>{{ meter(after) }}</div></div>
   {% if mastered %}<p class="small muted" style="margin-top:8px">This unit looks solid, so the next questions will move on to others.</p>{% endif %}
-  {% if not stuck %}<div class="actions"><a class="button" href="{{ url_for('ap.practice', subject_id=subject.id) }}">Next question</a></div>{% endif %}
+  {% if not stuck %}<div class="actions">
+    {% if similar %}<a class="button" href="{{ url_for('ap.practice', subject_id=subject.id, skill=skill_id) }}">Try a similar one now</a>
+    <a class="button ghost" href="{{ url_for('ap.practice', subject_id=subject.id) }}">Next question</a>
+    {% else %}<a class="button" href="{{ url_for('ap.practice', subject_id=subject.id) }}">Next question</a>{% endif %}
+  </div>
+  {% if similar %}<p class="small muted">A second try right after a miss is where students improve most, in every study we ran.</p>{% endif %}{% endif %}
 </div>
 {% if stuck %}{% include "_stuck.html" %}{% endif %}
 {% endblock %}

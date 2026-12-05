@@ -8,7 +8,12 @@
 <div class="sheet">
   {{ graded(q, choice) }}
   <div class="change"><span>{{ skill_name }}: {{ (before * 100) | round | int }}% to</span><div>{{ meter(after) }}</div></div>
-  {% if not stuck %}<div class="actions"><a class="button" href="{{ url_for('study.question') }}" autofocus>{{ "Next question" if r.i < r.queue|length else "Finish" }}</a></div>{% endif %}
+  {% if not stuck %}<div class="actions">
+    {% if similar %}<form method="post" action="{{ url_for('study.again') }}" style="margin:0"><button class="button" type="submit">Try a similar one now</button></form>
+    <a class="button ghost" href="{{ url_for('study.question') }}">{{ "Next question" if r.i < r.queue|length else "Finish" }}</a>
+    {% else %}<a class="button" href="{{ url_for('study.question') }}" autofocus>{{ "Next question" if r.i < r.queue|length else "Finish" }}</a>{% endif %}
+  </div>
+  {% if similar %}<p class="small muted">A second try right after a miss is where students improve most, in every study we ran.</p>{% endif %}{% endif %}
 </div>
 {% if stuck %}{% set next_url = url_for('study.question') %}{% include "_stuck.html" %}{% endif %}
 {% endblock %}

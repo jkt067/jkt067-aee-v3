@@ -89,7 +89,7 @@ def test_page(test_id):
             p = get_p_known(current_user.id, sid)
             status = ("Not started" if sid not in tried else "Solid" if p >= bkt.MASTERY_THRESHOLD
                       else "Getting there" if p >= 0.6 else "Needs work")
-            ideas.append({"name": label[0], "where": label[1], "p": p, "status": status})
+            ideas.append({"name": label[0], "where": label[1], "p": p, "status": status, "skill_id": sid})
     ideas.sort(key=lambda i: i["p"])
     days = (t.date - date.today()).days
     ready = practice.readiness(current_user.id, skills)
@@ -186,4 +186,19 @@ def answer():
     return render_template("study/result.html", r=r, q=g, choice=choice, before=before, after=row.p_known,
                            skill_name=label[0] if label else "", where=label[1] if label else "",
                            stuck=stuck, skill_id=skill_id,
-                           missed=coach.missed_questions(current_user.id, skill_id) if stuck else [])
+                           missed=coach.missed_questions(current_user.id, skill_id) if stuck else [],
+                           step=coach.step_back(current_user.id, skill_id) if stuck else None,
+                           similar=(not g["correct"] and not stuck and r.get("again", 0) < 3
+                                    and practice.has_fresh(current_user.id, skill_id)))
+
+
+@bp.route("/review/again", methods=["POST"])
+@login_required
+def again():
+    """After a miss: put the same idea next in the queue for an immediate second try."""
+    r = session.get("review")
+    if r and 0 < r["i"] <= len(r["queue"]) and r.get("again", 0) < 3:
+        r["queue"].insert(r["i"], r["queue"][r["i"] - 1])
+        r["again"] = r.get("again", 0) + 1
+        session["review"] = r
+    return redirect(url_for("study.question"))

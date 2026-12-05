@@ -9,6 +9,15 @@
   then it flattens. So AP practice moves to another unit after 4 in a row and
   comes back later, instead of grinding one unit.
 
+- Prerequisites (research/cross_dataset.py, 4 datasets, 26,000 students): students
+  who had mastered the idea that usually comes first got the next idea right on the
+  first try 7 to 22 points more often, beyond their general ability, in every
+  dataset. So when a student is stuck, the app points to the earlier idea they're
+  shakiest on.
+- Second tries: in all four datasets the biggest drop in errors on an idea comes
+  between the first and second question. So after a miss, the app offers a similar
+  question right away, when it has one saved.
+
 No AI calls here: everything uses saved questions, explanations and answers.
 """
 import time
@@ -110,3 +119,45 @@ def same_skill_streak(user_id: str, module: str, skill_prefix: str) -> tuple[str
             break
         n += 1
     return first, n
+
+
+def earlier_ideas(skill_id: str, user_id: str) -> list[tuple[str, str, str]]:
+    """(skill_id, name, practice url) for ideas that come before this one, nearest first.
+
+    Notes: the key ideas are listed foundation-first. AP: units in course order.
+    """
+    from flask import url_for
+
+    from . import ap
+    from .models import TutorSession
+    parts = skill_id.split(".")
+    if parts[0] == "tutor" and len(parts) == 3 and parts[1].isdigit():
+        s = db.session.get(TutorSession, int(parts[1]))
+        if s is None or s.user_id != user_id:
+            return []
+        keys = [c["key"] for c in s.concepts]
+        if parts[2] not in keys:
+            return []
+        i = keys.index(parts[2])
+        return [(f"tutor.{s.id}.{c['key']}", c["name"], url_for("tutor.chat", session_id=s.id, review=c["key"]) + "#latest")
+                for c in reversed(s.concepts[:i])]
+    subject = parts[0]
+    if ap.bank().get(subject):  # hand-written subjects are organized by numbered course units
+        units = ap.skills_for(subject)
+        ids = [u for u, _ in units]
+        if skill_id not in ids:
+            return []
+        i = ids.index(skill_id)
+        return [(u, n, url_for("ap.practice", subject_id=subject, skill=u)) for u, n in reversed(units[:i])]
+    return []
+
+
+def step_back(user_id: str, skill_id: str) -> dict | None:
+    """The earlier idea the student is shakiest on (not yet solid), or None."""
+    from .mastery import get_p_known
+    best = None
+    for sid, name, url in earlier_ideas(skill_id, user_id)[:4]:
+        p = get_p_known(user_id, sid)
+        if p < bkt.MASTERY_THRESHOLD and (best is None or p < best["p"]):
+            best = {"skill_id": sid, "name": name, "url": url, "p": p}
+    return best

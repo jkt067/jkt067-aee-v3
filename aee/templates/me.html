@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}How you learn · AI Equity Engine{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('review.index') }}">Review</a> / How you learn</p>
+<h1>How you learn</h1>
+<p class="muted">Patterns from your own answers. Only you can see this page.</p>
+{% if p.answers < 5 %}
+<section class="panel"><p class="empty">Answer a few more questions anywhere in AEE and this page fills in with how you learn best.</p>
+<a class="button" href="{{ url_for('main.dashboard') }}">Back home</a></section>
+{% else %}
+<div class="stats">
+  <div><span class="num">{{ p.answers }}</span>answers</div>
+  {% if p.right is not none %}<div><span class="num">{{ (p.right * 100) | round | int }}%</span>right on quiz questions</div>{% endif %}
+  <div><span class="num">{{ p.solid }}</span>of {{ p.ideas }} ideas solid</div>
+  <div><span class="num">{{ p.mistakes_fixed }}</span>mistakes fixed</div>
+</div>
+
+{% if p.fast %}
+<section class="panel insight">
+  <h2>Speed</h2>
+  <p>When you answer in under 8 seconds you're right <strong>{{ (p.fast.right * 100) | round | int }}%</strong> of the time. When you take longer, <strong>{{ (p.fast.slow_right * 100) | round | int }}%</strong>.</p>
+  <p class="small muted">{% if p.fast.slow_right - p.fast.right > 0.1 %}Slowing down is paying off for you. On questions you think you know, a few extra seconds to check is worth it.{% elif p.fast.right - p.fast.slow_right > 0.1 %}Your quick answers are your best ones: when you know it, you know it. The slow ones are where to focus.{% else %}Speed isn't changing your accuracy much, which is a good sign that you read carefully.{% endif %}</p>
+</section>
+{% endif %}
+
+{% if p.to_solid %}
+<section class="panel insight">
+  <h2>How fast ideas click</h2>
+  <p>It takes you about <strong>{{ p.to_solid | round | int }}</strong> question{{ "s" if p.to_solid != 1 }} to get an idea solid. In studies of 26,000 real students, most needed 2 to 4.</p>
+</section>
+{% endif %}
+
+<section class="panel insight">
+  <h2>Getting unstuck</h2>
+  <p>{% if p.stuck_moments %}You've hit a wall {{ p.stuck_moments }} time{{ "s" if p.stuck_moments != 1 }} (3 misses on one idea). That's normal. When it happens, the worked solutions and the tutor help more than more questions do.{% else %}You haven't gotten stuck on anything yet (3 misses on one idea).{% endif %}
+  {% if p.mistakes_open %}You have <a href="{{ url_for('review.mistakes') }}">{{ p.mistakes_open }} mistake{{ "s" if p.mistakes_open != 1 }} to fix</a>.{% endif %}</p>
+  {% if p.slips %}<p class="small muted">{{ p.slips }} of your misses were on ideas you'd already shown you know. Those are slips, not gaps, so the app barely lowers those ideas.</p>{% endif %}
+</section>
+
+{% if p.by_module|length > 1 %}
+<section class="panel insight">
+  <h2>Where you're strongest</h2>
+  {% for name, rate, n in p.by_module %}<div class="barrow wide"><span>{{ name }}</span><div class="hl-track"><span class="hl-fill" style="width: {{ (rate * 100) | round }}%"></span></div><span>{{ (rate * 100) | round | int }}%</span></div>{% endfor %}
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

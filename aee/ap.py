@@ -85,6 +85,15 @@ def pick_skill(user_id: str, subject_id: str, prefer: str | None = None,
     return sid, name
 
 
+def has_fresh(user_id: str, subject_id: str, skill_id: str) -> bool:
+    """A saved (hand-written or checked) question on this unit the student hasn't seen recently."""
+    recent = set(recently_seen_items(user_id, "ap")) | set(recently_seen_items(user_id, "review", limit=100))
+    if any(p["id"] not in recent for p in bank().get(subject_id, []) if p["skill_id"] == skill_id):
+        return True
+    saved = GeneratedQuestion.query.filter_by(subject=subject_id, skill_id=skill_id, verified=True).all()
+    return any(f"gen{q.id}" not in recent for q in saved)
+
+
 def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None,
                   avoid: frozenset = frozenset()) -> dict:
     skill_id, skill_name = pick_skill(user_id, subject_id, prefer_skill, avoid)
@@ -216,4 +225,7 @@ def answer(subject_id):
                            mastered=bkt.is_mastered(row.p_known),
                            stuck=stuck, skill_id=q["skill_id"],
                            skill_name=dict(skills_for(subject_id)).get(q["skill_id"], ""),
-                           missed=coach.missed_questions(current_user.id, q["skill_id"]) if stuck else [])
+                           missed=coach.missed_questions(current_user.id, q["skill_id"]) if stuck else [],
+                           step=coach.step_back(current_user.id, q["skill_id"]) if stuck else None,
+                           similar=(not correct and not stuck
+                                    and has_fresh(current_user.id, subject_id, q["skill_id"])))

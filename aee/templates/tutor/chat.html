@@ -22,7 +22,7 @@
     <h3>Key ideas</h3>
     {% for c in progress %}
     <div class="concept">{{ c.name }}{{ meter(c.p) }}
-      <a class="small" href="{{ url_for('tutor.explain', session_id=s.id, key=c.key) }}">Explain it back</a></div>
+      <a class="small" href="{{ url_for('tutor.explain', session_id=s.id, key=c.key) }}">Explain it back</a> · <a class="small" href="{{ url_for('review.idea', skill='tutor.' ~ s.id ~ '.' ~ c.key) }}">Why {{ (c.p * 100) | round | int }}%?</a></div>
     {% endfor %}
     <p class="small muted">These update as you answer the tutor's questions.</p>
     <div id="share" class="sharebox">

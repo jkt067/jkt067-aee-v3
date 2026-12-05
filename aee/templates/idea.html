@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import meter %}
+{% block title %}{{ d.name }} · AI Equity Engine{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('review.index') }}">Review</a> / {{ d.name }}</p>
+<h1>{{ d.name }}</h1>
+<p class="muted">{{ d.where }}</p>
+<section class="panel">
+  <div class="skillmeter"><span>The app's estimate that you know this</span>{{ meter(e.now) }}</div>
+  <p class="small">{% if e.now >= threshold %}<strong>Solid.</strong> You've shown you know this. Expect to still get about 4 in 5 right, since everyone slips.{% elif e.now >= 0.6 %}<strong>Getting there.</strong> A few more right answers, ideally on different days, will make it solid.{% else %}<strong>Needs work.</strong> Each right answer from here moves it up a lot.{% endif %}</p>
+  <div class="actions"><a class="button small" href="{{ d.url }}">Practice this</a></div>
+</section>
+
+<section class="panel">
+  <h2>Why it says {{ (e.now * 100) | round | int }}%</h2>
+  <p class="small muted">Every answer you've given on this idea, and how much it moved the estimate. {% if e.learned %}These numbers were learned from how real AEE students do on this kind of idea.{% else %}Not enough students have answered this kind of idea yet for the app to learn its own numbers, so it uses research-backed defaults.{% endif %}</p>
+  {% for i in e.answers | reverse %}
+  <div class="evidence {{ 'up' if i.after >= i.before else 'down' }}">
+    <div class="ev-head"><strong>{{ "Right" if i.correct else "Missed" }}</strong>
+      <span class="small muted">{{ i.when.strftime('%b %-d') if i.when else "" }}{% if i.seconds is not none %} · {{ i.seconds }} s{% endif %}</span>
+      <span class="ev-move">{{ (i.before * 100) | round | int }}% → {{ (i.after * 100) | round | int }}%</span></div>
+    {% if i.prompt %}<p class="small">{{ i.prompt[:140] }}{{ "…" if i.prompt|length > 140 }}</p>{% endif %}
+    <p class="small muted">{{ i.why }}</p>
+  </div>
+  {% else %}<p class="muted">No answers on this idea yet.</p>{% endfor %}
+  {% if e.total > e.answers|length %}<p class="small muted">Showing your latest {{ e.answers|length }} of {{ e.total }} answers.</p>{% endif %}
+</section>
+
+<details class="panel how"><summary><strong>How the app estimates this</strong></summary>
+  <p class="small">AEE uses Bayesian Knowledge Tracing, a model from Carnegie Mellon. After each answer it asks: how likely is this answer if you know the idea, and how likely if you don't? A right answer could be a lucky guess (about {{ (e.params.guess * 100) | round | int }}% here), and a miss could be a slip on something you know (about {{ (e.params.slip * 100) | round | int }}%). Practicing can also teach you the idea (about {{ (e.params.learn * 100) | round | int }}% per question). That's why one miss after a run of right answers barely moves it, but a right answer when you were unsure moves it a lot.</p>
+</details>
+{% endblock %}

@@ -51,7 +51,8 @@ CONCEPT_SYSTEM = (
     "You read study material and list its key concepts. Return only a JSON object "
     '{"title": short title for the material, "concepts": [{"key": snake_case id, '
     '"name": short readable name}]} with 3 to 6 concepts that a student would need '
-    "to understand. Concepts must be ideas from the material, not study skills."
+    "to understand. Concepts must be ideas from the material, not study skills. List them in the order "
+    "they build on each other: foundational ideas first, ideas that depend on earlier ones later."
 )
 
 

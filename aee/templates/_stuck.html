@@ -17,7 +17,14 @@
     {% endfor %}
   </div>
   {% endif %}
-  <p class="small muted">Then pick what to do next:</p>
+  {% if step %}
+  <div class="stepback">
+    <p><strong>Step back first?</strong> Ideas build on each other. In studies of 26,000 students, those who had mastered the idea that comes first got the next one right on the first try 7 to 22 points more often. The earlier idea you're shakiest on: <strong>{{ step.name }}</strong> ({{ (step.p * 100) | round | int }}%).</p>
+    <form method="post" action="{{ url_for('review.switch') }}"><input type="hidden" name="skill_id" value="{{ skill_id }}"><input type="hidden" name="action" value="step"><input type="hidden" name="next" value="{{ step.url }}">
+      <button class="button" type="submit">Review {{ step.name }} first</button></form>
+  </div>
+  {% endif %}
+  <p class="small muted">{{ "Or pick" if step else "Then pick" }} what to do next:</p>
   <div class="stuck-actions">
     {% if notes_skill %}
     <form method="post" action="{{ url_for('review.switch') }}"><input type="hidden" name="skill_id" value="{{ skill_id }}"><input type="hidden" name="action" value="tutor"><input type="hidden" name="next" value="{{ next_url }}">
@@ -26,7 +33,7 @@
       <button class="button ghost" type="submit">Explain it in my own words</button></form>
     {% endif %}
     <form method="post" action="{{ url_for('review.switch') }}"><input type="hidden" name="skill_id" value="{{ skill_id }}"><input type="hidden" name="action" value="move"><input type="hidden" name="next" value="{{ next_url }}">
-      <button class="button {{ 'ghost' if notes_skill else '' }}" type="submit">{{ "Move on and come back later" if notes_skill else "Practice another unit, come back later" }}</button></form>
+      <button class="button {{ 'ghost' if notes_skill or step else '' }}" type="submit">{{ "Move on and come back later" if notes_skill else "Practice another unit, come back later" }}</button></form>
     <form method="post" action="{{ url_for('review.switch') }}"><input type="hidden" name="skill_id" value="{{ skill_id }}"><input type="hidden" name="action" value="keep"><input type="hidden" name="next" value="{{ next_url }}">
       <button class="linkish" type="submit">I've read the solutions, keep going</button></form>
   </div>

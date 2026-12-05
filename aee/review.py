@@ -51,7 +51,7 @@ def weak_spots(user_id: str, limit: int = 6) -> list[dict]:
     for r in rows:
         d = describe(r.skill_id)
         if d:
-            out.append({**d, "p": r.p_known, "attempts": r.attempts})
+            out.append({**d, "p": r.p_known, "attempts": r.attempts, "skill_id": r.skill_id})
         if len(out) == limit:
             break
     return out
@@ -149,7 +149,7 @@ def switch():
     if not nxt.startswith("/"):
         nxt = url_for("main.dashboard")
     coach.reset(current_user.id, skill_id)
-    if action == "move":
+    if action in ("move", "step"):
         coach.snooze(skill_id)
     parts = skill_id.split(".")
     if action in ("tutor", "explain") and parts[0] == "tutor" and len(parts) == 3 and parts[1].isdigit():
@@ -160,3 +160,24 @@ def switch():
             return redirect(url_for("tutor.chat", session_id=s.id, stuck=parts[2]) + "#latest")
         return redirect(url_for("tutor.explain", session_id=s.id, key=parts[2]))
     return redirect(nxt)
+
+
+@bp.route("/idea")
+@login_required
+def idea():
+    """Why the app thinks what it does about one idea: every answer and how it moved the estimate."""
+    from . import learner
+    skill_id = request.args.get("skill", "")
+    d = describe(skill_id)
+    if d is None:
+        abort(404)
+    return render_template("idea.html", d=d, skill_id=skill_id, e=learner.evidence(current_user.id, skill_id),
+                           threshold=bkt.MASTERY_THRESHOLD)
+
+
+@bp.route("/me")
+@login_required
+def me():
+    """How you learn, from your own answers."""
+    from . import learner
+    return render_template("me.html", p=learner.profile(current_user.id))

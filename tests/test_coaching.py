@@ -89,3 +89,47 @@ def test_quick_buttons_send_a_request(app, client, monkeypatch):
     assert "Give me a hint" in chat and "Recap so far" in chat
     client.post(f"/tutor/{s.id}/message", data={"quick": "hint", "message": ""})
     assert "hint" in sent["last"] and "without giving away the answer" in sent["last"]
+
+
+def test_step_back_points_to_shakiest_earlier_unit(app, client):
+    user = sign_in(app, client)
+    units = ap.skills_for("ap_chemistry")
+    later, earlier = units[3][0], units[1][0]
+    record_attempt(user.id, "ap", earlier, "e1", False)
+    for i in range(3):
+        record_attempt(user.id, "ap", units[0][0], f"s{i}", True)  # unit 1 solid-ish
+    with app.test_request_context():
+        step = coach.step_back(user.id, later)
+        assert step and step["skill_id"] == earlier
+        assert coach.step_back(user.id, units[0][0]) is None  # nothing before the first unit
+
+
+def test_step_back_for_notes_uses_concept_order(app, client):
+    user = sign_in(app, client)
+    s = TutorSession(user_id=user.id, title="Cells", source_text="x" * 50,
+                     concepts=[{"key": "membrane", "name": "Membrane"}, {"key": "diffusion", "name": "Diffusion"},
+                               {"key": "osmosis", "name": "Osmosis"}])
+    db.session.add(s)
+    db.session.commit()
+    with app.test_request_context():
+        step = coach.step_back(user.id, f"tutor.{s.id}.osmosis")
+    assert step["name"] in ("Membrane", "Diffusion") and f"/tutor/{s.id}" in step["url"]
+
+
+def test_similar_question_offered_after_a_miss(app, client):
+    user = sign_in(app, client)
+    subject = "ap_chemistry"
+    units = dict(ap.skills_for(subject))
+    skill = next(sid for sid in units if sum(p["skill_id"] == sid for p in ap.bank()[subject]) >= 2)
+    q = next(p for p in ap.bank()[subject] if p["skill_id"] == skill)
+    page = client.post(f"/ap/{subject}/answer", data={"item_id": q["id"], "choice": wrong_letter(q)}).get_data(as_text=True)
+    assert "Try a similar one now" in page
+
+
+def test_again_requeues_the_idea(app, client):
+    sign_in(app, client)
+    with client.session_transaction() as sess:
+        sess["review"] = {"kind": "Daily review", "queue": ["a", "b"], "i": 1, "right": 0, "back": "/", "item": None}
+    client.post("/review/again")
+    with client.session_transaction() as sess:
+        assert sess["review"]["queue"] == ["a", "a", "b"] and sess["review"]["again"] == 1

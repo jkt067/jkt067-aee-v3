@@ -132,3 +132,82 @@ grinding. Daily review and test sessions already ask one question per idea and c
 
 ASSISTments skill builders stop students once they hit 3 in a row and cap problems per day, so these runs
 are shaped by that design. No timestamps are in this split, so forgetting and spacing can't be tested here.
+
+---
+
+# Across four datasets (Dec 5, 2026)
+
+Script: `cross_dataset.py` (loaders in `datasets.py`). Results: `cross_dataset_results.json`.
+
+| Dataset | Who | Students | Answers |
+|---|---|---|---|
+| ASSISTments 2009 | middle-school math | 4,151 | 325,637 |
+| ASSISTments 2015 | middle-school math, another year | 19,840 | 683,801 |
+| ASSISTments 2017 | students followed for years | 1,709 | 942,816 |
+| STATICS 2011 | college engineering (CMU OLI) | 333 | 189,297 |
+| **Total** | | **26,033** | **2,141,551** |
+
+## Findings that held in all four
+
+**1. Learning numbers per skill beats one-size defaults, everywhere.** AUC on held-out students:
+
+| | 2009 | 2015 | 2017 | STATICS |
+|---|---|---|---|---|
+| BKT, AEE defaults | 0.677 | 0.640 | 0.574 | 0.538 |
+| BKT, fitted per skill | 0.713 | 0.705 | 0.634 | 0.694 |
+| PFA (logistic model) | 0.715 | 0.704 | 0.629 | 0.690 |
+
+Fitting gains 0.04–0.16 AUC. PFA, a different model family, ties fitted BKT (within 0.005 everywhere), so
+AEE keeps BKT, which is easier to explain to students. On the college data the defaults are barely better
+than chance (0.54), because guessing is far more common there (median 0.46).
+
+**2. Students slip more than the default assumes.** The median fitted slip was 0.21, 0.14, 0.26 and 0.11,
+versus the default 0.10.
+
+**3. Ideas build on each other.** For each skill, the training data picks the earlier skill whose mastery
+best predicts first-try success on it. On held-out students:
+
+| | 2009 | 2015 | 2017 | STATICS |
+|---|---|---|---|---|
+| First try right, prerequisite mastered | 67.8% | 72.7% | 51.9% | 77.5% |
+| First try right, prerequisite tried but not mastered | 56.4% | 50.8% | 36.8% | 70.1% |
+| AUC from general ability alone | 0.677 | 0.670 | 0.680 | 0.570 |
+| AUC adding "prerequisite mastered" | 0.683 | 0.684 | 0.683 | 0.572 |
+
+That's a 7–22 point gap, and the prerequisite adds information beyond general ability in all four
+(small but consistent). **Change:** when a student is stuck, AEE points to the earlier idea they're
+shakiest on ("Step back first?"). Notes are now split into key ideas in foundation-first order, and AP
+units use course order.
+
+**4. The second question on an idea gives the biggest improvement.** Error rate on the 1st vs 2nd
+question, among runs of 8 or more:
+
+| | 2009 | 2015 | 2017 | STATICS |
+|---|---|---|---|---|
+| 1st question | 48.2% | 55.5% | 77.7% | 24.1% |
+| 2nd question | 39.0% | 50.0% | 70.0% | 21.6% |
+
+**Change:** after a miss, AEE offers "Try a similar one now" when it has an unseen saved question, so
+there's no AI cost.
+
+## Mixed
+
+**Stuck.** The chance of eventually mastering after more misses falls in the ASSISTments sets (2015: 82% →
+70% from 1 to 10 misses; 2009: 58% → 43%), but stays flat in 2017 and STATICS. What rises everywhere is
+the cost: the median extra questions needed grows from 4 to 7 (2009), 4 to 6 (2015) and 7 to 11 (2017).
+The 3-miss card stays, framed as "more questions alone often won't do it."
+
+## Did not hold, so no feature
+
+**Quitting after wrong streaks.** We tested whether students abandon a skill more often right after two
+wrong answers. In these datasets they don't. Quitting was as likely or more likely after a right answer,
+probably because of how the assignments were set up. AEE does not add an "encouragement after a wrong
+streak" feature based on this data.
+
+## Also new: the open learner model
+
+Every mastery bar now links to "Why it says X%": each answer, how much it moved the estimate, and why in
+plain words (a strong-evidence right answer, a slip on something already solid, and so on). There's also
+a "How you learn" page: speed versus accuracy, how many questions ideas take the student to click
+compared with the 2–4 typical in these datasets, slips, mistakes fixed, and strongest areas. Open learner
+models (Bull & Kay) are well studied in research but rare in consumer tutoring apps.
