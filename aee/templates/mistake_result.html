@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "macros_q.html" import graded %}
+{% block title %}Retry · AI Equity Engine{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('review.mistakes') }}">Mistakes to fix</a> / {{ q.topic }}</p>
+<div class="sheet">
+  {{ graded(q, choice) }}
+  {% if q.correct %}<p class="small">Fixed. That one's off your list.</p>{% else %}<p class="small">Still tricky. It stays on your list, so try it again tomorrow.</p>{% endif %}
+  <div class="actions"><a class="button" href="{{ url_for('review.mistakes') }}" autofocus>{{ "Next mistake (" ~ left ~ " left)" if left else "All fixed, back to the list" }}</a></div>
+</div>
+{% endblock %}

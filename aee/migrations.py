@@ -12,6 +12,7 @@ ADD_COLUMNS = [
     ("v3_tutor_sessions", "shared_from", "INTEGER"),
     ("v3_generated_questions", "why_wrong", "JSON"),
     ("v3_generated_questions", "verified", "BOOLEAN DEFAULT FALSE"),
+    ("v3_mastery", "stuck_reset_at", "TIMESTAMP WITH TIME ZONE"),
     ("v3_attempts", "choice", "VARCHAR(8)"),
     ("v3_attempts", "seconds", "INTEGER"),
     ("v3_attempts", "hints", "INTEGER"),

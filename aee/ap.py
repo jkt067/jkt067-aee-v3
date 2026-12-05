@@ -19,7 +19,7 @@ from pathlib import Path
 from flask import Blueprint, abort, render_template, request
 from flask_login import current_user, login_required
 
-from . import bkt, questions
+from . import bkt, coach, questions
 from .governance import review
 from .ai import CAREFUL, AIUnavailable, ask_json
 from .mastery import get_p_known, record_attempt, recently_seen_items, seconds_since
@@ -66,19 +66,28 @@ def skills_for(subject_id: str) -> list[tuple[str, str]]:
             for d in subjects()[subject_id]["skill_domains"]]
 
 
-def pick_skill(user_id: str, subject_id: str, prefer: str | None = None) -> tuple[str, str]:
+def pick_skill(user_id: str, subject_id: str, prefer: str | None = None,
+               avoid: frozenset = frozenset()) -> tuple[str, str]:
     """The weakest skill that isn't mastered yet (or the weakest overall if all are)."""
+    if prefer in avoid:
+        prefer = None
     for sid, name in skills_for(subject_id):
         if sid == prefer:
             return sid, name
     scored = [(get_p_known(user_id, sid), random.random(), sid, name) for sid, name in skills_for(subject_id)]
     open_skills = [s for s in scored if not bkt.is_mastered(s[0])] or scored
-    _, _, sid, name = min(open_skills)
+    # Teaching studies: gains on one unit flatten after ~4 questions, and after 3 misses more drilling
+    # works only about half the time. So rotate away from a unit after a burst, and away from units the student is stuck on.
+    last, run = coach.same_skill_streak(user_id, "ap", f"{subject_id}.")
+    rested = [s for s in open_skills if not (s[2] == last and run >= coach.BURST)
+              and s[2] not in avoid and not coach.is_stuck(user_id, s[2])]
+    _, _, sid, name = min(rested or open_skills)
     return sid, name
 
 
-def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None) -> dict:
-    skill_id, skill_name = pick_skill(user_id, subject_id, prefer_skill)
+def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None,
+                  avoid: frozenset = frozenset()) -> dict:
+    skill_id, skill_name = pick_skill(user_id, subject_id, prefer_skill, avoid)
     recent = set(recently_seen_items(user_id, "ap"))
 
     last = recently_seen_items(user_id, "ap", limit=1)
@@ -179,7 +188,7 @@ def practice(subject_id):
     if subject_id not in subjects():
         abort(404)
     try:
-        q = next_question(current_user.id, subject_id, request.args.get("skill"))
+        q = next_question(current_user.id, subject_id, request.args.get("skill"), coach.snoozed())
     except AIUnavailable:
         return render_template("message.html", title="Couldn't load a question",
                                text="The question writer is having trouble right now. Please try again in a minute."), 503
@@ -201,6 +210,10 @@ def answer(subject_id):
     correct = choice == q["correct_answer"]
     row = record_attempt(current_user.id, "ap", q["skill_id"], item_id, correct, choice=choice,
                          seconds=seconds_since(request.form.get("shown_at")))
+    stuck = not correct and coach.is_stuck(current_user.id, q["skill_id"])
     return render_template("ap/result.html", subject=subjects()[subject_id], q=q, choice=choice,
                            correct=correct, before=before, after=row.p_known,
-                           mastered=bkt.is_mastered(row.p_known))
+                           mastered=bkt.is_mastered(row.p_known),
+                           stuck=stuck, skill_id=q["skill_id"],
+                           skill_name=dict(skills_for(subject_id)).get(q["skill_id"], ""),
+                           missed=coach.missed_questions(current_user.id, q["skill_id"]) if stuck else [])

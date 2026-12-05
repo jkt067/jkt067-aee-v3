@@ -73,3 +73,62 @@ literature, so these numbers are in the normal range.
 - Add forgetting (BKT with forgets) and test whether AEE's spaced review helps.
 - Compare against a deep model (DKT or SAKT) as the strong baseline papers use.
 - Require "mastered" to hold across two separate days, and test whether that predicts retention better.
+
+---
+
+# Teaching studies (Dec 5, 2026)
+
+Script: `teaching_studies.py`. Results: `teaching_results.json`. Same ASSISTments data, split into 39,309
+"practice runs" (one student practicing one skill). "Mastered" here means 3 right in a row, which is
+ASSISTments' own completion rule.
+
+## 1. When is a student stuck?
+
+| Misses so far, not yet mastered | Runs | Eventually mastered | More questions needed by those who do (median) |
+|---|---|---|---|
+| 0 (start) | 39,309 | 53% | |
+| 1 | 21,711 | 58% | 4 |
+| 2 | 12,457 | 54% | 4 |
+| **3** | 8,045 | **50%** | **5** |
+| 4 | 5,699 | 48% | 6 |
+| 5 | 4,171 | 46% | 6 |
+| 10 | 1,301 | 43% | n/a |
+
+After 3 misses, more practice alone works only about half the time, and the odds keep falling while the
+cost keeps rising. **Change:** after 3 misses on an idea without getting solid, AEE stops drilling it. It
+shows worked solutions to the questions the student missed, then offers the tutor, explaining it back, or
+moving on and coming back later (`aee/coach.py`). This matches the "wheel-spinning" findings of Beck &
+Gong (2013).
+
+## 2. What should "mastered" mean?
+
+| Rule (test students) | Runs reaching it | Median questions to get there | Right on the next answers |
+|---|---|---|---|
+| 2 right in a row | 69% | 2 | 75.9% |
+| 3 right in a row | 54% | 4 | 75.7% |
+| 4 right in a row | 36% | 5 | 79.7% |
+| AEE defaults, p ≥ 0.95 | 55% | 4 | 75.8% |
+| Fitted per skill, p ≥ 0.95 | 67% | 2 | 77.0% |
+
+No rule gets much past 80%, because students slip on things they know. Fitted per-skill BKT is the most
+efficient: it gets there in a median of 2 questions with better accuracy than 3-in-a-row. **Change:** the
+test page now says what "solid" honestly means (expect about 4 in 5 right), and per-skill fitting (see
+above) kicks in as data arrives.
+
+## 3. How long should practice on one idea be?
+
+Error rate by question number, among the 13,967 runs with 8 or more questions (the same students at every
+point):
+
+| Question | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Error rate | 48% | 39% | 37% | 35% | 37% | 36% | 33% | 31% |
+
+The biggest drop comes in the first 2–4 questions; after that the curve is nearly flat. **Change:** AP
+practice rotates to another unit after 4 questions in a row on one unit and comes back later, instead of
+grinding. Daily review and test sessions already ask one question per idea and cycle through ideas.
+
+## Limits
+
+ASSISTments skill builders stop students once they hit 3 in a row and cap problems per day, so these runs
+are shaped by that design. No timestamps are in this split, so forgetting and spacing can't be tested here.

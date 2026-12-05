@@ -49,7 +49,7 @@ def test_unverified_saved_questions_are_skipped(app, client, monkeypatch):
     from aee import ap
     from aee.models import GeneratedQuestion, db
     user = sign_in(app, client)
-    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None: ("ap_biology.feedback_loops", "Feedback loops"))
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_biology.feedback_loops", "Feedback loops"))
     db.session.add(GeneratedQuestion(subject="ap_biology", skill_id="ap_biology.feedback_loops", prompt="Old unchecked question here",
                                      choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="B", verified=False))
     db.session.commit()
@@ -61,7 +61,7 @@ def test_unverified_saved_questions_are_skipped(app, client, monkeypatch):
 def test_wrong_pick_shows_why(app, client, monkeypatch):
     from aee import ap
     sign_in(app, client)
-    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None: ("ap_biology.feedback_loops", "Feedback loops"))
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_biology.feedback_loops", "Feedback loops"))
     monkeypatch.setattr(questions, "ask_json", fake("A"))
     page = client.get("/ap/ap_biology").get_data(as_text=True)
     item = page.split('name="item_id" value="')[1].split('"')[0]
@@ -117,7 +117,7 @@ def test_ap_falls_back_to_checked_question_when_writer_fails(app, client, monkey
     from aee.mastery import record_attempt
     from aee.models import GeneratedQuestion, db
     user = sign_in(app, client)
-    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None: ("ap_biology.feedback_loops", "Feedback loops"))
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_biology.feedback_loops", "Feedback loops"))
     old = GeneratedQuestion(subject="ap_biology", skill_id="ap_biology.other", prompt="A checked question from another unit",
                             choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="A", verified=True)
     db.session.add(old)

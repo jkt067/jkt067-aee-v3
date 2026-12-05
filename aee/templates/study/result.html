@@ -8,6 +8,7 @@
 <div class="sheet">
   {{ graded(q, choice) }}
   <div class="change"><span>{{ skill_name }}: {{ (before * 100) | round | int }}% to</span><div>{{ meter(after) }}</div></div>
-  <div class="actions"><a class="button" href="{{ url_for('study.question') }}" autofocus>{{ "Next question" if r.i < r.queue|length else "Finish" }}</a></div>
+  {% if not stuck %}<div class="actions"><a class="button" href="{{ url_for('study.question') }}" autofocus>{{ "Next question" if r.i < r.queue|length else "Finish" }}</a></div>{% endif %}
 </div>
+{% if stuck %}{% set next_url = url_for('study.question') %}{% include "_stuck.html" %}{% endif %}
 {% endblock %}

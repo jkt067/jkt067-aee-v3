@@ -1,0 +1,33 @@
+{# Shown after a wrong answer once a student has missed 3 on one idea without getting solid (coach.py). #}
+{% set notes_skill = skill_id.startswith('tutor.') %}
+{% set next_url = next_url if next_url is defined else url_for('ap.practice', subject_id=subject.id) %}
+<section class="stuck" aria-labelledby="stuck-title">
+  <h2 id="stuck-title">{{ skill_name or "This idea" }} isn't clicking yet</h2>
+  <p>That's 3 misses on this one. From here, just answering more questions only works about half the time, so let's look at it a different way. Read through the worked solutions below first.</p>
+  {% if missed %}
+  <div class="worked">
+    {% for m in missed %}
+    <details {% if loop.first %}open{% endif %}>
+      <summary>{{ m.prompt[:110] }}{{ "…" if m.prompt|length > 110 }}</summary>
+      {% if m.prompt|length > 110 %}<p class="prompt small">{{ m.prompt }}</p>{% endif %}
+      {% for c in m.choices %}<div class="choice small {% if c[0] == m.correct_answer %}right{% elif c[0] == m.picked %}wrong{% endif %}"><span>{{ c }}</span></div>{% endfor %}
+      {% if m.picked and m.why_wrong and m.why_wrong.get(m.picked) %}<p class="small"><strong>Why not {{ m.picked }}:</strong> {{ m.why_wrong[m.picked] }}</p>{% endif %}
+      {% if m.explanation %}<p class="small"><strong>How to get {{ m.correct_answer }}:</strong> {{ m.explanation }}</p>{% endif %}
+    </details>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <p class="small muted">Then pick what to do next:</p>
+  <div class="stuck-actions">
+    {% if notes_skill %}
+    <form method="post" action="{{ url_for('review.switch') }}"><input type="hidden" name="skill_id" value="{{ skill_id }}"><input type="hidden" name="action" value="tutor"><input type="hidden" name="next" value="{{ next_url }}">
+      <button class="button" type="submit">Walk through it with the tutor</button></form>
+    <form method="post" action="{{ url_for('review.switch') }}"><input type="hidden" name="skill_id" value="{{ skill_id }}"><input type="hidden" name="action" value="explain"><input type="hidden" name="next" value="{{ next_url }}">
+      <button class="button ghost" type="submit">Explain it in my own words</button></form>
+    {% endif %}
+    <form method="post" action="{{ url_for('review.switch') }}"><input type="hidden" name="skill_id" value="{{ skill_id }}"><input type="hidden" name="action" value="move"><input type="hidden" name="next" value="{{ next_url }}">
+      <button class="button {{ 'ghost' if notes_skill else '' }}" type="submit">{{ "Move on and come back later" if notes_skill else "Practice another unit, come back later" }}</button></form>
+    <form method="post" action="{{ url_for('review.switch') }}"><input type="hidden" name="skill_id" value="{{ skill_id }}"><input type="hidden" name="action" value="keep"><input type="hidden" name="next" value="{{ next_url }}">
+      <button class="linkish" type="submit">I've read the solutions, keep going</button></form>
+  </div>
+</section>

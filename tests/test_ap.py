@@ -59,7 +59,7 @@ def test_unknown_subject_is_404(app, client):
 
 def test_ai_subject_uses_saved_question_without_calling_ai(app, client, monkeypatch):
     user = sign_in(app, client)
-    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None: ("ap_biology.feedback_loops", "Feedback loops"))
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_biology.feedback_loops", "Feedback loops"))
     db.session.add(GeneratedQuestion(subject="ap_biology", skill_id="ap_biology.feedback_loops",
                                      prompt="Which describes negative feedback in body temperature?",
                                      choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="B",

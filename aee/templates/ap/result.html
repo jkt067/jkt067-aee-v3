@@ -14,6 +14,7 @@
   {% if q.explanation %}<p class="why">{{ q.explanation }}</p>{% endif %}
   <div class="change"><span>Estimate went from {{ (before * 100) | round | int }}% to</span><div>{{ meter(after) }}</div></div>
   {% if mastered %}<p class="small muted" style="margin-top:8px">This unit looks solid, so the next questions will move on to others.</p>{% endif %}
-  <div class="actions"><a class="button" href="{{ url_for('ap.practice', subject_id=subject.id) }}">Next question</a></div>
+  {% if not stuck %}<div class="actions"><a class="button" href="{{ url_for('ap.practice', subject_id=subject.id) }}">Next question</a></div>{% endif %}
 </div>
+{% if stuck %}{% include "_stuck.html" %}{% endif %}
 {% endblock %}

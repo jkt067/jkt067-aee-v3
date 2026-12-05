@@ -9,7 +9,7 @@ from datetime import date, timedelta
 from flask import Blueprint, abort, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_required
 
-from . import ap, bkt, practice
+from . import ap, bkt, coach, practice
 from .ai import AIUnavailable
 from .mastery import get_p_known, record_attempt, seconds_since
 from .models import Mastery, Test, TutorSession, db
@@ -182,5 +182,8 @@ def answer():
     r["item"] = None
     session["review"] = r
     label = practice.skill_label(skill_id)
+    stuck = not g["correct"] and coach.is_stuck(current_user.id, skill_id)
     return render_template("study/result.html", r=r, q=g, choice=choice, before=before, after=row.p_known,
-                           skill_name=label[0] if label else "", where=label[1] if label else "")
+                           skill_name=label[0] if label else "", where=label[1] if label else "",
+                           stuck=stuck, skill_id=skill_id,
+                           missed=coach.missed_questions(current_user.id, skill_id) if stuck else [])

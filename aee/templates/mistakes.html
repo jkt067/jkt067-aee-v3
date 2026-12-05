@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Mistakes to fix · AI Equity Engine{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('review.index') }}">Review</a> / Mistakes to fix</p>
+<h1>Mistakes to fix</h1>
+<p class="muted">Every question you've missed and haven't gotten right since. Retry one and it clears when you get it right. Waiting until the next day to retry works better than retrying right away.</p>
+{% for m in items %}
+<article class="mistake">
+  <p class="small muted">{{ m.topic }} · {{ m.where }}{% if m.fresh %} · <strong>missed today, best retried tomorrow</strong>{% endif %}</p>
+  <p class="prompt">{{ m.prompt }}</p>
+  <details><summary>See the answer</summary>
+    {% for c in m.choices %}<div class="choice small {% if c[0] == m.correct_answer %}right{% elif c[0] == m.picked %}wrong{% endif %}"><span>{{ c }}</span></div>{% endfor %}
+    {% if m.picked and m.why_wrong and m.why_wrong.get(m.picked) %}<p class="small"><strong>Why not {{ m.picked }}:</strong> {{ m.why_wrong[m.picked] }}</p>{% endif %}
+    {% if m.explanation %}<p class="small"><strong>Why {{ m.correct_answer }}:</strong> {{ m.explanation }}</p>{% endif %}
+  </details>
+  <div class="actions">
+    <a class="button small" href="{{ url_for('review.retry', item_id=m.item_id) }}">Retry</a>
+    {% if m.skill_id.startswith('tutor.') %}<a class="small" href="{{ url_for('tutor.chat', session_id=m.skill_id.split('.')[1], ask=m.item_id) }}#latest">Ask the tutor about this</a>{% endif %}
+  </div>
+</article>
+{% else %}
+<section class="panel"><p class="empty">Nothing to fix right now. Questions you miss anywhere in AEE land here so you can come back to them.</p>
+<a class="button" href="{{ url_for('main.dashboard') }}">Back home</a></section>
+{% endfor %}
+{% endblock %}

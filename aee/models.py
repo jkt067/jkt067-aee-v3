@@ -70,6 +70,7 @@ class Mastery(db.Model):
     skill_id = db.Column(db.String(128), primary_key=True)
     p_known = db.Column(db.Float, nullable=False)
     attempts = db.Column(db.Integer, nullable=False, default=0)
+    stuck_reset_at = db.Column(db.DateTime(timezone=True))  # last time they switched approach (coach.py)
     updated_at = db.Column(db.DateTime(timezone=True), default=_now, onupdate=_now)
 
 

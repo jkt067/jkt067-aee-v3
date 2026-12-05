@@ -200,8 +200,19 @@ def chat(session_id):
     names = {c["key"]: c["name"] for c in s.concepts}
     if focus in names:
         prefill = f"Can we review {names[focus]}? Ask me a question about it."
+    ask = request.args.get("ask")
+    if ask:
+        from . import ap
+        q = ap.lookup(ask)
+        if q and q.get("skill_id", "").startswith(f"tutor.{s.id}."):
+            prefill = (f"I got this question wrong:\n{q['prompt']}\nCan you help me understand why the answer "
+                       f"is {q['correct_answer']}? Don't just tell me, walk me through it.")
+    stuck_on = request.args.get("stuck")
+    if stuck_on in names:
+        prefill = (f"I keep getting {names[stuck_on]} wrong. Can you show me one worked example step by step, "
+                   f"then give me a similar one to try?")
     return render_template("tutor/chat.html", s=s, progress=progress, threshold=bkt.MASTERY_THRESHOLD,
-                           prefill=prefill)
+                           prefill=prefill, quick=[(k, v[0]) for k, v in QUICK.items()])
 
 
 @bp.route("/<int:session_id>/message", methods=["POST"])
@@ -209,6 +220,9 @@ def chat(session_id):
 def message(session_id):
     s = own_session(session_id)
     text = (request.form.get("message") or "").strip()[:MAX_MESSAGE_CHARS]
+    quick = QUICK.get(request.form.get("quick", ""))
+    if quick:
+        text = quick[1]
     if not text:
         return redirect(url_for("tutor.chat", session_id=s.id))
 
@@ -278,6 +292,16 @@ def explain(session_id, key):
         after = record_attempt(current_user.id, "explain", sid, f"explain{s.id}", verdict == "solid").p_known
     return render_template("tutor/explain_result.html", s=s, c=concept, text=text, verdict=verdict,
                            result=result, before=before, after=after)
+
+
+# One-tap requests in the chat. Each is an ordinary tutor message (same cost as typing it).
+QUICK = {
+    "hint": ("Give me a hint", "Can you give me a hint for this, without giving away the answer?"),
+    "example": ("Show an example", "Can you show me one worked example of this first, step by step, then let me try a similar one?"),
+    "simpler": ("Explain it simpler", "I don't get it yet. Can you explain that more simply, with an everyday example?"),
+    "harder": ("Quiz me harder", "I think I've got this. Ask me a harder question about it."),
+    "recap": ("Recap so far", "Can you recap the key points we've covered so far in a few short lines I can keep?"),
+}
 
 
 @bp.route("/<int:session_id>/continue", methods=["POST"])

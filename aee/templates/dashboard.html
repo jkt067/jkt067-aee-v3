@@ -47,7 +47,7 @@
     <a class="button small ghost" href="{{ s.url }}">Practice</a>
   </div>
   {% endfor %}
-  <p class="small" style="margin:14px 0 0"><a href="{{ url_for('review.index') }}">See all weak spots</a></p>
+  <p class="small" style="margin:14px 0 0"><a href="{{ url_for('review.index') }}">See all weak spots</a>{% if mistakes %} · <a href="{{ url_for('review.mistakes') }}">{{ mistakes }} mistake{{ "s" if mistakes != 1 }} to fix</a>{% endif %}</p>
 </section>
 {% endif %}
 

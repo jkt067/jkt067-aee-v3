@@ -20,7 +20,7 @@
 </section>
 <section class="panel">
   <h2>Every idea on this test</h2>
-  <p class="small muted">Weakest first. "Solid" means the app is 95% sure you've got it.</p>
+  <p class="small muted">Weakest first. "Solid" means you've shown you know it. Even then, expect to get about 4 in 5 right: everyone slips sometimes.</p>
   {% for i in ideas %}
   <div class="spot"><div>{{ i.name }}<span class="where">{{ i.where }} · {{ i.status }}</span></div><div class="hl-wrap">{{ meter(i.p) }}</div><span></span></div>
   {% endfor %}

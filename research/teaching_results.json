@@ -1,0 +1,173 @@
+{
+  "practice runs": 39309,
+  "stuck": [
+    {
+      "misses so far": 0,
+      "runs": 39309,
+      "eventually mastered": 0.532,
+      "more questions needed by those who do (median)": null
+    },
+    {
+      "misses so far": 1,
+      "runs": 21711,
+      "eventually mastered": 0.584,
+      "more questions needed by those who do (median)": 4
+    },
+    {
+      "misses so far": 2,
+      "runs": 12457,
+      "eventually mastered": 0.543,
+      "more questions needed by those who do (median)": 4.0
+    },
+    {
+      "misses so far": 3,
+      "runs": 8045,
+      "eventually mastered": 0.501,
+      "more questions needed by those who do (median)": 5
+    },
+    {
+      "misses so far": 4,
+      "runs": 5699,
+      "eventually mastered": 0.477,
+      "more questions needed by those who do (median)": 6
+    },
+    {
+      "misses so far": 5,
+      "runs": 4171,
+      "eventually mastered": 0.462,
+      "more questions needed by those who do (median)": 6
+    },
+    {
+      "misses so far": 6,
+      "runs": 3149,
+      "eventually mastered": 0.458,
+      "more questions needed by those who do (median)": 6
+    },
+    {
+      "misses so far": 7,
+      "runs": 2466,
+      "eventually mastered": 0.454,
+      "more questions needed by those who do (median)": 7
+    },
+    {
+      "misses so far": 8,
+      "runs": 1920,
+      "eventually mastered": 0.463,
+      "more questions needed by those who do (median)": 7.0
+    },
+    {
+      "misses so far": 9,
+      "runs": 1568,
+      "eventually mastered": 0.445,
+      "more questions needed by those who do (median)": 7
+    },
+    {
+      "misses so far": 10,
+      "runs": 1301,
+      "eventually mastered": 0.43,
+      "more questions needed by those who do (median)": 7.0
+    }
+  ],
+  "mastery rules (test students)": [
+    {
+      "rule": "2 right in a row",
+      "runs declared mastered": 0.694,
+      "median questions to get there": 2.0,
+      "next answers checked": 17616,
+      "right afterwards": 0.759
+    },
+    {
+      "rule": "3 right in a row",
+      "runs declared mastered": 0.543,
+      "median questions to get there": 4,
+      "next answers checked": 13065,
+      "right afterwards": 0.757
+    },
+    {
+      "rule": "4 right in a row",
+      "runs declared mastered": 0.362,
+      "median questions to get there": 5,
+      "next answers checked": 9134,
+      "right afterwards": 0.797
+    },
+    {
+      "rule": "AEE defaults, p >= 0.95",
+      "runs declared mastered": 0.548,
+      "median questions to get there": 4,
+      "next answers checked": 13331,
+      "right afterwards": 0.758
+    },
+    {
+      "rule": "Fitted per skill, p >= 0.95",
+      "runs declared mastered": 0.665,
+      "median questions to get there": 2.0,
+      "next answers checked": 15636,
+      "right afterwards": 0.77
+    }
+  ],
+  "curve": {
+    "runs with 8+ questions": 13967,
+    "curve": [
+      {
+        "question": 1,
+        "runs": 13967,
+        "error rate": 0.482
+      },
+      {
+        "question": 2,
+        "runs": 13967,
+        "error rate": 0.39
+      },
+      {
+        "question": 3,
+        "runs": 13967,
+        "error rate": 0.374
+      },
+      {
+        "question": 4,
+        "runs": 13967,
+        "error rate": 0.354
+      },
+      {
+        "question": 5,
+        "runs": 13967,
+        "error rate": 0.369
+      },
+      {
+        "question": 6,
+        "runs": 13967,
+        "error rate": 0.355
+      },
+      {
+        "question": 7,
+        "runs": 13967,
+        "error rate": 0.334
+      },
+      {
+        "question": 8,
+        "runs": 13967,
+        "error rate": 0.312
+      },
+      {
+        "question": 9,
+        "runs": 12359,
+        "error rate": 0.32
+      },
+      {
+        "question": 10,
+        "runs": 11096,
+        "error rate": 0.323
+      },
+      {
+        "question": 11,
+        "runs": 9567,
+        "error rate": 0.328
+      },
+      {
+        "question": 12,
+        "runs": 8511,
+        "error rate": 0.339
+      }
+    ]
+  }
+}
