@@ -63,6 +63,10 @@ def try_question(token):
         spare = [g for g in GeneratedQuestion.query.filter_by(subject=f"tutor:{s.id}", verified=True).all()
                  if f"gen{g.id}" not in used]
         if not spare:
+            if state["i"] > 0:  # they've answered some: finish with their score instead of an error
+                state["done_early"] = True
+                session[f"share_{token}"] = state
+                return redirect(url_for("share.landing", token=token))
             return render_template("message.html", title="Questions are loading slowly",
                                    text="Please try again in a minute."), 503
         q = spare[0]

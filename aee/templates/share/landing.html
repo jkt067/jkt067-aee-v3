@@ -5,7 +5,7 @@
   <p class="muted">A classmate shared their notes</p>
   <h1>{{ s.title }}</h1>
   <ul class="ideas">{% for c in s.concepts %}<li>{{ c.name }}</li>{% endfor %}</ul>
-  {% if state and state.i >= [n, s.concepts|length]|min %}
+  {% if state and (state.i >= [n, s.concepts|length]|min or state.done_early) %}
     <p class="score">You got {{ state.right }} of {{ state.i }}.</p>
     <p>Save these notes to keep practicing. AEE remembers which ideas you missed and brings them back before your test.</p>
     <a class="button big" href="{{ url_for('share.save', token=token) }}">Save and keep studying</a>

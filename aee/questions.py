@@ -111,9 +111,12 @@ def solve_check(q: dict) -> bool:
 def write(system: str, request: str, where: str, tries: int = 3, max_tokens: int = 900, model: str = FAST) -> dict:
     """Write a question, check it independently, and retry if the check fails."""
     last = None
-    for _ in range(tries):
+    for attempt in range(tries):
+        # If the fast writer keeps failing the checks (it slips on multi-step math), the last
+        # try uses the careful model instead of giving up.
+        writer = CAREFUL if attempt == tries - 1 and tries > 1 else model
         try:
-            q = clean(ask_json(f"{system}\n\n{STYLE_RULES}\n\n{FORMAT}", request, model=model,
+            q = clean(ask_json(f"{system}\n\n{STYLE_RULES}\n\n{FORMAT}", request, model=writer,
                                max_tokens=max_tokens))
         except AIUnavailable as exc:
             last = exc
