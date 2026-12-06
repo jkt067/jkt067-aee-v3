@@ -10,6 +10,8 @@ Questions without `check` are conceptual; they are listed so they can be read by
 Run: python3 research/bank/build.py   (exits 1 and writes nothing if any check fails)
 """
 import importlib
+import subprocess
+import tempfile
 import random
 import json
 import re
@@ -20,7 +22,8 @@ import sympy as sp
 
 HERE = Path(__file__).parent
 OUT = HERE.parents[1] / "aee" / "data" / "ap_problems.json"
-SOURCES = ["calc_ab", "calc_bc", "phys_mech", "phys_em", "chem"]
+SOURCES = ["calc_ab", "calc_bc", "phys_mech", "phys_em", "chem", "stats", "physics1", "macro", "micro", "biology",
+           "apes", "psych", "usgov", "ush", "world", "humgeo", "csa"]
 LETTERS = "ABCD"
 x, y, t, k, n = sp.symbols("x y t k n")
 NS = {"x": x, "y": y, "t": t, "k": k, "n": n, "idiff": sp.idiff, "Max": sp.Max, "pi": sp.pi, "e": sp.E, "sqrt": sp.sqrt, "ln": sp.log, "log": sp.log,
@@ -28,7 +31,8 @@ NS = {"x": x, "y": y, "t": t, "k": k, "n": n, "idiff": sp.idiff, "Max": sp.Max, 
       "exp": sp.exp, "atan": sp.atan, "asin": sp.asin, "acos": sp.acos, "oo": sp.oo,
       "Integral": sp.Integral, "integrate": sp.integrate, "diff": sp.diff, "limit": sp.limit,
       "Sum": sp.Sum, "summation": sp.summation, "Rational": sp.Rational, "S": sp.S, "Abs": sp.Abs,
-      "nsolve": sp.nsolve, "solve": sp.solve, "series": sp.series, "factorial": sp.factorial}
+      "nsolve": sp.nsolve, "erf": sp.erf, "ceiling": sp.ceiling, "binomial": sp.binomial, "Float": sp.Float,
+      "normcdf": lambda z: (1 + sp.erf(sp.sympify(z) / sp.sqrt(2))) / 2, "solve": sp.solve, "series": sp.series, "factorial": sp.factorial}
 
 SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻ˣ", "0123456789-x")
 
@@ -40,6 +44,8 @@ def to_sympy(text: str):
     s = re.sub(r"\s*\+\s*C\s*$", "", s)
     s = re.sub(r"\s*%$", "", s)
     s = re.sub(r"^\+(?=\d)", "", s)
+    s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)  # 1,000 -> 1000
+    s = re.sub(r"^(-|−)?\$", r"\1", s).replace(",", "") if re.match(r"^(-|−)?\$", s) else s
     s = re.sub(r"\s*(m/s²|m/s\^2|m/s|kg·m/s|N·m|N|J|W|kg|m|s|rad/s²|rad/s|Hz|C|V|A|Ω|F|T|Wb|μF|μC|mA|kJ/mol|kJ|J/mol·K|J/K|mol/L|M|g/mol|g|mol|L|atm|K|°C|nm|eV|cm/s|cm³/s|cm²|cm|units|square units|ft/s|ft)\s*$", "", s)
     s = re.sub(r"(?<=[\d)⁰¹²³⁴⁵⁶⁷⁸⁹])\s+[a-zA-Zμ°Ω][a-zA-Zμ°Ω/·²³⁻¹\^]{0,9}$", "", s)  # any other unit, e.g. m/min
     s = s.replace("−", "-").replace("·", "*").replace("×", "*").replace("π", "pi").replace("√", "sqrt")
@@ -69,19 +75,36 @@ def same(a, b) -> bool:
         return False
 
 
+def run_java(body: str, extra: str = "") -> str | None:
+    src = "import java.util.*;\npublic class Main {\n" + extra + "\npublic static void main(String[] args) {\n" + body + "\n}\n}\n"
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "Main.java").write_text(src)
+        c = subprocess.run(["javac", "Main.java"], cwd=d, capture_output=True, text=True)
+        if c.returncode:
+            print(c.stderr[:400])
+            return None
+        r = subprocess.run(["java", "-cp", d, "Main"], cwd=d, capture_output=True, text=True, timeout=20)
+        return r.stdout.strip() if r.returncode == 0 else None
+
+
 def main():
+    from notes import NOTES
     problems = json.loads(OUT.read_text()) if "--fresh" not in sys.argv else {}
-    keep = {s: [p for p in items if not p.get("id", "").startswith(("ab_", "bc_", "pm_", "pe_", "ch_"))]
+    keep = {s: [p for p in items if "AEE bank" not in p.get("provenance", "")]  # rebuilt below
             for s, items in problems.items()}
     units = {s: {p["unit_number"]: p["unit"] for p in items} for s, items in keep.items()}
     errors, conceptual, checked, ids = [], [], 0, set(p["id"] for items in keep.values() for p in items)
     added = {}
     for name in SOURCES:
+        if not (HERE / f"{name}.py").exists():
+            continue
         mod = importlib.import_module(name)
         subject = mod.SUBJECT
         units.setdefault(subject, {}).update(getattr(mod, "UNITS", {}))
         for i, q in enumerate(mod.QUESTIONS):
             qid = q["id"]
+            if qid in NOTES:
+                q = {**q, "why_wrong": {**q["why_wrong"], **NOTES[qid]}}
             where = f"{name}:{qid}"
             if qid in ids:
                 errors.append(f"{where}: duplicate id")
@@ -95,11 +118,25 @@ def main():
             wrong = [L for L in LETTERS if L != key]
             if sorted(q.get("why_wrong", {})) != wrong or not all(q["why_wrong"].values()):
                 errors.append(f"{where}: why_wrong must cover exactly {wrong}")
+            short = [L for L, note in q.get("why_wrong", {}).items() if len(note.split()) < 3]
+            if short:  # a note like "No." teaches a student nothing about why their pick was wrong
+                errors.append(f"{where}: why_wrong too short for {short}")
             if not q.get("explanation") or q.get("difficulty") not in ("easy", "medium", "hard"):
                 errors.append(f"{where}: explanation/difficulty missing")
             if q["unit"] not in units[subject]:
                 errors.append(f"{where}: unit {q['unit']} has no name")
-            if q.get("check"):
+            if q.get("java"):
+                # CS questions: run the code; its printed output must be the keyed choice and no other choice.
+                out = run_java(q["java"], q.get("java_extra", ""))
+                keyed = ch[LETTERS.index(key)].strip()
+                if out is None:
+                    errors.append(f"{where}: Java did not compile/run")
+                elif out != keyed:
+                    errors.append(f"{where}: Java prints {out!r}, key {key} says {keyed!r}")
+                elif any(ch[LETTERS.index(L)].strip() == out for L in wrong):
+                    errors.append(f"{where}: a wrong choice equals the output")
+                checked += 1
+            elif q.get("check"):
                 try:
                     want = sp.sympify(q["check"], locals=NS)
                     want = want.doit() if hasattr(want, "doit") else want

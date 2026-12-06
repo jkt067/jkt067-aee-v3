@@ -32,7 +32,11 @@ from . import ap, bkt
 from .models import (AIUsage, Attempt, Feedback, GovernanceLog, Mastery, Test, User, db)
 
 DATA = Path(__file__).parent / "data" / "replay_students.json"
-SUBJECTS = ["ap_chemistry", "ap_calculus_ab", "ap_physics_c_mech", "ap_physics_c_em", "ap_calculus_bc"]
+# Every subject with a hand-written bank, so real student histories exercise all of them.
+SUBJECTS = ["ap_chemistry", "ap_calculus_ab", "ap_physics_c_mech", "ap_physics_c_em", "ap_calculus_bc", "ap_statistics",
+            "ap_physics_1", "ap_economics_macro", "ap_economics_micro", "ap_biology", "ap_environmental_science",
+            "ap_psychology", "ap_us_government", "ap_us_history", "ap_world_history", "ap_human_geography",
+            "ap_computer_science_a"]
 PAGES = ["/dashboard", "/review/", "/review/mistakes", "/review/me", "/cards"]
 
 

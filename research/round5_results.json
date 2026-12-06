@@ -1,0 +1,53 @@
+{
+ "training students": 16628,
+ "training answers": 1964115,
+ "test students": 6758,
+ "test answers": 679540,
+ "fitted on all (init, learn, guess, slip)": [
+  0.627,
+  0.02,
+  0.325,
+  0.173
+ ],
+ "AEE numbers (guess at least 0.25)": [
+  0.627,
+  0.02,
+  0.325,
+  0.173
+ ],
+ "test: old textbook": {
+  "answers": 679540,
+  "log loss": 0.6299,
+  "AUC": 0.6959,
+  "right when Solid": 0.7949,
+  "calibration": [
+   "said 0%-50%: n=258000, predicted 38.0%, right 44.1%",
+   "said 50%-70%: n=120298, predicted 60.3%, right 61.1%",
+   "said 70%-85%: n=80937, predicted 79.3%, right 74.0%",
+   "said 85%-100%: n=220289, predicted 89.4%, right 79.1%"
+  ]
+ },
+ "test: round 4 (2,468 students)": {
+  "answers": 679540,
+  "log loss": 0.587,
+  "AUC": 0.7269,
+  "right when Solid": 0.8187,
+  "calibration": [
+   "said 0%-50%: n=236911, predicted 37.8%, right 38.5%",
+   "said 50%-70%: n=146307, predicted 60.0%, right 62.3%",
+   "said 70%-85%: n=170549, predicted 78.8%, right 78.8%",
+   "said 85%-100%: n=125773, predicted 85.1%, right 83.2%"
+  ]
+ },
+ "test: round 5 (all students)": {
+  "answers": 679540,
+  "log loss": 0.5851,
+  "AUC": 0.7287,
+  "right when Solid": 0.8198,
+  "calibration": [
+   "said 0%-50%: n=244467, predicted 38.4%, right 39.1%",
+   "said 50%-70%: n=136486, predicted 62.0%, right 62.1%",
+   "said 70%-85%: n=298587, predicted 79.5%, right 80.8%"
+  ]
+ }
+}

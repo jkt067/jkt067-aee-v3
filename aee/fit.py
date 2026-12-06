@@ -1,7 +1,7 @@
 """Learning BKT's four numbers from AEE's own students.
 
-Out of the box every skill uses the same numbers (bkt.DEFAULT, fitted on 2,468
-real students from five public datasets in research/round4.py). On
+Out of the box every skill uses the same numbers (bkt.DEFAULT, fitted on 16,628
+real students from five public datasets in research/round5.py). On
 real student data (research/bkt_experiment.py, ASSISTments 2009) that made the
 "mastered" label overconfident, and fitting the numbers per skill improved
 prediction accuracy (AUC 0.68 -> 0.71) and made predictions honest.

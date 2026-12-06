@@ -59,14 +59,14 @@ def test_unknown_subject_is_404(app, client):
 
 def test_ai_subject_uses_saved_question_without_calling_ai(app, client, monkeypatch):
     user = sign_in(app, client)
-    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_biology.feedback_loops", "Feedback loops"))
-    db.session.add(GeneratedQuestion(subject="ap_biology", skill_id="ap_biology.feedback_loops",
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_physics_2.feedback_loops", "Feedback loops"))
+    db.session.add(GeneratedQuestion(subject="ap_physics_2", skill_id="ap_physics_2.feedback_loops",
                                      prompt="Which describes negative feedback in body temperature?",
                                      choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="B",
                                      verified=True))
     db.session.commit()
     monkeypatch.setattr(ap, "generate_question", lambda *a: pytest.fail("should reuse saved question"))
-    q = ap.next_question(user.id, "ap_biology")
+    q = ap.next_question(user.id, "ap_physics_2")
     assert q["item_id"].startswith("gen")
 
 
@@ -74,7 +74,7 @@ def test_ai_failure_shows_friendly_page(app, client, monkeypatch):
     sign_in(app, client)
     def boom(*a): raise AIUnavailable("down")
     monkeypatch.setattr(ap, "generate_question", boom)
-    r = client.get("/ap/ap_biology")
+    r = client.get("/ap/ap_physics_2")
     assert r.status_code == 503 and b"Please try again" in r.data
 
 

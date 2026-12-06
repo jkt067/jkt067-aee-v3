@@ -49,23 +49,23 @@ def test_unverified_saved_questions_are_skipped(app, client, monkeypatch):
     from aee import ap
     from aee.models import GeneratedQuestion, db
     user = sign_in(app, client)
-    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_biology.feedback_loops", "Feedback loops"))
-    db.session.add(GeneratedQuestion(subject="ap_biology", skill_id="ap_biology.feedback_loops", prompt="Old unchecked question here",
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_physics_2.feedback_loops", "Feedback loops"))
+    db.session.add(GeneratedQuestion(subject="ap_physics_2", skill_id="ap_physics_2.feedback_loops", prompt="Old unchecked question here",
                                      choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="B", verified=False))
     db.session.commit()
     monkeypatch.setattr(questions, "ask_json", fake("A"))
-    q = ap.next_question(user.id, "ap_biology")
+    q = ap.next_question(user.id, "ap_physics_2")
     assert q["prompt"] == GOOD["prompt"]
 
 
 def test_wrong_pick_shows_why(app, client, monkeypatch):
     from aee import ap
     sign_in(app, client)
-    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_biology.feedback_loops", "Feedback loops"))
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_physics_2.feedback_loops", "Feedback loops"))
     monkeypatch.setattr(questions, "ask_json", fake("A"))
-    page = client.get("/ap/ap_biology").get_data(as_text=True)
+    page = client.get("/ap/ap_physics_2").get_data(as_text=True)
     item = page.split('name="item_id" value="')[1].split('"')[0]
-    r = client.post("/ap/ap_biology/answer", data={"item_id": item, "choice": "B"}).get_data(as_text=True)
+    r = client.post("/ap/ap_physics_2/answer", data={"item_id": item, "choice": "B"}).get_data(as_text=True)
     assert "The answer is A" in r and "Why not B: That&#39;s the direction when Q &gt; K." in r
 
 
@@ -117,13 +117,13 @@ def test_ap_falls_back_to_checked_question_when_writer_fails(app, client, monkey
     from aee.mastery import record_attempt
     from aee.models import GeneratedQuestion, db
     user = sign_in(app, client)
-    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_biology.feedback_loops", "Feedback loops"))
-    old = GeneratedQuestion(subject="ap_biology", skill_id="ap_biology.other", prompt="A checked question from another unit",
+    monkeypatch.setattr(ap, "pick_skill", lambda u, s, p=None, a=frozenset(): ("ap_physics_2.feedback_loops", "Feedback loops"))
+    old = GeneratedQuestion(subject="ap_physics_2", skill_id="ap_physics_2.other", prompt="A checked question from another unit",
                             choices=["A) a", "B) b", "C) c", "D) d"], correct_answer="A", verified=True)
     db.session.add(old)
     db.session.commit()
     monkeypatch.setattr(questions, "ask_json", fake("C"))  # solver always disagrees
-    q = ap.next_question(user.id, "ap_biology")
+    q = ap.next_question(user.id, "ap_physics_2")
     assert q["item_id"] == f"gen{old.id}"
 
 

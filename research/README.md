@@ -349,3 +349,40 @@ its own questions. Fixed (stay on the unit, oldest-seen first) with a test that 
 the old code.
 After the fix, same 500 students live: 0 wrong-unit serves, 1,132 unit repeats (4%), AUC 0.747,
 87.5% right when Solid, 0 HTTP errors, 0 grading mismatches. Live and local now agree.
+
+## Round 5: every student in the datasets, and banks for 12 more subjects (Dec 2026)
+
+**Fit on all of it** (`round5.py`). Every training student in the five datasets (16,628
+students, 1,964,115 answers), checked on all 6,758 test students (679,540 answers):
+
+| on all test students | textbook | round 4 (2,468 students) | round 5 (all) |
+|---|---|---|---|
+| AUC | 0.696 | 0.727 | 0.729 |
+| log loss | 0.630 | 0.587 | 0.585 |
+| right after "Solid" | 79.5% | 81.9% | 82.0% |
+| said 70–85%, actually right | 74.0% (said 79%) | 78.8% (said 79%) | 80.8% (said 80%) |
+
+New defaults: init 0.627, learn 0.020, guess 0.325, slip 0.173. The gain over round 4 is
+small, which says 2,468 students was already enough to pin these four numbers down.
+
+**Banks for 12 AI-only subjects.** Statistics, Physics 1, Macro, Micro, Biology, Environmental
+Science, Psychology, US Government, US History, World History, Human Geography, Computer
+Science A: 434 new questions, 5–8 per unit. The checker now also runs every CS code-tracing
+question in Java (29) and rejects any wrong-answer note under 3 words; that rule caught 162
+one-word notes like "No.", and the US and World History sets were rewritten with real
+distractors from nearby periods. Total bank: 689 questions across 17 subjects, 274 verified
+by computation or execution.
+
+**Replay, 500 real students across all 17 subjects, AI off (no credits):**
+
+| | before | after |
+|---|---|---|
+| answers replayed | 8,137 | 25,904 |
+| "Couldn't load a question" (HTTP 503) | 11,699 | 0 |
+| grading mismatches | 0 | 0 |
+| prediction AUC | 0.741 | 0.749 |
+| right when AEE said Solid | 87.0% | 87.7% |
+| same question as last time on that unit | 339 | 2,078 (8%) |
+
+Repeats rose because far more answers now get served at all; the 12 new subjects have 5 per
+unit, so students who do many questions on one unit see older ones again (oldest first).
