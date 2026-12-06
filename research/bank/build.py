@@ -23,7 +23,9 @@ import sympy as sp
 HERE = Path(__file__).parent
 OUT = HERE.parents[1] / "aee" / "data" / "ap_problems.json"
 SOURCES = ["calc_ab", "calc_bc", "phys_mech", "phys_em", "chem", "stats", "physics1", "macro", "micro", "biology",
-           "apes", "psych", "usgov", "ush", "world", "humgeo", "csa"]
+           "apes", "psych", "usgov", "ush", "world", "humgeo", "csa",
+           "stats_more", "physics1_more", "econ_more", "micro_more", "biology_more", "apes_more", "history_more",
+           "world_more", "geo_gov_more", "usgov_more", "english_lang", "english_lit"]
 LETTERS = "ABCD"
 x, y, t, k, n = sp.symbols("x y t k n")
 NS = {"x": x, "y": y, "t": t, "k": k, "n": n, "idiff": sp.idiff, "Max": sp.Max, "pi": sp.pi, "e": sp.E, "sqrt": sp.sqrt, "ln": sp.log, "log": sp.log,

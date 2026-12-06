@@ -386,3 +386,16 @@ by computation or execution.
 
 Repeats rose because far more answers now get served at all; the 12 new subjects have 5 per
 unit, so students who do many questions on one unit see older ones again (oldest first).
+
+## Round 6: 8 questions per unit everywhere, plus English (Dec 2026)
+
+- 213 more questions bring every unit of the 12 round-5 subjects to 8.
+- New banks for AP English Language (32 questions on 4 skill units; every passage is original
+  to AEE) and AP English Literature (40 questions on 5 units; every quoted excerpt is from a work
+  published before 1929).
+- Bank: **1,007 questions across 19 subjects**, 302 verified by computation or by running the code.
+  The checker caught 53 too-short wrong-answer notes and 2 unreadable checks in this round.
+
+Replay, 500 real students across all 19 subjects, AI off: 25,317 answers, 0 HTTP errors,
+0 grading mismatches, AUC 0.749, 87.7% right when Solid, and repeats of the last question on a unit
+down from 8.0% to 4.8%.

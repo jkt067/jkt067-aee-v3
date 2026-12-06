@@ -36,7 +36,7 @@ DATA = Path(__file__).parent / "data" / "replay_students.json"
 SUBJECTS = ["ap_chemistry", "ap_calculus_ab", "ap_physics_c_mech", "ap_physics_c_em", "ap_calculus_bc", "ap_statistics",
             "ap_physics_1", "ap_economics_macro", "ap_economics_micro", "ap_biology", "ap_environmental_science",
             "ap_psychology", "ap_us_government", "ap_us_history", "ap_world_history", "ap_human_geography",
-            "ap_computer_science_a"]
+            "ap_computer_science_a", "ap_english_language", "ap_english_literature"]
 PAGES = ["/dashboard", "/review/", "/review/mistakes", "/review/me", "/cards"]
 
 
