@@ -90,6 +90,8 @@ def test_page(test_id):
             status = ("Not started" if sid not in tried else "Solid" if p >= bkt.MASTERY_THRESHOLD
                       else "Getting there" if p >= 0.6 else "Needs work")
             ideas.append({"name": label[0], "where": label[1], "p": p, "status": status, "skill_id": sid})
+    from . import learner
+    path = learner.map_nodes(current_user.id, [(i["skill_id"], i["name"]) for i in ideas])
     ideas.sort(key=lambda i: i["p"])
     days = (t.date - date.today()).days
     ready = practice.readiness(current_user.id, skills)
@@ -103,7 +105,7 @@ def test_page(test_id):
         status_line = ", ".join(parts) + (f". You have {sessions_left} day{'s' if sessions_left != 1 else ''} "
                                          "for a short session each day; that spacing helps it stick better than "
                                          "one long session the night before.")
-    return render_template("study/test.html", t=t, ideas=ideas, days=days, ready=ready,
+    return render_template("study/test.html", t=t, ideas=ideas, days=days, ready=ready, path=path,
                            status_line=status_line, sessions_left=sessions_left)
 
 
@@ -202,3 +204,48 @@ def again():
         r["again"] = r.get("again", 0) + 1
         session["review"] = r
     return redirect(url_for("study.question"))
+
+
+@bp.route("/tests/<int:test_id>/sheet")
+@login_required
+def sheet(test_id):
+    """A one-page study sheet built around what this student keeps missing. No AI: saved questions only."""
+    from . import learner
+    t = own_test(test_id)
+    ideas = []
+    for sid in test_skills(t):
+        label = practice.skill_label(sid)
+        if not label:
+            continue
+        p = get_p_known(current_user.id, sid)
+        m = learner.idea_material(current_user.id, sid)
+        ideas.append({"name": label[0], "where": label[1], "p": p, "status": learner.status_of(p),
+                      "missed": m["missed"][:3], "key": m["other"][:1] if not m["missed"] else []})
+    order = {"Needs work": 0, "Getting there": 1, "Solid": 2}
+    focus = sorted([i for i in ideas if i["status"] != "Solid"], key=lambda i: (order[i["status"]], i["p"]))
+    return render_template("study/sheet.html", t=t, ideas=ideas, focus=focus[:3],
+                           days=(t.date - date.today()).days)
+
+
+@bp.route("/cards")
+@login_required
+def cards():
+    """Flashcards from your own checked questions: the ones you missed first, then your weakest ideas."""
+    from . import learner
+    test_id = request.args.get("test", type=int)
+    skills = test_skills(own_test(test_id)) if test_id else [
+        m.skill_id for m in Mastery.query.filter_by(user_id=current_user.id).order_by(Mastery.p_known).limit(15).all()]
+    deck, seen = [], set()
+    for sid in skills:
+        label = practice.skill_label(sid)
+        if not label:
+            continue
+        m = learner.idea_material(current_user.id, sid)
+        for q in m["missed"] + m["other"][:3]:
+            if q["item_id"] in seen:
+                continue
+            seen.add(q["item_id"])
+            deck.append({"idea": label[0], "q": q["prompt"], "a": q["answer"], "why": q.get("explanation") or "",
+                         "trap": q.get("trap") or "", "missed": bool(q.get("picked"))})
+    deck.sort(key=lambda c: not c["missed"])
+    return render_template("study/cards.html", deck=deck[:40], test_id=test_id)

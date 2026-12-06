@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=10">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=12">
   <meta name="theme-color" content="#F6F8FB">
 </head>
 <body>
@@ -26,8 +26,8 @@
   </header>
   <main>{% block content %}{% endblock %}</main>
   {% if current_user.is_authenticated %}
-  <details class="feedback">
-    <summary>Feedback</summary>
+  <details class="feedback" id="feedback">
+    <summary>Something broken or confusing? Tell us</summary>
     <form method="post" action="{{ url_for('main.feedback') }}">
       <textarea name="message" rows="3" placeholder="What's broken or confusing?" required></textarea>
       <button class="button small" type="submit">Send feedback</button>

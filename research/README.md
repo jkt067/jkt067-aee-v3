@@ -211,3 +211,80 @@ plain words (a strong-evidence right answer, a slip on something already solid, 
 a "How you learn" page: speed versus accuracy, how many questions ideas take the student to click
 compared with the 2–4 typical in these datasets, slips, mistakes fixed, and strongest areas. Open learner
 models (Bull & Kay) are well studied in research but rare in consumer tutoring apps.
+
+---
+
+# Round 3: forgetting, question difficulty, personal pace (Dec 5, 2026)
+
+Script: `round3.py`. Results: `round3_results.json`. Five datasets, adding **KDD Cup 2010** (Carnegie
+Learning's Cognitive Tutor for high-school algebra; 559 students, 510,749 answers), for **26,592 students
+and 2,652,300 answers** in total. KDD replicated the main findings: per-skill fitting beat the defaults
+(0.755 vs 0.686), PFA tied (0.760), and the second question gave the biggest drop (39.6% → 28.9% errors).
+The prerequisite effect was weaker there (52.1% vs 47.8%).
+
+## A. Students forget
+
+Answers on a skill after many other questions in between, compared with what fitted BKT expected:
+
+| Other questions in between | 2009 | 2015 | 2017 | STATICS | KDD |
+|---|---|---|---|---|---|
+| 0 (next question) | +0.4 | +1.2 | −1.0 | −0.9 | +1.9 |
+| 21 or more | **−2.8** | **−9.2** | **−6.2** | **−2.9** | **−6.4** |
+
+(points, actual minus expected). Adding a forgetting term to BKT improved prediction in 4 of 5 datasets
+(+0.002 to +0.018 AUC; 2017 slightly worse). **Change:** a solid idea not practiced for a week is marked
+"Fading" on the knowledge map and gets a modest boost in daily review. The boost is kept smaller than a
+genuinely weak idea's, to match the 3–9 point effect.
+
+## B. Questions within one skill differ a lot
+
+| | ASSISTments 2009 | ASSISTments 2017 |
+|---|---|---|
+| Median spread, easiest vs hardest question in a skill | 53 points | 53 points |
+| PFA AUC | 0.714 | 0.629 |
+| PFA + question difficulty | 0.730 | 0.690 |
+
+**Change:** AEE learns each question's success rate from its own students. After a miss it serves the
+easiest unseen question on that idea; after two right in a row, the hardest. Questions most students miss
+(under 40% after 10+ answers) are labeled "Challenge question."
+
+## C. Students have a consistent personal pace
+
+Pace = questions needed to master a skill, relative to that skill's median. Each student's skills were
+split randomly in half and the two halves' pace compared:
+
+| | 2009 | 2015 | 2017 | STATICS | KDD |
+|---|---|---|---|---|---|
+| Spearman correlation | 0.50 | 0.39 | 0.62 | 0.28 | 0.57 |
+| Slowest quarter's pace on the other half (1.0 = typical) | 1.35 | 1.30 | 1.74 | 1.13 | 1.40 |
+
+All p < 10⁻⁵. **Change:** after 3 solid ideas, AEE estimates the student's pace (limited to 0.7–1.5) and
+scales the learning rate in their BKT updates, so it's individualized BKT (Yudelson, Koedinger & Gordon,
+2013). Slower learners aren't called "solid" before they've shown it, faster learners move on sooner, and
+AP practice bursts lengthen or shorten (3–6 questions). The "How you learn" page explains this to the
+student.
+
+## Limits
+
+None of the reachable datasets have timestamps, so "gap" is measured in questions, not days. The one-week
+fading rule is a reasonable translation, not something these data prove. Pace and difficulty effects are
+observational.
+
+---
+
+# Competitor check: AskSia (Dec 5, 2026)
+
+AskSia is a large AI study platform (web, desktop, mobile, browser extension) with lecture transcription,
+photo solving, summaries, cheat sheets, flashcards, quizzes, a course mind map, school-system sync and a
+homework solver. Plans start around $9/month.
+
+**Added to close real gaps:** photos of notes (up to 6 pages, transcribed once), flashcards from the
+student's own checked questions (missed ones first), and a personal study sheet built around what the
+student keeps missing. The knowledge map covers the course-map idea, with prerequisite order and mastery.
+
+**Where AEE is deliberately different:** it teaches rather than solving homework; every AI-written question
+is independently re-solved before students see it; mastery is explained ("Why it says X%") and every
+teaching rule is backed by studies on 26,000+ real students; and it's free.
+
+**Not copied:** lecture transcription, YouTube summaries and school-system sync. They cost a lot of AI
+credits per use and are about summarizing material rather than learning it.

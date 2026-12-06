@@ -26,7 +26,7 @@
   {% if e.total > e.answers|length %}<p class="small muted">Showing your latest {{ e.answers|length }} of {{ e.total }} answers.</p>{% endif %}
 </section>
 
-<details class="panel how"><summary><strong>How the app estimates this</strong></summary>
+<details class="panel howcalc"><summary><strong>How the app estimates this</strong></summary>
   <p class="small">AEE uses Bayesian Knowledge Tracing, a model from Carnegie Mellon. After each answer it asks: how likely is this answer if you know the idea, and how likely if you don't? A right answer could be a lucky guess (about {{ (e.params.guess * 100) | round | int }}% here), and a miss could be a slip on something you know (about {{ (e.params.slip * 100) | round | int }}%). Practicing can also teach you the idea (about {{ (e.params.learn * 100) | round | int }}% per question). That's why one miss after a run of right answers barely moves it, but a right answer when you were unsure moves it a lot.</p>
 </details>
 {% endblock %}

@@ -50,8 +50,20 @@ def staleness(updated_at) -> float:
     return max(0.0, min(days / 7, 1.0))
 
 
+FADE_DAYS = 7
+
+
+def is_fading(p_known: float, updated_at) -> bool:
+    """Solid, but not practiced for a week or more.
+
+    Round 3 study (research/round3.py): after a long gap, students did 3 to 9 points
+    worse than the model expected in all five datasets, so solid ideas need a check-in.
+    """
+    return p_known >= bkt.MASTERY_THRESHOLD and staleness(updated_at) >= 1.0 and updated_at is not None
+
+
 def priority(p_known: float, updated_at) -> float:
-    return (1 - p_known) + 0.5 * staleness(updated_at)
+    return (1 - p_known) + 0.5 * staleness(updated_at) + (0.15 if is_fading(p_known, updated_at) else 0.0)
 
 
 def plan(user_id: str, skill_ids: list[str] | None = None, size: int = DAILY_SIZE) -> list[str]:
@@ -80,14 +92,15 @@ QUIZ_SYSTEM = (
 )
 
 
-def notes_question(s: TutorSession, key: str, avoid: set[str]) -> GeneratedQuestion:
+def notes_question(s: TutorSession, key: str, avoid: set[str], user_id: str | None = None) -> GeneratedQuestion:
     """A saved question about one idea from uploaded notes, or a new one written now."""
     skill_id = f"tutor.{s.id}.{key}"
     subject = f"tutor:{s.id}"
     saved = GeneratedQuestion.query.filter_by(subject=subject, skill_id=skill_id, verified=True).all()
     fresh = [q for q in saved if f"gen{q.id}" not in avoid]
     if fresh:
-        return random.choice(fresh)
+        from . import difficulty
+        return difficulty.pick(fresh, lambda o: f"gen{o.id}", user_id, skill_id)
     name = next(c["name"] for c in s.concepts if c["key"] == key)
     already = "\n".join(f"- {q.prompt}" for q in saved[-8:])
     avoid_note = (f"\n\nQuestions already written on this idea. Write one that tests a DIFFERENT aspect or "
@@ -110,9 +123,10 @@ def quick_question(user_id: str | None, skill_id: str) -> dict:
     parts = skill_id.split(".")
     if parts[0] == "tutor":
         s = db.session.get(TutorSession, int(parts[1]))
-        q = notes_question(s, parts[2], avoid)
+        q = notes_question(s, parts[2], avoid, user_id)
+        from . import difficulty
         return {"item_id": f"gen{q.id}", "skill_id": skill_id, "skill_name": name, "where": where,
-                "prompt": q.prompt, "choices": q.choices}
+                "prompt": q.prompt, "choices": q.choices, "challenge": difficulty.is_challenge(f"gen{q.id}")}
     q = ap.next_question(user_id, parts[0], skill_id) if user_id else None
     return {**q, "where": where}
 

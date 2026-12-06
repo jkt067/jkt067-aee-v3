@@ -109,7 +109,7 @@ def same_skill_streak(user_id: str, module: str, skill_prefix: str) -> tuple[str
     """The skill of the last few answers in this module/subject, and how many in a row were on it."""
     rows = (Attempt.query.filter(Attempt.user_id == user_id, Attempt.module == module,
                                  Attempt.skill_id.like(f"{skill_prefix}%"))
-            .order_by(Attempt.created_at.desc(), Attempt.id.desc()).limit(BURST).all())
+            .order_by(Attempt.created_at.desc(), Attempt.id.desc()).limit(8).all())
     if not rows:
         return None, 0
     first = rows[0].skill_id

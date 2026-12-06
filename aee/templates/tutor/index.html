@@ -4,8 +4,9 @@
 <h1>Study my notes</h1>
 <p class="muted">Give it whatever your test is on. It finds the key ideas, then teaches by asking you questions one at a time.</p>
 <form data-wait="Reading your notes…" class="panel upload" method="post" action="{{ url_for('tutor.new') }}" enctype="multipart/form-data">
-  <label class="drop"><strong>Choose a PDF or text file</strong>
-    <input type="file" name="file" accept=".pdf,.txt,.md"></label>
+  <label class="drop"><strong>Snap photos of your notes, or choose a PDF</strong>
+    <span class="small muted">Handwritten notes, textbook pages, worksheets or slides. Up to 6 photos, in order.</span>
+    <input type="file" name="file" accept="image/*,.pdf,.txt,.md" multiple></label>
   <div class="or">or paste the text</div>
   <textarea name="text" rows="6" placeholder="Paste notes, a textbook section, an article..."></textarea>
   <div><button class="button" type="submit">Start studying</button>

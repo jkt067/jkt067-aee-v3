@@ -4,7 +4,7 @@
 {% block content %}
 <h1>Review your weak spots</h1>
 <p class="muted">Everything you've practiced but haven't nailed yet, weakest first, from your notes, AP and olympiad practice.</p>
-<p class="small"><a href="{{ url_for('review.me') }}">How you learn</a> · Tap any idea to see why the app rates it the way it does.</p>
+<p class="small"><a href="{{ url_for('review.me') }}">How you learn</a> · <a href="{{ url_for('study.cards') }}">Flashcards</a> · Tap any idea to see why the app rates it the way it does.</p>
 {% if mistakes %}<a class="mistake-link" href="{{ url_for('review.mistakes') }}"><strong>{{ mistakes }} mistake{{ "s" if mistakes != 1 }} to fix</strong><span>Retry the questions you missed</span></a>{% endif %}
 <section class="panel">
   {% for s in spots %}

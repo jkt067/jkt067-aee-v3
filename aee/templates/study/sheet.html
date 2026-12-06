@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "macros.html" import meter %}
+{% block title %}Study sheet: {{ t.name }} · AI Equity Engine{% endblock %}
+{% block content %}
+<p class="crumbs noprint"><a href="{{ url_for('study.test_page', test_id=t.id) }}">{{ t.name }}</a> / Study sheet</p>
+<article class="sheetdoc">
+  <header class="sheet-head">
+    <div><h1>{{ t.name }}</h1>
+      <p class="muted">{{ t.date.strftime('%A, %B %-d') }} · {{ days }} day{{ "s" if days != 1 }} left · built from your own answers</p></div>
+    <button class="button ghost noprint" type="button" onclick="window.print()">Print</button>
+  </header>
+
+  {% if focus %}
+  <section class="sheet-focus">
+    <h2>Focus on these first</h2>
+    <ol>{% for i in focus %}<li><strong>{{ i.name }}</strong> <span class="st st-{{ 'mid' if i.status == 'Getting there' else 'low' }}">{{ i.status }}</span></li>{% endfor %}</ol>
+  </section>
+  {% endif %}
+
+  {% for i in ideas %}
+  <section class="sheet-idea">
+    <h3>{{ i.name }} <span class="st st-{{ 'solid' if i.status == 'Solid' else 'mid' if i.status == 'Getting there' else 'low' }}">{{ i.status }}</span></h3>
+    <p class="small muted">{{ i.where }}</p>
+    {% for q in i.missed %}
+    <div class="sheet-q">
+      <p class="small"><strong>You missed:</strong> {{ q.prompt }}</p>
+      <p class="small"><strong>Answer:</strong> {{ q.answer }}</p>
+      {% if q.trap %}<p class="small trap"><strong>The trap you fell for ({{ q.picked }}):</strong> {{ q.trap }}</p>{% endif %}
+      {% if q.explanation %}<p class="small"><strong>Why:</strong> {{ q.explanation }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    {% for q in i.key %}
+    <div class="sheet-q">
+      <p class="small"><strong>Check yourself:</strong> {{ q.prompt }}</p>
+      <p class="small"><strong>Answer:</strong> {{ q.answer }}{% if q.explanation %}. {{ q.explanation }}{% endif %}</p>
+    </div>
+    {% endfor %}
+    {% if not i.missed and not i.key %}<p class="small muted">No saved questions on this idea yet. Practice it once and this fills in.</p>{% endif %}
+  </section>
+  {% endfor %}
+</article>
+{% endblock %}

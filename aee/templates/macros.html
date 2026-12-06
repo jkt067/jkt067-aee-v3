@@ -1,5 +1,29 @@
 {% macro meter(p, label=true) -%}
 {% set pct = (p * 100) | round | int %}
 <div class="hl-track" role="img" aria-label="Estimated mastery {{ pct }} percent"><span class="hl-fill{% if p >= 0.95 %} done{% endif %}" style="width: {{ [pct, 3] | max }}%"></span></div>
-{% if label %}<div class="pct">{{ pct }}%{% if p >= 0.95 %}, likely mastered{% endif %}</div>{% endif %}
+{% if label %}<div class="pct"><span class="st st-{{ 'solid' if p >= 0.95 else 'mid' if p >= 0.6 else 'low' }}">{{ "Solid" if p >= 0.95 else "Getting there" if p >= 0.6 else "Needs work" }}</span> {{ pct }}%</div>{% endif %}
+{%- endmacro %}
+
+
+{# The knowledge map: ideas as stops on a path, foundations first. Each stop fills with
+   highlighter as the estimate rises. Research basis: prerequisites predicted first-try
+   success 7-22 points in all four datasets we studied (research/README.md). #}
+{% macro idea_map(nodes, title="Your map", note=true) -%}
+{% if nodes %}
+<section class="ideamap" aria-label="{{ title }}">
+  <div class="ideamap-head"><h2>{{ title }}</h2>{% if note %}<span class="small muted">Foundations first. Each idea builds on the ones before it.</span>{% endif %}</div>
+  <ol class="stops">
+    {% for n in nodes %}
+    {% set pct = (n.p * 100) | round | int %}
+    <li class="stop {{ 'is-solid' if n.status == 'Solid' else '' }} {{ 'is-fading' if n.status == 'Fading' else '' }} {{ 'is-stuck' if n.stuck else '' }} {{ 'is-new' if n.status == 'Not started' else '' }}">
+      <a href="{{ n.url }}" aria-label="{{ n.name }}: {{ n.status }}, {{ pct }} percent">
+        <span class="dot" style="--fill: {{ pct }}%">{% if n.status == 'Solid' %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>{% elif n.stuck %}<span class="bang" aria-hidden="true">!</span>{% else %}<span class="n">{{ loop.index }}</span>{% endif %}</span>
+        <span class="lbl">{{ n.name }}</span>
+        <span class="sub">{{ "Stuck: step back" if n.stuck else "Fading: quick check" if n.status == "Fading" else n.status }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
 {%- endmacro %}

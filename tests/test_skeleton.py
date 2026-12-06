@@ -23,8 +23,10 @@ class FreshUserClient(FlaskClient):
 
 @pytest.fixture
 def app():
-    from aee import fit
-    fit._cache.clear()  # learned BKT numbers are cached per process; start every test clean
+    from aee import difficulty, fit, pace
+    fit._cache.clear()  # learned numbers are cached per process; start every test clean
+    difficulty._cache.clear()
+    pace._cache.clear()
     app = create_app(TestConfig)
     app.test_client_class = FreshUserClient
     with app.app_context():

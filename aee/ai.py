@@ -90,6 +90,16 @@ def ask(system: str, messages: list[dict], model: str = FAST, max_tokens: int = 
     return "".join(block.text for block in resp.content if block.type == "text")
 
 
+def read_images(images: list[tuple[bytes, str]], instruction: str, model: str = FAST, max_tokens: int = 4000) -> str:
+    """Send photos (bytes, media type) with an instruction; return the text reply."""
+    import base64
+    content = [{"type": "image", "source": {"type": "base64", "media_type": mt,
+                                            "data": base64.standard_b64encode(b).decode()}} for b, mt in images]
+    content.append({"type": "text", "text": instruction})
+    return ask("You transcribe photos of student study materials accurately.", [{"role": "user", "content": content}],
+               model=model, max_tokens=max_tokens)
+
+
 def ask_json(system: str, prompt: str, model: str = FAST, max_tokens: int = 1000) -> dict:
     """Ask for a JSON object and parse it, even if it comes wrapped in ``` fences."""
     text = ask(system, [{"role": "user", "content": prompt}], model=model, max_tokens=max_tokens)

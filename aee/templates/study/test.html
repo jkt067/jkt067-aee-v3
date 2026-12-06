@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import meter %}
+{% from "macros.html" import meter, idea_map %}
 {% block title %}{{ t.name }} · AI Equity Engine{% endblock %}
 {% block content %}
 <p class="crumbs"><a href="{{ url_for('main.dashboard') }}">Home</a> / {{ t.name }}</p>
@@ -13,10 +13,12 @@
     <p class="small muted">Readiness is the app's estimate of how likely you are to get a question on each idea right, averaged over the test. It rises as you answer correctly over several days.</p>
   </div>
 </div>
+{{ idea_map(path, "Your map for this test") }}
 <section class="panel">
   <h2>Today's session</h2>
   <p class="muted">5 quick questions on the ideas that need it most. About 5 minutes. Doing one a day until the test beats one long cram.</p>
   <a class="button big" href="{{ url_for('study.test_session', test_id=t.id) }}">Start today's session</a>
+  <p class="small" style="margin-top:12px"><a href="{{ url_for('study.sheet', test_id=t.id) }}">Your study sheet</a> · <a href="{{ url_for('study.cards', test=t.id) }}">Flashcards for this test</a></p>
 </section>
 <section class="panel">
   <h2>Every idea on this test</h2>

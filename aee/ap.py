@@ -19,7 +19,7 @@ from pathlib import Path
 from flask import Blueprint, abort, render_template, request
 from flask_login import current_user, login_required
 
-from . import bkt, coach, questions
+from . import bkt, coach, difficulty, questions
 from .governance import review
 from .ai import CAREFUL, AIUnavailable, ask_json
 from .mastery import get_p_known, record_attempt, recently_seen_items, seconds_since
@@ -79,7 +79,8 @@ def pick_skill(user_id: str, subject_id: str, prefer: str | None = None,
     # Teaching studies: gains on one unit flatten after ~4 questions, and after 3 misses more drilling
     # works only about half the time. So rotate away from a unit after a burst, and away from units the student is stuck on.
     last, run = coach.same_skill_streak(user_id, "ap", f"{subject_id}.")
-    rested = [s for s in open_skills if not (s[2] == last and run >= coach.BURST)
+    from . import pace
+    rested = [s for s in open_skills if not (s[2] == last and run >= pace.burst(user_id, coach.BURST))
               and s[2] not in avoid and not coach.is_stuck(user_id, s[2])]
     _, _, sid, name = min(rested or open_skills)
     return sid, name
@@ -103,15 +104,16 @@ def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None
     pool = [p for p in bank().get(subject_id, []) if p["skill_id"] == skill_id]
     fresh_bank = [p for p in pool if p["id"] not in recent]
     if fresh_bank:
-        p = random.choice(fresh_bank)
+        p = difficulty.pick(fresh_bank, lambda o: o["id"], user_id, skill_id)
         return {"item_id": p["id"], "skill_id": skill_id, "skill_name": skill_name,
-                "prompt": p["prompt"], "choices": p["choices"]}
+                "prompt": p["prompt"], "choices": p["choices"], "challenge": difficulty.is_challenge(p["id"])}
 
     # Hand-written questions for this unit are used up (or there are none): use checked AI questions.
     saved = GeneratedQuestion.query.filter_by(subject=subject_id, skill_id=skill_id, verified=True).all()
     fresh = [q for q in saved if f"gen{q.id}" not in recent]
     try:
-        q = random.choice(fresh) if fresh else generate_question(subject_id, skill_id, skill_name)
+        q = (difficulty.pick(fresh, lambda o: f"gen{o.id}", user_id, skill_id) if fresh
+             else generate_question(subject_id, skill_id, skill_name))
     except AIUnavailable:
         # Couldn't write a checked question right now. Reuse a checked one for this skill, then any
         # checked one in this subject, never the one just answered.
@@ -132,7 +134,7 @@ def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None
         return {"item_id": p["id"], "skill_id": skill_id, "skill_name": skill_name,
                 "prompt": p["prompt"], "choices": p["choices"]}
     return {"item_id": f"gen{q.id}", "skill_id": skill_id, "skill_name": skill_name,
-            "prompt": q.prompt, "choices": q.choices}
+            "prompt": q.prompt, "choices": q.choices, "challenge": difficulty.is_challenge(f"gen{q.id}")}
 
 
 GENERATOR_SYSTEM = (

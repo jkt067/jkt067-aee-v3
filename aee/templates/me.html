@@ -26,7 +26,8 @@
 {% if p.to_solid %}
 <section class="panel insight">
   <h2>How fast ideas click</h2>
-  <p>It takes you about <strong>{{ p.to_solid | round | int }}</strong> question{{ "s" if p.to_solid != 1 }} to get an idea solid. In studies of 26,000 real students, most needed 2 to 4.</p>
+  <p>It takes you about <strong>{{ p.to_solid | round | int }}</strong> question{{ "s" if p.to_solid != 1 }} to get an idea solid. In studies of real students, most needed 2 to 4.</p>
+  {% if p.pace %}<p class="small muted">Your pace is consistent across topics, just like in the studies, so AEE now adjusts to you:{% if p.pace > 1.05 %} it gives you a few more questions on an idea before moving on, and waits for more evidence before calling something solid. Taking more questions isn't a problem: it's how you make it stick.{% elif p.pace < 0.95 %} your bars rise faster and practice moves on sooner, so you don't waste time on what you already know.{% else %} you're right at the typical pace.{% endif %}</p>{% else %}<p class="small muted">Once you have 3 solid ideas, AEE will learn your personal pace and adjust to it.</p>{% endif %}
 </section>
 {% endif %}
 

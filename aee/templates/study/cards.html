@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Flashcards · AI Equity Engine{% endblock %}
+{% block content %}
+<p class="crumbs">{% if test_id %}<a href="{{ url_for('study.test_page', test_id=test_id) }}">Your test</a>{% else %}<a href="{{ url_for('review.index') }}">Review</a>{% endif %} / Flashcards</p>
+<h1>Flashcards</h1>
+{% if not deck %}
+<section class="panel"><p class="empty">Flashcards are made from questions you've practiced. Do a practice session first and your deck fills in.</p>
+<a class="button" href="{{ url_for('main.dashboard') }}">Back home</a></section>
+{% else %}
+<p class="muted">Made from your own questions, starting with the ones you missed. Say the answer out loud before you flip. Cards you mark "Not yet" come back at the end.</p>
+<div class="deck" id="deck" data-cards='{{ deck | tojson | forceescape }}'>
+  <div class="cardcount small muted" id="count"></div>
+  <button class="flash" id="card" type="button" aria-live="polite">
+    <span class="face front"><span class="idea" id="idea"></span><span class="fq" id="q"></span><span class="tap small muted">Tap to flip</span></span>
+    <span class="face back"><span class="idea" id="idea2"></span><span class="fa" id="a"></span><span class="fwhy small" id="why"></span><span class="ftrap small" id="trap"></span></span>
+  </button>
+  <div class="deck-actions">
+    <button class="button ghost" id="again" type="button">Not yet</button>
+    <button class="button" id="got" type="button">Got it</button>
+  </div>
+  <p class="small muted" id="done" hidden>Deck done. <a href="">Shuffle and go again</a> or <a href="{{ url_for('main.dashboard') }}">head home</a>.</p>
+</div>
+<noscript>
+  {% for c in deck %}<details class="panel"><summary>{{ c.q }}</summary><p><strong>{{ c.a }}</strong></p><p class="small">{{ c.why }}</p></details>{% endfor %}
+</noscript>
+<script>
+{
+  const el = id => document.getElementById(id);
+  let cards = JSON.parse(el("deck").dataset.cards), i = 0, flipped = false, total = cards.length, got = 0;
+  const show = () => {
+    if (i >= cards.length) { el("card").hidden = true; document.querySelector(".deck-actions").hidden = true; el("done").hidden = false; el("count").textContent = `${got} of ${total} got it`; return; }
+    const c = cards[i]; flipped = false; el("card").classList.remove("flipped");
+    el("idea").textContent = el("idea2").textContent = (c.missed ? "You missed this · " : "") + c.idea;
+    el("q").textContent = c.q; el("a").textContent = c.a; el("why").textContent = c.why;
+    el("trap").textContent = c.trap ? "Watch out: " + c.trap : "";
+    el("count").textContent = `Card ${Math.min(got + 1, total)} of ${total}`;
+  };
+  el("card").addEventListener("click", () => { flipped = !flipped; el("card").classList.toggle("flipped", flipped); });
+  el("got").addEventListener("click", () => { got++; i++; show(); });
+  el("again").addEventListener("click", () => { cards.push(cards[i]); i++; show(); });
+  document.addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); el("card").click(); } if (e.key === "ArrowRight") el("got").click(); if (e.key === "ArrowLeft") el("again").click(); });
+  show();
+}
+</script>
+{% endif %}
+{% endblock %}

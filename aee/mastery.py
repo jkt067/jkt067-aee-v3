@@ -28,7 +28,9 @@ def record_attempt(user_id: str, module: str, skill_id: str, item_id: str, corre
     page can measure how accurate the model is on AEE's own students.
     Both writes happen in one transaction: either both are saved or neither is.
     """
-    params = params or fit.params_for(skill_id)
+    if params is None:
+        from . import pace
+        params = pace.personalize(fit.params_for(skill_id), pace.pace(user_id))
     try:
         row = db.session.get(Mastery, (user_id, skill_id))
         if row is None:

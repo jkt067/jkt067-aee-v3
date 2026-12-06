@@ -4,6 +4,7 @@
 {% block content %}
 <p class="crumbs"><a href="{{ url_for('ap.subjects_page') }}">AP practice</a> / {{ subject.name }}</p>
 <div class="skillmeter"><span>{{ q.skill_name }}</span><div>{{ meter(p_known) }}</div></div>
+{% if q.challenge %}<p class="challenge"><strong>Challenge question.</strong> Most students miss this one. Take your time.</p>{% endif %}
 <form class="sheet" method="post" action="{{ url_for('ap.answer', subject_id=subject.id) }}">
   <p class="prompt">{{ q.prompt }}</p>
   <input type="hidden" name="item_id" value="{{ q.item_id }}">

@@ -21,9 +21,15 @@ def dashboard():
     from .models import TutorSession
     from .practice import plan
     from .review import open_mistakes, week_summary, weak_spots
-    from .study import upcoming_tests
-    return render_template("dashboard.html", spots=weak_spots(current_user.id, limit=3),
-                           week=week_summary(current_user.id), tests=upcoming_tests(current_user.id),
+    from . import learner, practice
+    from .study import test_skills, upcoming_tests
+    tests = upcoming_tests(current_user.id)
+    first_map = []
+    if tests:
+        ideas = [(sid, practice.skill_label(sid)) for sid in test_skills(tests[0]["t"])]
+        first_map = learner.map_nodes(current_user.id, [(sid, lab[0]) for sid, lab in ideas if lab])
+    return render_template("dashboard.html", spots=weak_spots(current_user.id, limit=3), first_map=first_map,
+                           week=week_summary(current_user.id), tests=tests,
                            daily=len(plan(current_user.id)), mistakes=len(open_mistakes(current_user.id)),
                            has_notes=TutorSession.query.filter_by(user_id=current_user.id).count() > 0)
 

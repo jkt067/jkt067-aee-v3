@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import meter %}
+{% from "macros.html" import meter, idea_map %}
 {% block title %}Home · AI Equity Engine{% endblock %}
 {% block content %}
 <div class="greet">
@@ -28,6 +28,7 @@
   <span class="name">{{ x.t.name }}</span>
   <span class="hl-wrap">{{ meter(x.ready) }}</span>
 </a>
+{% if loop.first and first_map %}<div class="home-map">{{ idea_map(first_map, "Your map for " ~ x.t.name, note=false) }}</div>{% endif %}
 {% endfor %}
 
 {% if daily %}

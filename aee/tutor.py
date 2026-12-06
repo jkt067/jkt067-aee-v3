@@ -34,6 +34,39 @@ HISTORY_TURNS = 20         # how many recent messages the tutor sees
 ASSESS_TAG = re.compile(r'<assess\s+concept="([^"]+)"\s+correct="(true|false)"\s*/?>', re.I)
 
 
+IMAGE_TYPES = (".jpg", ".jpeg", ".png", ".webp", ".gif")
+MAX_PHOTOS = 6
+TRANSCRIBE = (
+    "These are photos of a student's study material (handwritten or printed notes, textbook pages, worksheets, "
+    "slides or a whiteboard), in order. Transcribe all the content as clean text so it can be studied: keep "
+    "headings, lists and the order. Write math in plain Unicode (x², √x, ≤, H₂O), not LaTeX. Describe diagrams "
+    "in one line in brackets, like [diagram: a cell membrane with proteins]. If a word is unreadable, write [?]. "
+    "Return only the transcription."
+)
+
+
+def shrink_photo(data: bytes) -> tuple[bytes, str]:
+    """Downscale a phone photo so it uploads fast and costs fewer tokens; keeps it readable."""
+    from PIL import Image, ImageOps
+    img = Image.open(io.BytesIO(data))
+    img = ImageOps.exif_transpose(img).convert("RGB")
+    img.thumbnail((1600, 1600))
+    out = io.BytesIO()
+    img.save(out, "JPEG", quality=85)
+    return out.getvalue(), "image/jpeg"
+
+
+def photos_to_text(uploads) -> str:
+    from .ai import read_images
+    images = []
+    for u in uploads[:MAX_PHOTOS]:
+        try:
+            images.append(shrink_photo(u.read()))
+        except Exception:
+            raise ValueError("One of the photos couldn't be opened. Try taking it again as a JPG or PNG.")
+    return read_images(images, TRANSCRIBE)
+
+
 def extract_text(upload) -> str:
     """Text from an uploaded .pdf, .txt or .md file."""
     name = (upload.filename or "").lower()
@@ -44,7 +77,7 @@ def extract_text(upload) -> str:
         return "\n".join((page.extract_text() or "") for page in reader.pages)
     if name.endswith((".txt", ".md")):
         return data.decode("utf-8", errors="replace")
-    raise ValueError("Please upload a PDF, .txt or .md file.")
+    raise ValueError("Please upload photos, a PDF, or a .txt or .md file.")
 
 
 CONCEPT_SYSTEM = (
@@ -162,8 +195,17 @@ def index():
 @login_required
 def new():
     try:
-        upload = request.files.get("file")
-        text = extract_text(upload) if upload and upload.filename else request.form.get("text", "")
+        uploads = [u for u in request.files.getlist("file") if u and u.filename]
+        photos = [u for u in uploads if u.filename.lower().endswith(IMAGE_TYPES)]
+        if photos:
+            text = photos_to_text(photos)
+        elif uploads:
+            text = extract_text(uploads[0])
+        else:
+            text = request.form.get("text", "")
+    except AIUnavailable:
+        return render_template("message.html", title="Couldn't read the photos right now",
+                               text="Please try again in a minute, or paste the text instead."), 503
     except ValueError as exc:
         return render_template("message.html", title="Couldn't read that file", text=str(exc)), 400
     except RequestEntityTooLarge:
@@ -175,7 +217,8 @@ def new():
     text = text.strip()
     if len(text) < 200:
         return render_template("message.html", title="Not enough text",
-                               text="Paste or upload at least a paragraph or two of material."), 400
+                               text="Paste or upload at least a paragraph or two of material. For photos, "
+                                    "make sure the page fills the picture and the writing is in focus."), 400
     try:
         title, concepts = find_concepts(text)
     except AIUnavailable:

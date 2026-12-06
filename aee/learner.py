@@ -97,6 +97,8 @@ def profile(user_id: str) -> dict:
                 misses = 0
         if reached:
             to_solid.append(reached)
+    from . import pace
+    out["pace"] = pace.pace(user_id)
     out["ideas"] = len(by_skill)
     out["solid"] = len(to_solid)
     out["to_solid"] = median(to_solid) if to_solid else None
@@ -124,3 +126,77 @@ def profile(user_id: str) -> dict:
         per[key][1] += 1
     out["by_module"] = sorted(((k, r / n, n) for k, (r, n) in per.items() if n >= 3), key=lambda t: -t[1])
     return out
+
+
+def status_of(p: float, tried: bool = True, updated_at=None) -> str:
+    from .practice import is_fading
+    if not tried:
+        return "Not started"
+    if updated_at is not None and is_fading(p, updated_at):
+        return "Fading"
+    return "Solid" if p >= bkt.MASTERY_THRESHOLD else "Getting there" if p >= 0.6 else "Needs work"
+
+
+def map_nodes(user_id: str, ideas, limit: int = 10) -> list[dict]:
+    """Ideas in the order they build on each other, with how each is going, for the knowledge map."""
+    from flask import url_for
+
+    from . import coach
+    from .mastery import get_p_known
+    rows = {m.skill_id: m for m in Mastery.query.filter_by(user_id=user_id).all() if m.attempts}
+    out = []
+    for sid, name in list(ideas)[:limit]:
+        p = get_p_known(user_id, sid)
+        m = rows.get(sid)
+        out.append({"skill_id": sid, "name": name, "p": p,
+                    "status": status_of(p, m is not None, m.updated_at if m else None),
+                    "stuck": sid in rows and coach.is_stuck(user_id, sid),
+                    "url": url_for("review.idea", skill=sid)})
+    return out
+
+
+def questions_for(skill_id: str) -> list[dict]:
+    """Every checked question AEE has on this idea (hand-written or verified AI-written)."""
+    from . import ap
+    from .models import GeneratedQuestion
+    parts = skill_id.split(".")
+    out = []
+    if parts[0] == "tutor" and len(parts) == 3:
+        rows = GeneratedQuestion.query.filter_by(subject=f"tutor:{parts[1]}", skill_id=skill_id, verified=True).all()
+    else:
+        out = [{**p, "item_id": p["id"]} for p in ap.bank().get(parts[0], []) if p["skill_id"] == skill_id]
+        rows = GeneratedQuestion.query.filter_by(subject=parts[0], skill_id=skill_id, verified=True).all()
+    out += [{"item_id": f"gen{q.id}", "prompt": q.prompt, "choices": q.choices, "correct_answer": q.correct_answer,
+             "explanation": q.explanation, "why_wrong": q.why_wrong or {}} for q in rows]
+    return out
+
+
+def answer_text(q: dict) -> str:
+    """The text of the right choice, without its letter."""
+    for c in q.get("choices") or []:
+        if c[:1] == q.get("correct_answer"):
+            return c[3:].strip()
+    return q.get("correct_answer", "")
+
+
+def idea_material(user_id: str, skill_id: str) -> dict:
+    """For one idea: the questions this student missed (with the trap they fell for), then others."""
+    qs = questions_for(skill_id)
+    latest = {}
+    for a in (Attempt.query.filter(Attempt.user_id == user_id, Attempt.skill_id == skill_id)
+              .order_by(Attempt.created_at, Attempt.id).all()):
+        if a.item_id:
+            latest[a.item_id] = a
+    missed, other = [], []
+    for q in qs:
+        a = latest.get(q["item_id"])
+        item = {**q, "answer": answer_text(q)}
+        if a is not None and not a.correct:
+            item["picked"] = a.choice
+            item["trap"] = (q.get("why_wrong") or {}).get(a.choice)
+            missed.append(item)
+        else:
+            item["seen"] = a is not None
+            other.append(item)
+    other.sort(key=lambda q: not q["seen"])
+    return {"missed": missed, "other": other}
