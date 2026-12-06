@@ -53,7 +53,18 @@ def bank() -> dict:
                 continue  # free-response needs AI grading; coming later
             mc.append({**p, "skill_id": f"{subject}.unit{p['unit_number']}", "skill_name": p["unit"]})
         out[subject] = mc
+    # The BC exam covers every AB unit too, so BC students practice those as well (as BC skills).
+    if "ap_calculus_ab" in out and "ap_calculus_bc" in out:
+        # Own ids, so an answer is credited to the BC course, not AB (the replay caught this).
+        out["ap_calculus_bc"] = [{**p, "id": f"bc-{p['id']}", "subject": "ap_calculus_bc",
+                                  "skill_id": f"ap_calculus_bc.unit{p['unit_number']}"}
+                                 for p in out["ap_calculus_ab"]] + out["ap_calculus_bc"]
     return out
+
+
+@lru_cache
+def written_difficulty() -> dict:
+    return {p["id"]: p.get("difficulty") for items in bank().values() for p in items}
 
 
 def skills_for(subject_id: str) -> list[tuple[str, str]]:

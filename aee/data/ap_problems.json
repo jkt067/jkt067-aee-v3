@@ -412,6 +412,1386 @@
       ],
       "bloom_level": "apply",
       "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ab_101",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is lim(x→2) (x² + 3x)?",
+      "choices": [
+        "A) 4",
+        "B) 6",
+        "C) Does not exist",
+        "D) 10"
+      ],
+      "correct_answer": "D",
+      "explanation": "Polynomials are continuous, so plug in: 2² + 3·2 = 4 + 6 = 10.",
+      "why_wrong": {
+        "A": "That's only the x² part. Add 3x = 6 too.",
+        "B": "That's only the 3x part. Add x² = 4 too.",
+        "C": "Polynomials are continuous everywhere, so the limit is just the value at x = 2."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_102",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is lim(x→0) sin(5x)/x?",
+      "choices": [
+        "A) 5",
+        "B) 0",
+        "C) 1",
+        "D) 1/5"
+      ],
+      "correct_answer": "A",
+      "explanation": "Rewrite as 5·sin(5x)/(5x). As x → 0, sin(5x)/(5x) → 1, so the limit is 5·1 = 5.",
+      "why_wrong": {
+        "B": "Plugging in gives 0/0, which is indeterminate, not 0.",
+        "C": "lim sin(u)/u = 1 needs the same thing inside and below. Here it's 5x over x, so multiply and divide by 5.",
+        "D": "The 5 ends up multiplying, not dividing: sin(5x)/x = 5·sin(5x)/(5x)."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_103",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is lim(x→∞) (3x² − x)/(6x² + 4)?",
+      "choices": [
+        "A) 1/2",
+        "B) 0",
+        "C) 3",
+        "D) The limit is infinite"
+      ],
+      "correct_answer": "A",
+      "explanation": "Same degree on top and bottom, so the limit is the ratio of leading coefficients: 3/6 = 1/2.",
+      "why_wrong": {
+        "B": "The limit is 0 only when the bottom has the higher degree. Here both are degree 2.",
+        "C": "Divide the leading coefficients: 3/6, not 3 alone.",
+        "D": "The limit is infinite only when the top has the higher degree."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_104",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is lim(x→4) (√x − 2)/(x − 4)?",
+      "choices": [
+        "A) 4",
+        "B) 1/2",
+        "C) 0",
+        "D) 1/4"
+      ],
+      "correct_answer": "D",
+      "explanation": "Factor x − 4 = (√x − 2)(√x + 2). Cancel to get 1/(√x + 2), then plug in: 1/(2 + 2) = 1/4.",
+      "why_wrong": {
+        "A": "Check the cancellation: the leftover factor is in the denominator, giving 1/(√x + 2).",
+        "B": "After canceling you get 1/(√x + 2). At x = 4 that's 1/(2 + 2), not 1/2.",
+        "C": "Plugging in gives 0/0, an indeterminate form. Simplify first."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_105",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "f(x) = x² + k for x < 1, and f(x) = 3x − 1 for x ≥ 1. For what value of k is f continuous at x = 1?",
+      "choices": [
+        "A) −1",
+        "B) 1",
+        "C) 2",
+        "D) 3"
+      ],
+      "correct_answer": "B",
+      "explanation": "Both pieces must meet at x = 1. Left: 1² + k = 1 + k. Right: 3(1) − 1 = 2. So 1 + k = 2 and k = 1.",
+      "why_wrong": {
+        "A": "Solve 1 + k = 2: k = 1, not −1.",
+        "C": "2 is the value of the right piece at x = 1. k is what you add to 1² to reach it.",
+        "D": "Set 1 + k equal to 3(1) − 1 = 2, not to 3 + 1."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_106",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "f is continuous on [1, 4], f(1) = −2, and f(4) = 5. Which must be true?",
+      "choices": [
+        "A) f(c) = 0 for some c between 1 and 4",
+        "B) f′(c) = 7/3 for some c between 1 and 4",
+        "C) f(c) = 6 for some c between 1 and 4",
+        "D) f is increasing on [1, 4]"
+      ],
+      "correct_answer": "A",
+      "explanation": "The Intermediate Value Theorem: a continuous function hits every value between f(1) = −2 and f(4) = 5, and 0 is between them.",
+      "why_wrong": {
+        "B": "That's the Mean Value Theorem, which also needs f to be differentiable. We only know it's continuous.",
+        "C": "6 is outside the range −2 to 5, so the IVT says nothing about it.",
+        "D": "f could go up and down; continuity alone doesn't make it increasing."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_107",
+      "subject": "ap_calculus_ab",
+      "unit": "Limits and Continuity",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is lim(x→0) (1 − cos x)/x²?",
+      "choices": [
+        "A) 1/2",
+        "B) 1",
+        "C) 0",
+        "D) 2"
+      ],
+      "correct_answer": "A",
+      "explanation": "Multiply by (1 + cos x)/(1 + cos x): (1 − cos²x)/(x²(1 + cos x)) = (sin x/x)²·1/(1 + cos x) → 1·1/2 = 1/2.",
+      "why_wrong": {
+        "B": "(sin x/x)² → 1, but there's still the factor 1/(1 + cos x) → 1/2.",
+        "C": "lim (1 − cos x)/x = 0, but here the bottom is x², which goes to 0 faster.",
+        "D": "The 2 from 1 + cos x is in the denominator, giving 1/2."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_201",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is lim(h→0) [(3 + h)² − 9]/h?",
+      "choices": [
+        "A) 9",
+        "B) 0",
+        "C) 3",
+        "D) 6"
+      ],
+      "correct_answer": "D",
+      "explanation": "This is the definition of the derivative of x² at x = 3. The derivative is 2x, so 2·3 = 6. (Or expand: (6h + h²)/h = 6 + h → 6.)",
+      "why_wrong": {
+        "A": "9 is f(3) = 3², the value, not the slope.",
+        "B": "Plugging in h = 0 gives 0/0, which is indeterminate. Simplify first.",
+        "C": "Expanding (3 + h)² gives 9 + 6h + h², so the limit is 6, not 3."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_202",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "If f(x) = 4√x, what is f′(x)?",
+      "choices": [
+        "A) 2/√x",
+        "B) 1/(2√x)",
+        "C) 2√x",
+        "D) 4/√x"
+      ],
+      "correct_answer": "A",
+      "explanation": "4√x = 4x^(1/2). Power rule: 4·(1/2)x^(−1/2) = 2/√x.",
+      "why_wrong": {
+        "B": "That's the derivative of √x alone. Multiply by 4.",
+        "C": "Lower the exponent by one: x^(1/2) becomes x^(−1/2), which puts √x in the denominator.",
+        "D": "Bring down the 1/2: 4·(1/2) = 2, not 4."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_203",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the slope of the tangent line to f(x) = x³ − 2x at x = 2?",
+      "choices": [
+        "A) 8",
+        "B) 10",
+        "C) 12",
+        "D) 4"
+      ],
+      "correct_answer": "B",
+      "explanation": "f′(x) = 3x² − 2, so f′(2) = 12 − 2 = 10.",
+      "why_wrong": {
+        "A": "The derivative of −2x is −2, not −4.",
+        "C": "12 is just 3x² at x = 2. The −2x term contributes −2.",
+        "D": "4 is f(2) = 8 − 4, the height of the curve, not its slope."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_204",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the equation of the tangent line to y = x² + 1 at x = 1?",
+      "choices": [
+        "A) y = 2x",
+        "B) y = x + 1",
+        "C) y = 2x − 1",
+        "D) y = 2x + 2"
+      ],
+      "correct_answer": "A",
+      "explanation": "Point: (1, 2). Slope: y′ = 2x = 2. Line: y − 2 = 2(x − 1), so y = 2x.",
+      "why_wrong": {
+        "B": "The slope at x = 1 is 2, not 1.",
+        "C": "At x = 1 this gives 1, but the curve is at y = 2.",
+        "D": "This has the right slope but doesn't pass through (1, 2): at x = 1 it gives 4."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_205",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "If f(x) = x²eˣ, what is f′(x)?",
+      "choices": [
+        "A) 2xeˣ",
+        "B) x²eˣ",
+        "C) eˣ(x² + 2)",
+        "D) eˣ(x² + 2x)"
+      ],
+      "correct_answer": "D",
+      "explanation": "Product rule: (x²)′eˣ + x²(eˣ)′ = 2xeˣ + x²eˣ = eˣ(x² + 2x).",
+      "why_wrong": {
+        "A": "That multiplies the two derivatives. The product rule is f′g + fg′.",
+        "B": "That's only the fg′ term. Add f′g = 2xeˣ.",
+        "C": "The derivative of x² is 2x, not 2."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_206",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is d/dx [x/(x + 1)]?",
+      "choices": [
+        "A) 1/(x + 1)²",
+        "B) −1/(x + 1)²",
+        "C) (2x + 1)/(x + 1)²",
+        "D) 1"
+      ],
+      "correct_answer": "A",
+      "explanation": "Quotient rule: [(1)(x + 1) − x(1)]/(x + 1)² = 1/(x + 1)².",
+      "why_wrong": {
+        "B": "The order is (low·d-high − high·d-low): (x + 1) − x = +1, not −1.",
+        "C": "That adds the two terms. The quotient rule subtracts: (x + 1) − x.",
+        "D": "You can't divide the derivatives: 1/1 is not the quotient rule."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_207",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Let f(x) = |x − 2|. Which is true at x = 2?",
+      "choices": [
+        "A) f is both continuous and differentiable",
+        "B) f is continuous but not differentiable",
+        "C) f is differentiable but not continuous",
+        "D) f is neither continuous nor differentiable"
+      ],
+      "correct_answer": "B",
+      "explanation": "The graph is a V with its corner at x = 2. No break, so it's continuous. The slope jumps from −1 to 1, so there's no derivative there.",
+      "why_wrong": {
+        "A": "The left slope is −1 and the right slope is 1. They don't match, so no derivative at the corner.",
+        "C": "Differentiable always implies continuous, so this combination is impossible.",
+        "D": "There's no gap or jump in the graph, so it is continuous."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_208",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Definition and Fundamental Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is lim(h→0) [sin(π/3 + h) − sin(π/3)]/h?",
+      "choices": [
+        "A) 1/2",
+        "B) Does not exist",
+        "C) 0",
+        "D) √3/2"
+      ],
+      "correct_answer": "A",
+      "explanation": "This is the derivative of sin x at x = π/3. The derivative is cos x, and cos(π/3) = 1/2.",
+      "why_wrong": {
+        "B": "sin x is differentiable everywhere, so this limit exists.",
+        "C": "0/0 is indeterminate. This form is the definition of a derivative.",
+        "D": "√3/2 is sin(π/3), the value. The limit asks for the slope, cos(π/3)."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_301",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is d/dx (2x + 1)⁵?",
+      "choices": [
+        "A) 10(2x + 1)⁵",
+        "B) 5(2x + 1)⁴",
+        "C) 2(2x + 1)⁴",
+        "D) 10(2x + 1)⁴"
+      ],
+      "correct_answer": "D",
+      "explanation": "Chain rule: 5(2x + 1)⁴ times the inside's derivative, 2. That's 10(2x + 1)⁴.",
+      "why_wrong": {
+        "A": "Lower the exponent by one: 5 becomes 4.",
+        "B": "Missing the chain rule: multiply by the derivative of 2x + 1, which is 2.",
+        "C": "Bring the exponent 5 down too: 5·2 = 10."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_302",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is d/dx ln(x² + 1)?",
+      "choices": [
+        "A) 2x/(x² + 1)",
+        "B) 1/(2x)",
+        "C) 1/(x² + 1)",
+        "D) 2x·ln(x² + 1)"
+      ],
+      "correct_answer": "A",
+      "explanation": "d/dx ln(u) = u′/u. Here u = x² + 1 and u′ = 2x, so 2x/(x² + 1).",
+      "why_wrong": {
+        "B": "Put the whole inside, x² + 1, in the denominator, and its derivative on top.",
+        "C": "Multiply by the derivative of the inside, 2x.",
+        "D": "The derivative of ln is 1/u. ln doesn't stay in the answer."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_303",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "For the circle x² + y² = 25, what is dy/dx at the point (3, 4)?",
+      "choices": [
+        "A) −4/3",
+        "B) 4/3",
+        "C) 3/4",
+        "D) −3/4"
+      ],
+      "correct_answer": "D",
+      "explanation": "Differentiate: 2x + 2y·dy/dx = 0, so dy/dx = −x/y = −3/4.",
+      "why_wrong": {
+        "A": "dy/dx = −x/y, so x goes on top: −3/4.",
+        "B": "Both the sign and the fraction are flipped. dy/dx = −x/y.",
+        "C": "Moving 2x to the other side makes it negative: dy/dx = −x/y."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_304",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is d/dx arctan(3x)?",
+      "choices": [
+        "A) 3/(1 + 9x²)",
+        "B) 3/(1 + 3x²)",
+        "C) 3/√(1 − 9x²)",
+        "D) 1/(1 + 9x²)"
+      ],
+      "correct_answer": "A",
+      "explanation": "d/dx arctan(u) = u′/(1 + u²). With u = 3x: 3/(1 + 9x²).",
+      "why_wrong": {
+        "B": "Square the whole inside: (3x)² = 9x², not 3x².",
+        "C": "That's the pattern for arcsin, not arctan.",
+        "D": "Multiply by the derivative of the inside, 3."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_305",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "Let f(x) = x³ + x and let g be the inverse of f. What is g′(2)?",
+      "choices": [
+        "A) 13",
+        "B) 1/4",
+        "C) 1/13",
+        "D) 4"
+      ],
+      "correct_answer": "B",
+      "explanation": "g′(2) = 1/f′(a) where f(a) = 2. Since 1³ + 1 = 2, a = 1. f′(x) = 3x² + 1, so f′(1) = 4 and g′(2) = 1/4.",
+      "why_wrong": {
+        "A": "That's f′(2). You need 1/f′(1).",
+        "C": "That evaluates f′ at x = 2. Use the x-value where f(x) = 2, which is x = 1.",
+        "D": "That's f′(1). The inverse's slope is its reciprocal."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_306",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "If xy = 6, what is dy/dx?",
+      "choices": [
+        "A) y/x",
+        "B) 6/x",
+        "C) −y/x",
+        "D) −x/y"
+      ],
+      "correct_answer": "C",
+      "explanation": "Product rule on the left: y + x·dy/dx = 0, so dy/dx = −y/x.",
+      "why_wrong": {
+        "A": "Moving y to the other side makes it negative.",
+        "B": "That's y itself (y = 6/x), not its derivative.",
+        "D": "Solve y + x·dy/dx = 0 for dy/dx: −y/x, not −x/y."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_307",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is d/dx cos²(x)?",
+      "choices": [
+        "A) 2cos(x)",
+        "B) −2sin(x)cos(x)",
+        "C) 2sin(x)cos(x)",
+        "D) −2cos(x)"
+      ],
+      "correct_answer": "B",
+      "explanation": "cos²x = (cos x)². Chain rule: 2cos x times (cos x)′ = −sin x, giving −2sin x cos x.",
+      "why_wrong": {
+        "A": "Multiply by the derivative of cos x, which is −sin x.",
+        "C": "The derivative of cos x is −sin x, so there's a minus sign.",
+        "D": "The inside's derivative is −sin x, not −1."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_308",
+      "subject": "ap_calculus_ab",
+      "unit": "Differentiation: Composite, Implicit, and Inverse Functions",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is d/dx e³ˣ?",
+      "choices": [
+        "A) e³ˣ",
+        "B) 3e³ˣ",
+        "C) e³ˣ/3",
+        "D) 3xe³ˣ"
+      ],
+      "correct_answer": "B",
+      "explanation": "Chain rule: e³ˣ times the derivative of 3x, which is 3.",
+      "why_wrong": {
+        "A": "eˣ is its own derivative, but here the inside is 3x, so multiply by 3.",
+        "C": "Dividing by 3 is what you do when integrating, not differentiating.",
+        "D": "Multiply by the derivative of 3x (that's 3), not by 3x."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_401",
+      "subject": "ap_calculus_ab",
+      "unit": "Contextual Applications of Differentiation",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A particle's position is s(t) = t³ − 6t². What is its velocity at t = 2?",
+      "choices": [
+        "A) −12",
+        "B) −16",
+        "C) 12",
+        "D) 0"
+      ],
+      "correct_answer": "A",
+      "explanation": "v(t) = s′(t) = 3t² − 12t. v(2) = 12 − 24 = −12.",
+      "why_wrong": {
+        "B": "−16 is the position s(2) = 8 − 24. Velocity is the derivative.",
+        "C": "The −12t term makes it negative: 12 − 24 = −12.",
+        "D": "v(2) = 3(4) − 12(2) = −12. Check the arithmetic."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_402",
+      "subject": "ap_calculus_ab",
+      "unit": "Contextual Applications of Differentiation",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A particle moves with position s(t) = t³ − 6t² + 9t for t ≥ 0. When is it at rest?",
+      "choices": [
+        "A) t = 2 only",
+        "B) t = 0 and t = 3",
+        "C) t = 1 and t = 3",
+        "D) t = 3 only"
+      ],
+      "correct_answer": "C",
+      "explanation": "At rest means v(t) = 0. v(t) = 3t² − 12t + 9 = 3(t − 1)(t − 3), so t = 1 and t = 3.",
+      "why_wrong": {
+        "A": "t = 2 is where the acceleration 6t − 12 is zero, not the velocity.",
+        "B": "s(0) = 0 and s(3) = 0 are where the position is zero. At rest means velocity zero.",
+        "D": "v = 3(t − 1)(t − 3) has two roots. Don't forget t = 1."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_403",
+      "subject": "ap_calculus_ab",
+      "unit": "Contextual Applications of Differentiation",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "For s(t) = t³ − 6t² + 9t, what is the acceleration at t = 2?",
+      "choices": [
+        "A) 12",
+        "B) 0",
+        "C) −3",
+        "D) 6"
+      ],
+      "correct_answer": "B",
+      "explanation": "v = 3t² − 12t + 9, a = 6t − 12. a(2) = 0.",
+      "why_wrong": {
+        "A": "12 is just 6t at t = 2. Subtract 12.",
+        "C": "−3 is the velocity v(2) = 12 − 24 + 9. Acceleration is the second derivative.",
+        "D": "a(t) = 6t − 12; don't drop the −12."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_404",
+      "subject": "ap_calculus_ab",
+      "unit": "Contextual Applications of Differentiation",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Use the tangent line to f(x) = √x at x = 4 to estimate √4.1.",
+      "choices": [
+        "A) 2.025",
+        "B) 2.0025",
+        "C) 2.05",
+        "D) 2.1"
+      ],
+      "correct_answer": "A",
+      "explanation": "f(4) = 2, f′(x) = 1/(2√x) so f′(4) = 1/4. L(4.1) = 2 + (1/4)(0.1) = 2.025.",
+      "why_wrong": {
+        "B": "0.1 × 1/4 = 0.025, not 0.0025.",
+        "C": "The slope at 4 is 1/(2·2) = 1/4, not 1/2.",
+        "D": "Multiply the change in x (0.1) by the slope 1/4 before adding."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_405",
+      "subject": "ap_calculus_ab",
+      "unit": "Contextual Applications of Differentiation",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is lim(x→0) (eˣ − 1 − x)/x²?",
+      "choices": [
+        "A) 1",
+        "B) 0",
+        "C) 1/2",
+        "D) Does not exist"
+      ],
+      "correct_answer": "C",
+      "explanation": "0/0, so use L'Hôpital: (eˣ − 1)/(2x), still 0/0. Again: eˣ/2 → 1/2.",
+      "why_wrong": {
+        "A": "After two rounds of L'Hôpital the bottom is 2, giving 1/2.",
+        "B": "The first L'Hôpital step still gives 0/0. Keep going.",
+        "D": "Repeated L'Hôpital gives a finite limit, 1/2."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_406",
+      "subject": "ap_calculus_ab",
+      "unit": "Contextual Applications of Differentiation",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 10 ft ladder leans on a wall. The bottom slides away at 2 ft/s. How fast is the top sliding down when the bottom is 6 ft from the wall?",
+      "choices": [
+        "A) 0.75 ft/s",
+        "B) 2 ft/s",
+        "C) 2.67 ft/s",
+        "D) 1.5 ft/s"
+      ],
+      "correct_answer": "D",
+      "explanation": "x² + y² = 100. When x = 6, y = 8. Differentiate: 2x·dx/dt + 2y·dy/dt = 0, so 6·2 + 8·dy/dt = 0 and dy/dt = −1.5. It slides down at 1.5 ft/s.",
+      "why_wrong": {
+        "A": "That's 6/8 without the factor dx/dt = 2.",
+        "B": "The top and bottom don't move at the same rate; use x·dx/dt + y·dy/dt = 0.",
+        "C": "That divides by 6 and multiplies by 8. Solve 6·2 + 8·dy/dt = 0: dy/dt = −12/8."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_407",
+      "subject": "ap_calculus_ab",
+      "unit": "Contextual Applications of Differentiation",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "Water flows at 2π m³/min into an upside-down cone with radius 4 m and height 8 m. How fast is the water level rising when the water is 4 m deep? (V = (1/3)πr²h)",
+      "choices": [
+        "A) 1/32 m/min",
+        "B) 3/8 m/min",
+        "C) 1/2 m/min",
+        "D) 1/6 m/min"
+      ],
+      "correct_answer": "C",
+      "explanation": "By similar triangles r = h/2, so V = (1/3)π(h/2)²h = πh³/12. dV/dt = (πh²/4)dh/dt. At h = 4: 2π = 4π·dh/dt, so dh/dt = 1/2.",
+      "why_wrong": {
+        "A": "That uses r = 2h. From the cone's shape, r/h = 4/8, so r = h/2.",
+        "B": "That holds r fixed at 4. The radius of the water shrinks with the depth: r = h/2.",
+        "D": "That comes from V = π(h/2)²h, which drops the 1/3."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_501",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "For f(x) = x² on [1, 3], what value of c satisfies the Mean Value Theorem?",
+      "choices": [
+        "A) √5",
+        "B) 4",
+        "C) 1.5",
+        "D) 2"
+      ],
+      "correct_answer": "D",
+      "explanation": "Average slope: (9 − 1)/(3 − 1) = 4. Set f′(c) = 2c = 4, so c = 2.",
+      "why_wrong": {
+        "A": "√5 makes f(c) = 5 (the average of the y-values). The MVT is about slopes.",
+        "B": "4 is the average slope itself. c is where f′(c) = 4.",
+        "C": "Set f′(c) equal to the average slope 4: 2c = 4."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_502",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "On which intervals is f(x) = x³ − 3x increasing?",
+      "choices": [
+        "A) x > 0",
+        "B) −1 < x < 1",
+        "C) x < −1 or x > 1",
+        "D) all real x"
+      ],
+      "correct_answer": "C",
+      "explanation": "f′(x) = 3x² − 3 = 3(x − 1)(x + 1). It's positive when x < −1 or x > 1.",
+      "why_wrong": {
+        "A": "Test x = 0.5: f′ = 3(0.25) − 3 < 0. f decreases on part of x > 0.",
+        "B": "f′ is negative between −1 and 1, so f is decreasing there.",
+        "D": "f′ is negative between −1 and 1."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_503",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "At what x does f(x) = x³ − 6x² + 5 have an inflection point?",
+      "choices": [
+        "A) 2",
+        "B) 4",
+        "C) 6",
+        "D) 0"
+      ],
+      "correct_answer": "A",
+      "explanation": "f″(x) = 6x − 12 = 0 at x = 2, and f″ changes sign there.",
+      "why_wrong": {
+        "B": "x = 4 is the other critical point. Inflection points come from f″.",
+        "C": "Solve 6x − 12 = 0: x = 2.",
+        "D": "x = 0 is a critical point (f′ = 0), not where concavity changes."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_504",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the absolute maximum value of f(x) = x³ − 3x² on [−1, 4]?",
+      "choices": [
+        "A) −4",
+        "B) 16",
+        "C) 4",
+        "D) 0"
+      ],
+      "correct_answer": "B",
+      "explanation": "Critical points: f′ = 3x² − 6x = 0 at x = 0, 2. Check all: f(−1) = −4, f(0) = 0, f(2) = −4, f(4) = 16. The largest is 16.",
+      "why_wrong": {
+        "A": "−4 is the absolute minimum.",
+        "C": "Check the endpoints too: f(4) = 64 − 48 = 16.",
+        "D": "0 is a relative maximum, but the endpoint x = 4 gives more."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_505",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "If f′(x) = (x − 1)²(x + 2), where does f have a relative minimum?",
+      "choices": [
+        "A) x = −2 only",
+        "B) No relative minimum",
+        "C) x = 1 only",
+        "D) x = −2 and x = 1"
+      ],
+      "correct_answer": "A",
+      "explanation": "f′ changes from negative to positive at x = −2 (relative min). At x = 1, (x − 1)² ≥ 0 so f′ stays positive on both sides: no extremum.",
+      "why_wrong": {
+        "B": "f′ goes from negative to positive at x = −2.",
+        "C": "(x − 1)² doesn't change sign, so f′ doesn't change sign at x = 1.",
+        "D": "Only sign changes of f′ give extrema. At x = 1 there isn't one."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_506",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "If f″(x) = x² − 4, on which interval is f concave down?",
+      "choices": [
+        "A) x < −2 or x > 2",
+        "B) −2 < x < 2",
+        "C) x > 0",
+        "D) x < 0"
+      ],
+      "correct_answer": "B",
+      "explanation": "Concave down where f″ < 0: x² − 4 < 0 means −2 < x < 2.",
+      "why_wrong": {
+        "A": "There f″ > 0, so f is concave up.",
+        "C": "At x = 3, f″ = 5 > 0, concave up.",
+        "D": "At x = −3, f″ = 5 > 0, concave up."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_507",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the x-coordinate of the point on y = √x closest to (3, 0)?",
+      "choices": [
+        "A) 3",
+        "B) 3.5",
+        "C) 2.5",
+        "D) 2"
+      ],
+      "correct_answer": "C",
+      "explanation": "Minimize distance squared: D = (x − 3)² + (√x)² = (x − 3)² + x. D′ = 2(x − 3) + 1 = 0 gives x = 2.5.",
+      "why_wrong": {
+        "A": "The point directly above (3, 0) isn't the closest because the curve is sloped.",
+        "B": "Sign error: 2(x − 3) + 1 = 0 gives x = 2.5.",
+        "D": "The derivative of x is 1, not 2: 2(x − 3) + 1 = 0."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_508",
+      "subject": "ap_calculus_ab",
+      "unit": "Analytical Applications of Differentiation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "f′(c) = 0 and f″(c) > 0. What happens at x = c?",
+      "choices": [
+        "A) Nothing can be concluded",
+        "B) f has a relative maximum",
+        "C) f has a relative minimum",
+        "D) f has an inflection point"
+      ],
+      "correct_answer": "C",
+      "explanation": "Second derivative test: a flat point where the curve is concave up is the bottom of a valley.",
+      "why_wrong": {
+        "A": "The test only fails when f″(c) = 0.",
+        "B": "A maximum needs f″(c) < 0 (concave down).",
+        "D": "An inflection point needs f″ to change sign, and f′(c) = 0 isn't required."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_601",
+      "subject": "ap_calculus_ab",
+      "unit": "Integration and Accumulation of Change",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is ∫₀² 3x² dx?",
+      "choices": [
+        "A) 12",
+        "B) 6",
+        "C) 4",
+        "D) 8"
+      ],
+      "correct_answer": "D",
+      "explanation": "Antiderivative x³. Evaluate: 2³ − 0³ = 8.",
+      "why_wrong": {
+        "A": "12 is 3x² at x = 2, the integrand's value, not the integral.",
+        "B": "The antiderivative of 3x² is x³ (3·x³/3).",
+        "C": "Evaluate x³ at 2: 8, not 4."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_602",
+      "subject": "ap_calculus_ab",
+      "unit": "Integration and Accumulation of Change",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is ∫ cos(2x) dx?",
+      "choices": [
+        "A) 2sin(2x) + C",
+        "B) (1/2)sin(2x) + C",
+        "C) −(1/2)sin(2x) + C",
+        "D) sin(2x) + C"
+      ],
+      "correct_answer": "B",
+      "explanation": "Let u = 2x, du = 2dx. ∫cos(u)·du/2 = (1/2)sin(2x) + C. Check: the derivative is cos(2x).",
+      "why_wrong": {
+        "A": "Differentiating 2sin(2x) gives 4cos(2x). Divide by the 2, don't multiply.",
+        "C": "The antiderivative of cos is +sin, not −sin.",
+        "D": "The derivative of sin(2x) is 2cos(2x), twice too big."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_603",
+      "subject": "ap_calculus_ab",
+      "unit": "Integration and Accumulation of Change",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is ∫ 2x(x² + 1)³ dx?",
+      "choices": [
+        "A) (x² + 1)⁴/2 + C",
+        "B) (x² + 1)⁴/4 + C",
+        "C) x²(x² + 1)⁴/4 + C",
+        "D) (x² + 1)⁴ + C"
+      ],
+      "correct_answer": "B",
+      "explanation": "u = x² + 1, du = 2x dx. ∫u³ du = u⁴/4 + C.",
+      "why_wrong": {
+        "A": "∫u³ du = u⁴/4. The 2x is exactly du, so no extra factor of 2.",
+        "C": "The 2x is used up as du. Don't integrate it separately.",
+        "D": "Divide by the new exponent 4."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_604",
+      "subject": "ap_calculus_ab",
+      "unit": "Integration and Accumulation of Change",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Find the left Riemann sum for f(x) = x² on [0, 2] using 4 equal subintervals.",
+      "choices": [
+        "A) 1.75",
+        "B) 3.5",
+        "C) 3.75",
+        "D) 2.75"
+      ],
+      "correct_answer": "A",
+      "explanation": "Width 0.5. Left endpoints 0, 0.5, 1, 1.5: (0 + 0.25 + 1 + 2.25)(0.5) = 1.75.",
+      "why_wrong": {
+        "B": "Multiply the sum of heights, 3.5, by the width 0.5.",
+        "C": "That's the right sum (endpoints 0.5 to 2).",
+        "D": "That's the trapezoid estimate, the average of the left and right sums."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_605",
+      "subject": "ap_calculus_ab",
+      "unit": "Integration and Accumulation of Change",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is d/dx ∫₀^(x²) sin(t) dt?",
+      "choices": [
+        "A) 2x·sin(x²)",
+        "B) −cos(x²) + 1",
+        "C) 2x·cos(x²)",
+        "D) sin(x²)"
+      ],
+      "correct_answer": "A",
+      "explanation": "FTC with the chain rule: plug the upper limit into the integrand and multiply by its derivative: sin(x²)·2x.",
+      "why_wrong": {
+        "B": "That's the integral's value. The question asks for its derivative.",
+        "C": "FTC gives back the integrand, sin, evaluated at x². It doesn't turn into cos.",
+        "D": "The upper limit is x², so multiply by its derivative 2x."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_606",
+      "subject": "ap_calculus_ab",
+      "unit": "Integration and Accumulation of Change",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "f(1) = 5 and ∫₁⁴ f′(x) dx = 7. What is f(4)?",
+      "choices": [
+        "A) 7",
+        "B) 2",
+        "C) 35",
+        "D) 12"
+      ],
+      "correct_answer": "D",
+      "explanation": "∫₁⁴ f′(x) dx = f(4) − f(1). So f(4) = 5 + 7 = 12.",
+      "why_wrong": {
+        "A": "7 is the change in f, not f(4) itself.",
+        "B": "The integral is f(4) − f(1), so add: 5 + 7.",
+        "C": "Add the change to the starting value; don't multiply."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_607",
+      "subject": "ap_calculus_ab",
+      "unit": "Integration and Accumulation of Change",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the average value of f(x) = x² on [0, 3]?",
+      "choices": [
+        "A) 1",
+        "B) 9",
+        "C) 3",
+        "D) 4.5"
+      ],
+      "correct_answer": "C",
+      "explanation": "Average value = (1/(3 − 0))∫₀³ x² dx = (1/3)(9) = 3.",
+      "why_wrong": {
+        "A": "∫₀³ x² dx = 27/3 = 9; then 9/3 = 3.",
+        "B": "9 is the integral. Divide by the interval length 3.",
+        "D": "That averages f(0) = 0 and f(3) = 9. Use the integral."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_701",
+      "subject": "ap_calculus_ab",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "Which function is a solution of dy/dx = 3y?",
+      "choices": [
+        "A) y = e³ˣ + 1",
+        "B) y = 3x²",
+        "C) y = 3eˣ",
+        "D) y = 5e³ˣ"
+      ],
+      "correct_answer": "D",
+      "explanation": "y = 5e³ˣ gives y′ = 15e³ˣ = 3(5e³ˣ) = 3y. ✓",
+      "why_wrong": {
+        "A": "y′ = 3e³ˣ but 3y = 3e³ˣ + 3. The +1 breaks it.",
+        "B": "y′ = 6x, which isn't 3(3x²).",
+        "C": "y′ = 3eˣ = y, not 3y."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_702",
+      "subject": "ap_calculus_ab",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Solve dy/dx = xy with y(0) = 2.",
+      "choices": [
+        "A) y = 2 + x²/2",
+        "B) y = 2e^(x²/2)",
+        "C) y = e^(x²/2) + 1",
+        "D) y = 2eˣ"
+      ],
+      "correct_answer": "B",
+      "explanation": "Separate: dy/y = x dx. ln|y| = x²/2 + C, so y = Ae^(x²/2). y(0) = 2 gives A = 2.",
+      "why_wrong": {
+        "A": "That integrates x but forgets that y is on the right side too. Separate variables first.",
+        "C": "The constant multiplies (y = Ae^(x²/2)); it doesn't add.",
+        "D": "∫x dx = x²/2, so the exponent is x²/2."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_703",
+      "subject": "ap_calculus_ab",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "For dy/dx = x − y, what is the slope in the slope field at (2, 1)?",
+      "choices": [
+        "A) −1",
+        "B) 2",
+        "C) 3",
+        "D) 1"
+      ],
+      "correct_answer": "D",
+      "explanation": "Plug in x = 2, y = 1: 2 − 1 = 1.",
+      "why_wrong": {
+        "A": "That's y − x. The equation is x − y.",
+        "B": "That's x alone.",
+        "C": "That's x + y."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_704",
+      "subject": "ap_calculus_ab",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A population starts at 300 and doubles every 5 hours. What is it after 15 hours?",
+      "choices": [
+        "A) 900",
+        "B) 2400",
+        "C) 1800",
+        "D) 4800"
+      ],
+      "correct_answer": "B",
+      "explanation": "15 hours is 3 doubling periods: 300·2³ = 2400.",
+      "why_wrong": {
+        "A": "That triples it. Doubling three times multiplies by 2³ = 8.",
+        "C": "That multiplies by 2 × 3. Doubling three times multiplies by 2 × 2 × 2 = 8.",
+        "D": "That's 4 doublings. 15/5 = 3."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_705",
+      "subject": "ap_calculus_ab",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "Solve dy/dx = y² with y(0) = 1. What is y(0.5)?",
+      "choices": [
+        "A) 1.25",
+        "B) 1.5",
+        "C) 0.5",
+        "D) 2"
+      ],
+      "correct_answer": "D",
+      "explanation": "Separate: dy/y² = dx, so −1/y = x + C. y(0) = 1 gives C = −1, so y = 1/(1 − x). y(0.5) = 2.",
+      "why_wrong": {
+        "A": "∫dy/y² = −1/y, not ln y. Redo the separation.",
+        "B": "That's one Euler step: 1 + 0.5·1² = 1.5. The exact solution is y = 1/(1 − x).",
+        "C": "Sign check: −1/y = x − 1 gives y = 1/(1 − x), which grows."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_706",
+      "subject": "ap_calculus_ab",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A drink cools by Newton's law: dT/dt = −k(T − 20), k > 0, starting at 90°. What happens as t → ∞?",
+      "choices": [
+        "A) T approaches 0",
+        "B) T decreases without bound",
+        "C) T approaches 20",
+        "D) T approaches 90"
+      ],
+      "correct_answer": "C",
+      "explanation": "The solution is T = 20 + 70e^(−kt). The exponential term dies out, leaving 20 (room temperature).",
+      "why_wrong": {
+        "A": "The rate is zero when T = 20, not 0. That's where it levels off.",
+        "B": "As T nears 20 the rate dT/dt nears 0, so cooling slows down.",
+        "D": "T starts at 90 and moves away from it."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_707",
+      "subject": "ap_calculus_ab",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "If dy/dx = 2y and y(0) = 3, what is y(ln 2)?",
+      "choices": [
+        "A) 6",
+        "B) 3e²",
+        "C) 24",
+        "D) 12"
+      ],
+      "correct_answer": "D",
+      "explanation": "y = 3e^(2x). y(ln 2) = 3e^(2 ln 2) = 3·2² = 12.",
+      "why_wrong": {
+        "A": "e^(2 ln 2) = 4, not 2.",
+        "B": "Plug in x = ln 2, not x = 1.",
+        "C": "3·4 = 12."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_708",
+      "subject": "ap_calculus_ab",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is the general solution of dy/dx = 6x²?",
+      "choices": [
+        "A) y = 2x³ + C",
+        "B) y = 3x² + C",
+        "C) y = 12x + C",
+        "D) y = 6x³ + C"
+      ],
+      "correct_answer": "A",
+      "explanation": "Integrate: ∫6x² dx = 2x³ + C.",
+      "why_wrong": {
+        "B": "Raise the exponent by one: x² becomes x³.",
+        "C": "That differentiates 6x². Integrate instead.",
+        "D": "Divide by the new exponent: 6x³/3 = 2x³."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_801",
+      "subject": "ap_calculus_ab",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is the area under y = 2x from x = 0 to x = 3?",
+      "choices": [
+        "A) 6",
+        "B) 3",
+        "C) 18",
+        "D) 9"
+      ],
+      "correct_answer": "D",
+      "explanation": "∫₀³ 2x dx = x² from 0 to 3 = 9. (It's a triangle: (1/2)(3)(6) = 9.)",
+      "why_wrong": {
+        "A": "6 is the height at x = 3, not the area.",
+        "B": "∫2x dx = x², so evaluate 3² = 9.",
+        "C": "That's base × height without the 1/2."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_802",
+      "subject": "ap_calculus_ab",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the area between y = x² and y = 4?",
+      "choices": [
+        "A) 8",
+        "B) 32/3",
+        "C) 16/3",
+        "D) 64/3"
+      ],
+      "correct_answer": "B",
+      "explanation": "They meet at x = ±2. Area = ∫₋₂² (4 − x²) dx = [4x − x³/3] from −2 to 2 = 16/3 − (−16/3) = 32/3.",
+      "why_wrong": {
+        "A": "∫₋₂² x² dx = 16/3. Subtract it from the rectangle 16.",
+        "C": "That's only from 0 to 2. The region goes from −2 to 2.",
+        "D": "Subtract the parabola's area: 16 − 16/3 = 32/3."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_803",
+      "subject": "ap_calculus_ab",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "The region under y = x from 0 to 2 is spun around the x-axis. What is the volume?",
+      "choices": [
+        "A) 2π",
+        "B) 4π",
+        "C) 8π/3",
+        "D) 16π/3"
+      ],
+      "correct_answer": "C",
+      "explanation": "Disks: V = π∫₀² x² dx = π(8/3) = 8π/3.",
+      "why_wrong": {
+        "A": "2π is π times the area of the triangle. Use π∫r² dx.",
+        "B": "Use disks: π∫₀² x² dx = 8π/3.",
+        "D": "That's a shell-method volume about the y-axis."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_804",
+      "subject": "ap_calculus_ab",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A particle has velocity v(t) = t² − 4. What is its displacement from t = 0 to t = 3?",
+      "choices": [
+        "A) 3",
+        "B) −3",
+        "C) 23/3",
+        "D) 9"
+      ],
+      "correct_answer": "B",
+      "explanation": "Displacement = ∫₀³ (t² − 4) dt = 9 − 12 = −3.",
+      "why_wrong": {
+        "A": "The integral is negative: t³/3 − 4t at 3 is 9 − 12.",
+        "C": "23/3 is the total distance (adds up the backward part as positive).",
+        "D": "Don't forget the −4t term."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_805",
+      "subject": "ap_calculus_ab",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A particle has velocity v(t) = t² − 4. What total distance does it travel from t = 0 to t = 3?",
+      "choices": [
+        "A) 16/3",
+        "B) 23/3",
+        "C) −3",
+        "D) 3"
+      ],
+      "correct_answer": "B",
+      "explanation": "v < 0 on [0, 2) and v > 0 on (2, 3]. Distance = ∫₀² (4 − t²) dt + ∫₂³ (t² − 4) dt = 16/3 + 7/3 = 23/3.",
+      "why_wrong": {
+        "A": "That's only the backward part, 0 ≤ t ≤ 2.",
+        "C": "That's displacement. Distance can't be negative.",
+        "D": "Split at t = 2 where the particle turns around, then add the two parts as positives."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_806",
+      "subject": "ap_calculus_ab",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "The region between y = x and y = x² is spun around the x-axis. What is the volume?",
+      "choices": [
+        "A) 2π/15",
+        "B) π/6",
+        "C) 8π/15",
+        "D) π/30"
+      ],
+      "correct_answer": "A",
+      "explanation": "Washers: V = π∫₀¹ (x² − x⁴) dx = π(1/3 − 1/5) = 2π/15. (Outer radius x, inner radius x².)",
+      "why_wrong": {
+        "B": "That's π times the area. The radii must be squared.",
+        "C": "Subtract the inner disk: x² − x⁴, not x² + x⁴.",
+        "D": "That squares the difference, (x − x²)². Washers subtract the squares: x² − (x²)²."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ab_807",
+      "subject": "ap_calculus_ab",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A solid's base is the region under y = √x from x = 0 to x = 4. Cross sections perpendicular to the x-axis are squares. What is its volume?",
+      "choices": [
+        "A) 16",
+        "B) 16/3",
+        "C) 8π",
+        "D) 8"
+      ],
+      "correct_answer": "D",
+      "explanation": "Side = √x, so area = x. V = ∫₀⁴ x dx = 8.",
+      "why_wrong": {
+        "A": "∫₀⁴ x dx = 16/2 = 8.",
+        "B": "That's the area of the base, ∫√x dx. Integrate the cross-section area, (√x)².",
+        "C": "Square cross sections have no π. That's for circles."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
     }
   ],
   "ap_calculus_bc": [
@@ -687,6 +2067,466 @@
       ],
       "bloom_level": "apply",
       "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "bc_601",
+      "subject": "ap_calculus_bc",
+      "unit": "Integration and Accumulation of Change (BC)",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is ∫ xeˣ dx?",
+      "choices": [
+        "A) xeˣ + eˣ + C",
+        "B) eˣ + C",
+        "C) xeˣ − eˣ + C",
+        "D) (x²/2)eˣ + C"
+      ],
+      "correct_answer": "C",
+      "explanation": "By parts with u = x, dv = eˣdx: uv − ∫v du = xeˣ − ∫eˣ dx = xeˣ − eˣ + C.",
+      "why_wrong": {
+        "A": "Integration by parts subtracts ∫v du: xeˣ − eˣ.",
+        "B": "The derivative of eˣ is eˣ, not xeˣ. Use parts.",
+        "D": "You can't integrate each factor separately. Use parts."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_602",
+      "subject": "ap_calculus_bc",
+      "unit": "Integration and Accumulation of Change (BC)",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is ∫₂³ 1/(x(x − 1)) dx?",
+      "choices": [
+        "A) ln(4/3)",
+        "B) ln(2)",
+        "C) ln(3)",
+        "D) ln(3/2)"
+      ],
+      "correct_answer": "A",
+      "explanation": "Partial fractions: 1/(x(x − 1)) = 1/(x − 1) − 1/x. Integrate: ln|x − 1| − ln|x| from 2 to 3 = (ln 2 − ln 3) − (0 − ln 2) = ln(4/3).",
+      "why_wrong": {
+        "B": "That's only the ln|x − 1| part. Subtract ln|x| from 2 to 3 as well.",
+        "C": "Split into 1/(x − 1) − 1/x first, then evaluate both.",
+        "D": "That's only the −ln|x| part, flipped. Include both pieces."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_603",
+      "subject": "ap_calculus_bc",
+      "unit": "Integration and Accumulation of Change (BC)",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is ∫₀¹ 1/√x dx?",
+      "choices": [
+        "A) The integral diverges",
+        "B) 1/2",
+        "C) 2",
+        "D) 1"
+      ],
+      "correct_answer": "C",
+      "explanation": "Improper at 0: lim(a→0⁺) [2√x] from a to 1 = 2 − 0 = 2.",
+      "why_wrong": {
+        "A": "1/√x blows up at 0, but slowly enough that the area is finite.",
+        "B": "Raise the exponent: −1/2 + 1 = 1/2, then divide by 1/2 (multiply by 2).",
+        "D": "The antiderivative of x^(−1/2) is 2x^(1/2), so the value is 2."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_604",
+      "subject": "ap_calculus_bc",
+      "unit": "Integration and Accumulation of Change (BC)",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Which improper integral converges?",
+      "choices": [
+        "A) ∫₁^∞ 1/x² dx",
+        "B) ∫₁^∞ 1/x dx",
+        "C) ∫₁^∞ 1 dx",
+        "D) ∫₁^∞ 1/√x dx"
+      ],
+      "correct_answer": "A",
+      "explanation": "∫₁^∞ 1/xᵖ dx converges only when p > 1. Only 1/x² has p > 1 (its value is 1).",
+      "why_wrong": {
+        "B": "p = 1: ln x grows without bound.",
+        "C": "The area under a constant 1 out to infinity is infinite.",
+        "D": "p = 1/2 < 1: 2√x grows without bound."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_605",
+      "subject": "ap_calculus_bc",
+      "unit": "Integration and Accumulation of Change (BC)",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is ∫₀^(π/2) x·cos(x) dx?",
+      "choices": [
+        "A) π/2 + 1",
+        "B) 1",
+        "C) π/2 − 1",
+        "D) π/2"
+      ],
+      "correct_answer": "C",
+      "explanation": "Parts: u = x, dv = cos x dx. x sin x − ∫sin x dx = x sin x + cos x. From 0 to π/2: (π/2 + 0) − (0 + 1) = π/2 − 1.",
+      "why_wrong": {
+        "A": "∫sin x dx = −cos x, so subtracting it gives +cos x; at the limits that's −1, not +1.",
+        "B": "That's only the cos x part, with the sign flipped. Include x sin x = π/2.",
+        "D": "Evaluate the cos x term too: it contributes 0 − 1 = −1."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_701",
+      "subject": "ap_calculus_bc",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Use Euler's method with step 0.5 to estimate y(1) if dy/dx = x + y and y(0) = 1.",
+      "choices": [
+        "A) 2",
+        "B) 3",
+        "C) 2.5",
+        "D) 3.44"
+      ],
+      "correct_answer": "C",
+      "explanation": "Step 1: y(0.5) ≈ 1 + 0.5(0 + 1) = 1.5. Step 2: y(1) ≈ 1.5 + 0.5(0.5 + 1.5) = 2.5.",
+      "why_wrong": {
+        "A": "Recompute the slope at the new point: at (0.5, 1.5) it's 2, not 1.",
+        "B": "Each step adds (step size)·(slope) = 0.5·slope, not the slope itself.",
+        "D": "3.44 is close to the exact value 2e − 2. Euler's method with two steps gives 2.5."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_702",
+      "subject": "ap_calculus_bc",
+      "unit": "Differential Equations",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A population follows dP/dt = 0.4P(1 − P/500) with P(0) = 100. At what population is it growing fastest?",
+      "choices": [
+        "A) 100",
+        "B) 500",
+        "C) 250",
+        "D) 200"
+      ],
+      "correct_answer": "C",
+      "explanation": "Logistic growth is fastest at half the carrying capacity: 500/2 = 250.",
+      "why_wrong": {
+        "A": "100 is where it starts. The rate keeps rising until P = 250.",
+        "B": "500 is the carrying capacity, where growth stops.",
+        "D": "Maximize 0.4P(1 − P/500): the vertex of this parabola is at P = 250."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_801",
+      "subject": "ap_calculus_bc",
+      "unit": "Applications of Integration",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the length of the curve y = (2/3)x^(3/2) from x = 0 to x = 3?",
+      "choices": [
+        "A) 7/3",
+        "B) 16/3",
+        "C) 2√3",
+        "D) 14/3"
+      ],
+      "correct_answer": "D",
+      "explanation": "y′ = √x. Length = ∫₀³ √(1 + x) dx = (2/3)(1 + x)^(3/2) from 0 to 3 = (2/3)(8 − 1) = 14/3.",
+      "why_wrong": {
+        "A": "Integrate (1 + x)^(1/2): multiply by 2/3, don't take half.",
+        "B": "(2/3)(8) = 16/3 forgets to subtract the value at x = 0, (2/3)(1).",
+        "C": "That's the height y(3). Arc length needs ∫√(1 + (y′)²) dx."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_901",
+      "subject": "ap_calculus_bc",
+      "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "If x = t² and y = t³, what is dy/dx at t = 2?",
+      "choices": [
+        "A) 3",
+        "B) 1/3",
+        "C) 4",
+        "D) 12"
+      ],
+      "correct_answer": "A",
+      "explanation": "dy/dx = (dy/dt)/(dx/dt) = 3t²/(2t). At t = 2: 12/4 = 3.",
+      "why_wrong": {
+        "B": "That's (dx/dt)/(dy/dt), flipped.",
+        "C": "4 is dx/dt.",
+        "D": "12 is dy/dt. Divide by dx/dt = 4."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_902",
+      "subject": "ap_calculus_bc",
+      "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A particle moves with x = 3cos(t), y = 3sin(t). What is its speed?",
+      "choices": [
+        "A) 6",
+        "B) 9",
+        "C) 3",
+        "D) 1"
+      ],
+      "correct_answer": "C",
+      "explanation": "Speed = √((dx/dt)² + (dy/dt)²) = √(9sin²t + 9cos²t) = 3.",
+      "why_wrong": {
+        "A": "Speed isn't |dx/dt| + |dy/dt|. Use the Pythagorean form.",
+        "B": "Take the square root: √9 = 3.",
+        "D": "The 3 multiplies both derivatives, so the speed is 3."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_903",
+      "subject": "ap_calculus_bc",
+      "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the graph of the polar equation r = 2cos(θ)?",
+      "choices": [
+        "A) A cardioid",
+        "B) A circle of radius 1 centered at (1, 0)",
+        "C) A line through the origin",
+        "D) A circle of radius 2 centered at the origin"
+      ],
+      "correct_answer": "B",
+      "explanation": "Multiply by r: r² = 2r cos θ, so x² + y² = 2x, which is (x − 1)² + y² = 1.",
+      "why_wrong": {
+        "A": "A cardioid looks like r = 1 + cos θ.",
+        "C": "A line through the origin is θ = constant.",
+        "D": "That's r = 2. Here r changes with θ."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_904",
+      "subject": "ap_calculus_bc",
+      "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the area enclosed by r = 2sin(θ)?",
+      "choices": [
+        "A) π",
+        "B) 4π",
+        "C) π/2",
+        "D) 2π"
+      ],
+      "correct_answer": "A",
+      "explanation": "Area = (1/2)∫₀^π (2sin θ)² dθ = 2∫₀^π sin²θ dθ = 2(π/2) = π. (It's a circle of radius 1.)",
+      "why_wrong": {
+        "B": "Square r: r² = 4sin²θ, then multiply by 1/2 and integrate.",
+        "C": "The circle traces once for θ from 0 to π, not 0 to π/2.",
+        "D": "Polar area has a factor of 1/2: (1/2)∫r² dθ."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_905",
+      "subject": "ap_calculus_bc",
+      "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A particle's position is ⟨t², 2t⟩. What is its speed at t = 1?",
+      "choices": [
+        "A) 4",
+        "B) 2",
+        "C) 2√2",
+        "D) √5"
+      ],
+      "correct_answer": "C",
+      "explanation": "Velocity ⟨2t, 2⟩ = ⟨2, 2⟩ at t = 1. Speed = √(4 + 4) = 2√2.",
+      "why_wrong": {
+        "A": "Speed is √(2² + 2²), not 2 + 2.",
+        "B": "That's only one component.",
+        "D": "√5 is the distance from the origin at t = 1 (position ⟨1, 2⟩), not the speed."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_906",
+      "subject": "ap_calculus_bc",
+      "unit": "Parametric Equations, Polar Coordinates, and Vector-Valued Functions",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the slope dy/dx of the polar curve r = θ at θ = π/2?",
+      "choices": [
+        "A) −2/π",
+        "B) 2/π",
+        "C) 0",
+        "D) π/2"
+      ],
+      "correct_answer": "A",
+      "explanation": "x = θcos θ, y = θsin θ. dy/dθ = sin θ + θcos θ = 1 at π/2. dx/dθ = cos θ − θsin θ = −π/2. Slope = 1/(−π/2) = −2/π.",
+      "why_wrong": {
+        "B": "dx/dθ = cos θ − θsin θ is negative here: −π/2.",
+        "C": "dy/dθ = sin θ + θcos θ = 1 at π/2, not 0.",
+        "D": "π/2 is r at that angle, not the slope."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_1001",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is the sum of Σ (1/3)ⁿ for n = 0 to ∞?",
+      "choices": [
+        "A) 1/3",
+        "B) 3/2",
+        "C) 3",
+        "D) 1/2"
+      ],
+      "correct_answer": "B",
+      "explanation": "Geometric with first term 1 and ratio 1/3: 1/(1 − 1/3) = 3/2.",
+      "why_wrong": {
+        "A": "That's the ratio, not the sum.",
+        "C": "a/(1 − r) = 1/(2/3) = 3/2, not 1/(1/3).",
+        "D": "That's the sum starting at n = 1: (1/3)/(1 − 1/3)."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_1002",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Which series converges?",
+      "choices": [
+        "A) Σ 1/√n",
+        "B) Σ 1/n²",
+        "C) Σ 1/n",
+        "D) Σ n/(n + 1)"
+      ],
+      "correct_answer": "B",
+      "explanation": "p-series Σ 1/nᵖ converges when p > 1. Only 1/n² qualifies.",
+      "why_wrong": {
+        "A": "p = 1/2 ≤ 1, so it diverges.",
+        "C": "The harmonic series (p = 1) diverges.",
+        "D": "The terms approach 1, not 0, so it fails the nth-term test."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_1003",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the coefficient of x³ in the Maclaurin series for sin(x)?",
+      "choices": [
+        "A) 1/2",
+        "B) −1/3",
+        "C) −1/6",
+        "D) 1/6"
+      ],
+      "correct_answer": "C",
+      "explanation": "sin x = x − x³/3! + x⁵/5! − ⋯, so the x³ coefficient is −1/6.",
+      "why_wrong": {
+        "A": "That's a coefficient of cos x's x² term (with the wrong sign), not sin x's x³.",
+        "B": "Divide by 3! = 6, not 3.",
+        "D": "The signs alternate: the x³ term is negative."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_1004",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the radius of convergence of Σ (x − 2)ⁿ/3ⁿ?",
+      "choices": [
+        "A) 1",
+        "B) 3",
+        "C) 1/3",
+        "D) 2"
+      ],
+      "correct_answer": "B",
+      "explanation": "It's geometric with ratio (x − 2)/3. It converges when |x − 2|/3 < 1, i.e. |x − 2| < 3.",
+      "why_wrong": {
+        "A": "That would be Σ (x − 2)ⁿ. The 3ⁿ widens the interval.",
+        "C": "Solve |x − 2|/3 < 1 for |x − 2|: multiply by 3.",
+        "D": "2 is the center, not the radius."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_1005",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "You estimate Σ (−1)ⁿ⁺¹/n² (n = 1 to ∞) using its first 4 terms. What bound does the alternating series error bound give?",
+      "choices": [
+        "A) 1/16",
+        "B) 1/5",
+        "C) 1/25",
+        "D) 1/125"
+      ],
+      "correct_answer": "C",
+      "explanation": "For an alternating series with decreasing terms, the error is at most the first term left out: the 5th, 1/5² = 1/25.",
+      "why_wrong": {
+        "A": "1/16 is the 4th term, which you included. Use the next one.",
+        "B": "Square the 5: the term is 1/n².",
+        "D": "The terms are 1/n², so the 5th is 1/25, not 1/5³."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "bc_1006",
+      "subject": "ap_calculus_bc",
+      "unit": "Infinite Sequences and Series",
+      "unit_number": 10,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the 2nd-degree Taylor polynomial for ln(x) centered at x = 1?",
+      "choices": [
+        "A) x − x²/2",
+        "B) 1 + (x − 1) − (x − 1)²/2",
+        "C) (x − 1) − (x − 1)²/2",
+        "D) (x − 1) + (x − 1)²/2"
+      ],
+      "correct_answer": "C",
+      "explanation": "f(1) = 0, f′(1) = 1, f″(1) = −1. P₂ = 0 + 1(x − 1) + (−1/2)(x − 1)².",
+      "why_wrong": {
+        "A": "Center at 1: use powers of (x − 1), not x.",
+        "B": "ln 1 = 0, so there's no constant term.",
+        "D": "f″(x) = −1/x², so the x² coefficient is negative."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
     }
   ],
   "ap_physics_c_mech": [
@@ -1010,6 +2850,972 @@
       ],
       "bloom_level": "apply",
       "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "pm_101",
+      "subject": "ap_physics_c_mech",
+      "unit": "Kinematics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A car starts from rest and accelerates at 3 m/s² for 4 s. How far does it go?",
+      "choices": [
+        "A) 6 m",
+        "B) 48 m",
+        "C) 24 m",
+        "D) 12 m"
+      ],
+      "correct_answer": "C",
+      "explanation": "x = ½at² = ½(3)(4²) = 24 m.",
+      "why_wrong": {
+        "A": "Square the time: t² = 16.",
+        "B": "Don't forget the ½ in ½at².",
+        "D": "12 m/s is its final speed, not the distance."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_102",
+      "subject": "ap_physics_c_mech",
+      "unit": "Kinematics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A particle's position is x(t) = 4t³ − 2t (meters, seconds). What is its acceleration at t = 1 s?",
+      "choices": [
+        "A) 12 m/s²",
+        "B) 10 m/s²",
+        "C) 2 m/s²",
+        "D) 24 m/s²"
+      ],
+      "correct_answer": "D",
+      "explanation": "v = 12t² − 2, a = 24t. At t = 1, a = 24 m/s².",
+      "why_wrong": {
+        "A": "The second derivative of 4t³ is 24t, not 12t.",
+        "B": "10 m/s is the velocity at t = 1. Differentiate again.",
+        "C": "2 m is the position at t = 1."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_103",
+      "subject": "ap_physics_c_mech",
+      "unit": "Kinematics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A ball is thrown straight up at 19.6 m/s. How long until it reaches the top? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 9.8 s",
+        "B) 1 s",
+        "C) 2 s",
+        "D) 4 s"
+      ],
+      "correct_answer": "C",
+      "explanation": "At the top v = 0: 0 = 19.6 − 9.8t, so t = 2 s.",
+      "why_wrong": {
+        "A": "Divide the speed by g; don't use g itself as the time.",
+        "B": "Divide 19.6 by 9.8: 2 s.",
+        "D": "4 s is the full trip up and back down."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_104",
+      "subject": "ap_physics_c_mech",
+      "unit": "Kinematics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "An object has velocity v(t) = 3t² m/s and starts at x = 2 m. Where is it at t = 2 s?",
+      "choices": [
+        "A) 10 m",
+        "B) 14 m",
+        "C) 12 m",
+        "D) 8 m"
+      ],
+      "correct_answer": "A",
+      "explanation": "x(t) = 2 + ∫₀ᵗ 3t² dt = 2 + t³. At t = 2: 10 m.",
+      "why_wrong": {
+        "B": "That adds v(2) = 12 to the start. Integrate the velocity instead.",
+        "C": "12 m/s is the velocity at t = 2.",
+        "D": "8 m is the displacement. Add the starting position, 2 m."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_105",
+      "subject": "ap_physics_c_mech",
+      "unit": "Kinematics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A ball rolls off a 20 m cliff at 15 m/s horizontally. How far from the base does it land? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 15 m",
+        "B) 21.4 m",
+        "C) 30.3 m",
+        "D) 60.6 m"
+      ],
+      "correct_answer": "C",
+      "explanation": "Fall time: 20 = ½(9.8)t², t = 2.02 s. Horizontal distance = 15 × 2.02 = 30.3 m.",
+      "why_wrong": {
+        "A": "That assumes a 1 s fall.",
+        "B": "That uses t = √(20/9.8). The fall formula is y = ½gt², so t = √(2·20/9.8).",
+        "D": "Horizontal speed stays 15 m/s; don't double the distance."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_106",
+      "subject": "ap_physics_c_mech",
+      "unit": "Kinematics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What does the area under a velocity–time graph tell you?",
+      "choices": [
+        "A) The speed",
+        "B) The acceleration",
+        "C) The jerk",
+        "D) The displacement"
+      ],
+      "correct_answer": "D",
+      "explanation": "Area = ∫v dt = Δx, the displacement.",
+      "why_wrong": {
+        "A": "The height of the graph is the velocity; the area adds it up over time.",
+        "B": "Acceleration is the slope of a velocity–time graph, not the area.",
+        "C": "Jerk is the rate of change of acceleration, unrelated to this area."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_107",
+      "subject": "ap_physics_c_mech",
+      "unit": "Kinematics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A particle has a(t) = 6t m/s², v(0) = 2 m/s, x(0) = 0. Where is it at t = 2 s?",
+      "choices": [
+        "A) 10 m",
+        "B) 12 m",
+        "C) 16 m",
+        "D) 8 m"
+      ],
+      "correct_answer": "B",
+      "explanation": "v = 3t² + 2, x = t³ + 2t. x(2) = 8 + 4 = 12 m.",
+      "why_wrong": {
+        "A": "v(2) = 14 m/s; x(2) = 8 + 4 = 12 m.",
+        "C": "Integrate 3t² to t³ (not 2t³).",
+        "D": "That's t³ alone. Include the 2t from the starting velocity."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_201",
+      "subject": "ap_physics_c_mech",
+      "unit": "Newton's Laws of Motion",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A 20 N force pushes a 5 kg box on a frictionless floor. What is its acceleration?",
+      "choices": [
+        "A) 4 m/s²",
+        "B) 20 m/s²",
+        "C) 100 m/s²",
+        "D) 0.25 m/s²"
+      ],
+      "correct_answer": "A",
+      "explanation": "a = F/m = 20/5 = 4 m/s².",
+      "why_wrong": {
+        "B": "20 N is the force, not the acceleration.",
+        "C": "That multiplies F and m. a = F/m.",
+        "D": "That's m/F, upside down."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_202",
+      "subject": "ap_physics_c_mech",
+      "unit": "Newton's Laws of Motion",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A block slides down a frictionless 30° ramp. What is its acceleration? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 9.8 m/s²",
+        "B) 2.45 m/s²",
+        "C) 4.9 m/s²",
+        "D) 8.49 m/s²"
+      ],
+      "correct_answer": "C",
+      "explanation": "Along the ramp: a = g sin 30° = 9.8 × 0.5 = 4.9 m/s².",
+      "why_wrong": {
+        "A": "Only the component along the ramp accelerates it.",
+        "B": "sin 30° = 0.5, so a = 4.9, not half of that.",
+        "D": "That's g cos 30°, the part of gravity pressing into the ramp."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_203",
+      "subject": "ap_physics_c_mech",
+      "unit": "Newton's Laws of Motion",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "An Atwood machine hangs 3 kg and 5 kg masses over a light pulley. What is the acceleration? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 6.53 m/s²",
+        "B) 3.92 m/s²",
+        "C) 9.8 m/s²",
+        "D) 2.45 m/s²"
+      ],
+      "correct_answer": "D",
+      "explanation": "a = (m₂ − m₁)g/(m₁ + m₂) = (2)(9.8)/8 = 2.45 m/s².",
+      "why_wrong": {
+        "A": "That divides by the 3 kg mass. Divide by the total, 8 kg.",
+        "B": "Divide by the total mass, 8 kg, not 5 kg.",
+        "C": "The heavier side is slowed by the lighter one; it's not free fall."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_204",
+      "subject": "ap_physics_c_mech",
+      "unit": "Newton's Laws of Motion",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 60 kg person rides an elevator accelerating upward at 2 m/s². What normal force does the floor exert? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 120 N",
+        "B) 708 N",
+        "C) 588 N",
+        "D) 468 N"
+      ],
+      "correct_answer": "B",
+      "explanation": "N − mg = ma, so N = m(g + a) = 60(11.8) = 708 N.",
+      "why_wrong": {
+        "A": "120 N is only the net force, ma.",
+        "C": "588 N is the weight; the floor pushes harder when accelerating up.",
+        "D": "That's m(g − a), for accelerating down."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_205",
+      "subject": "ap_physics_c_mech",
+      "unit": "Newton's Laws of Motion",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A 4 kg block is pulled by a 30 N horizontal force. μk = 0.25. What is its acceleration? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 2.45 m/s²",
+        "B) 7.5 m/s²",
+        "C) 5.05 m/s²",
+        "D) 10.05 m/s²"
+      ],
+      "correct_answer": "C",
+      "explanation": "Friction = μmg = 0.25(4)(9.8) = 9.8 N. a = (30 − 9.8)/4 = 5.05 m/s².",
+      "why_wrong": {
+        "A": "That's the friction force divided by mass.",
+        "B": "Subtract friction before dividing by mass.",
+        "D": "Friction opposes the motion; subtract it."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_206",
+      "subject": "ap_physics_c_mech",
+      "unit": "Newton's Laws of Motion",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A 2 kg object falls with air drag F = −bv, b = 4 kg/s. What is its terminal speed? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 9.8 m/s",
+        "B) 19.6 m/s",
+        "C) 4.9 m/s",
+        "D) 0.5 m/s"
+      ],
+      "correct_answer": "C",
+      "explanation": "At terminal speed drag balances weight: bv = mg, v = (2)(9.8)/4 = 4.9 m/s.",
+      "why_wrong": {
+        "A": "That's g. Use v = mg/b.",
+        "B": "That's mg itself. Divide by b.",
+        "D": "That's m/b."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_207",
+      "subject": "ap_physics_c_mech",
+      "unit": "Newton's Laws of Motion",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A book rests on a table. By Newton's third law, what is the partner of Earth's gravitational pull on the book?",
+      "choices": [
+        "A) Friction on the book",
+        "B) The table's normal force on the book",
+        "C) The book's push on the table",
+        "D) The book's gravitational pull on Earth"
+      ],
+      "correct_answer": "D",
+      "explanation": "Third-law pairs are the same type of force acting on two different objects: Earth pulls the book, the book pulls Earth.",
+      "why_wrong": {
+        "A": "No friction acts on a resting book with no sideways push.",
+        "B": "It's equal and opposite here, but it acts on the same object (the book) and is a different kind of force.",
+        "C": "That's the partner of the normal force, not of gravity."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_301",
+      "subject": "ap_physics_c_mech",
+      "unit": "Work, Energy, and Power",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A 10 N force at 60° to the motion pulls a box 5 m. How much work does it do?",
+      "choices": [
+        "A) 50 J",
+        "B) 25 J",
+        "C) 2 J",
+        "D) 43.3 J"
+      ],
+      "correct_answer": "B",
+      "explanation": "W = Fd cos θ = 10(5)(0.5) = 25 J.",
+      "why_wrong": {
+        "A": "Only the component along the motion does work: multiply by cos 60°.",
+        "C": "Multiply F and d, don't divide.",
+        "D": "That uses sin 60°; work uses cos θ."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_302",
+      "subject": "ap_physics_c_mech",
+      "unit": "Work, Energy, and Power",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A spring with k = 200 N/m is compressed 0.1 m. How much energy does it store?",
+      "choices": [
+        "A) 1 J",
+        "B) 2 J",
+        "C) 10 J",
+        "D) 20 J"
+      ],
+      "correct_answer": "A",
+      "explanation": "U = ½kx² = ½(200)(0.01) = 1 J.",
+      "why_wrong": {
+        "B": "Don't forget the ½.",
+        "C": "Square the compression: x² = 0.01.",
+        "D": "20 N is the spring force kx, not the energy."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_303",
+      "subject": "ap_physics_c_mech",
+      "unit": "Work, Energy, and Power",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A block slides from rest down a frictionless slope, dropping 5 m. How fast is it going at the bottom? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 49 m/s",
+        "B) 9.9 m/s",
+        "C) 98 m/s",
+        "D) 7 m/s"
+      ],
+      "correct_answer": "B",
+      "explanation": "mgh = ½mv², so v = √(2gh) = √(98) = 9.9 m/s.",
+      "why_wrong": {
+        "A": "That's gh. Use v = √(2gh).",
+        "C": "Take the square root of 2gh.",
+        "D": "That's √(gh). Keep the 2: v = √(2gh)."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_304",
+      "subject": "ap_physics_c_mech",
+      "unit": "Work, Energy, and Power",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A motor lifts 50 kg up 4 m in 2 s at constant speed. What is its power output? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 1960 W",
+        "B) 980 W",
+        "C) 100 W",
+        "D) 400 W"
+      ],
+      "correct_answer": "B",
+      "explanation": "P = mgh/t = (50)(9.8)(4)/2 = 980 W.",
+      "why_wrong": {
+        "A": "Divide the work by the time, 2 s.",
+        "C": "That's mh/t without g.",
+        "D": "That forgets g in the work, mgh."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_305",
+      "subject": "ap_physics_c_mech",
+      "unit": "Work, Energy, and Power",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A force F(x) = 3x² N acts from x = 0 to x = 2 m. How much work does it do?",
+      "choices": [
+        "A) 12 J",
+        "B) 8 J",
+        "C) 6 J",
+        "D) 24 J"
+      ],
+      "correct_answer": "B",
+      "explanation": "W = ∫₀² 3x² dx = x³ from 0 to 2 = 8 J.",
+      "why_wrong": {
+        "A": "12 N is the force at x = 2. Work is the integral.",
+        "C": "∫3x² dx = x³, evaluated at 2 gives 8.",
+        "D": "That's F(2) × 2 m, which assumes a constant force."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_306",
+      "subject": "ap_physics_c_mech",
+      "unit": "Work, Energy, and Power",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A particle has potential energy U(x) = 4x² − x⁴ (joules, meters). What force acts on it at x = 1 m?",
+      "choices": [
+        "A) 4 N",
+        "B) −8 N",
+        "C) 3 N",
+        "D) −4 N"
+      ],
+      "correct_answer": "D",
+      "explanation": "F = −dU/dx = −(8x − 4x³) = −(8 − 4) = −4 N.",
+      "why_wrong": {
+        "A": "F = −dU/dx: keep the minus sign.",
+        "B": "Include the −4x³ term: 8 − 4 = 4, so F = −4 N.",
+        "C": "3 J is U(1), not the force."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_307",
+      "subject": "ap_physics_c_mech",
+      "unit": "Work, Energy, and Power",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 2 kg ball speeds up from 3 m/s to 5 m/s. How much net work was done on it?",
+      "choices": [
+        "A) 64 J",
+        "B) 4 J",
+        "C) 34 J",
+        "D) 16 J"
+      ],
+      "correct_answer": "D",
+      "explanation": "W = ΔKE = ½(2)(5²) − ½(2)(3²) = 25 − 9 = 16 J.",
+      "why_wrong": {
+        "A": "Don't forget the ½ and the subtraction.",
+        "B": "That uses the change in speed, 2 m/s, squared. Square each speed first.",
+        "C": "Subtract the initial kinetic energy, don't add it."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_401",
+      "subject": "ap_physics_c_mech",
+      "unit": "Systems of Particles and Linear Momentum",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is the momentum of a 3 kg object moving at 4 m/s?",
+      "choices": [
+        "A) 12 kg·m/s",
+        "B) 0.75 kg·m/s",
+        "C) 7 kg·m/s",
+        "D) 24 kg·m/s"
+      ],
+      "correct_answer": "A",
+      "explanation": "p = mv = 3 × 4 = 12 kg·m/s.",
+      "why_wrong": {
+        "B": "That's m/v.",
+        "C": "Multiply, don't add.",
+        "D": "That's mv², twice the kinetic energy."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_402",
+      "subject": "ap_physics_c_mech",
+      "unit": "Systems of Particles and Linear Momentum",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 2 kg cart at 6 m/s hits a 4 kg cart at rest and they stick. How fast do they move together?",
+      "choices": [
+        "A) 4 m/s",
+        "B) 6 m/s",
+        "C) 3 m/s",
+        "D) 2 m/s"
+      ],
+      "correct_answer": "D",
+      "explanation": "Momentum is conserved: 2(6) = 6v, so v = 2 m/s.",
+      "why_wrong": {
+        "A": "12 kg·m/s ÷ 6 kg = 2 m/s.",
+        "B": "The stuck pair is heavier, so it moves slower.",
+        "C": "Divide by the total mass, 6 kg, not 4 kg."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_403",
+      "subject": "ap_physics_c_mech",
+      "unit": "Systems of Particles and Linear Momentum",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A force F(t) = 6t N acts from t = 0 to t = 2 s. What impulse does it deliver?",
+      "choices": [
+        "A) 12 N·s",
+        "B) 3 N·s",
+        "C) 6 N·s",
+        "D) 24 N·s"
+      ],
+      "correct_answer": "A",
+      "explanation": "J = ∫F dt = ∫₀² 6t dt = 3t² from 0 to 2 = 12 N·s.",
+      "why_wrong": {
+        "B": "3t² at t = 2 is 12.",
+        "C": "Integrate 6t to 3t², then evaluate at 2.",
+        "D": "That's F(2) × 2 s, which assumes a constant force."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_404",
+      "subject": "ap_physics_c_mech",
+      "unit": "Systems of Particles and Linear Momentum",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 2 kg mass sits at x = 0 and a 6 kg mass at x = 4 m. Where is the center of mass?",
+      "choices": [
+        "A) 3 m",
+        "B) 4 m",
+        "C) 2 m",
+        "D) 1 m"
+      ],
+      "correct_answer": "A",
+      "explanation": "x_cm = (2·0 + 6·4)/(2 + 6) = 24/8 = 3 m.",
+      "why_wrong": {
+        "B": "It's pulled toward the 6 kg mass but not all the way.",
+        "C": "The midpoint ignores the masses. It shifts toward the heavier one.",
+        "D": "That puts the weights on the wrong ends."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_405",
+      "subject": "ap_physics_c_mech",
+      "unit": "Systems of Particles and Linear Momentum",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A ball moving at v hits an identical ball at rest in a head-on elastic collision. What happens?",
+      "choices": [
+        "A) The first ball stops; the second moves at v",
+        "B) Both stop",
+        "C) Both move at v/2",
+        "D) The first bounces back at v"
+      ],
+      "correct_answer": "A",
+      "explanation": "Equal masses in a head-on elastic collision swap velocities: that conserves both momentum and kinetic energy.",
+      "why_wrong": {
+        "B": "Momentum mv can't disappear.",
+        "C": "That conserves momentum but loses half the kinetic energy (that's a perfectly inelastic result).",
+        "D": "Then momentum would go from mv to −mv + (something), and energy wouldn't balance."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_406",
+      "subject": "ap_physics_c_mech",
+      "unit": "Systems of Particles and Linear Momentum",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A 2 m rod has linear density λ = 3x kg/m (x from one end). Where is its center of mass?",
+      "choices": [
+        "A) 3/2 m",
+        "B) 1 m",
+        "C) 4/3 m",
+        "D) 2/3 m"
+      ],
+      "correct_answer": "C",
+      "explanation": "x_cm = ∫xλ dx / ∫λ dx = ∫₀² 3x² dx / ∫₀² 3x dx = 8/6 = 4/3 m.",
+      "why_wrong": {
+        "A": "∫3x² dx = 8 and ∫3x dx = 6, so 8/6.",
+        "B": "1 m is the middle, true only for a uniform rod. Here it's heavier toward x = 2.",
+        "D": "That's measured from the wrong end."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_407",
+      "subject": "ap_physics_c_mech",
+      "unit": "Systems of Particles and Linear Momentum",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 5 kg object at rest explodes into 2 kg moving right at 6 m/s and a 3 kg piece. What is the 3 kg piece's velocity?",
+      "choices": [
+        "A) 4 m/s left",
+        "B) 4 m/s right",
+        "C) 2.4 m/s left",
+        "D) 6 m/s left"
+      ],
+      "correct_answer": "A",
+      "explanation": "Total momentum stays 0: 2(6) + 3v = 0, so v = −4 m/s (left).",
+      "why_wrong": {
+        "B": "The pieces must move in opposite directions to keep the total momentum zero.",
+        "C": "Divide 12 kg·m/s by the 3 kg piece, not by 5 kg.",
+        "D": "The heavier piece moves slower: 12/3 = 4 m/s."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_501",
+      "subject": "ap_physics_c_mech",
+      "unit": "Rotation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A 20 N force is applied perpendicular to a wrench 0.5 m from the bolt. What is the torque?",
+      "choices": [
+        "A) 20 N·m",
+        "B) 40 N·m",
+        "C) 10 N·m",
+        "D) 0.025 N·m"
+      ],
+      "correct_answer": "C",
+      "explanation": "τ = rF = 0.5 × 20 = 10 N·m.",
+      "why_wrong": {
+        "A": "Multiply by the lever arm, 0.5 m.",
+        "B": "That's F/r. Torque is r × F.",
+        "D": "That's r/F."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_502",
+      "subject": "ap_physics_c_mech",
+      "unit": "Rotation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A wheel starts from rest with angular acceleration 2 rad/s². What is its angular speed after 5 s?",
+      "choices": [
+        "A) 25 rad/s",
+        "B) 50 rad/s",
+        "C) 2.5 rad/s",
+        "D) 10 rad/s"
+      ],
+      "correct_answer": "D",
+      "explanation": "ω = αt = 2 × 5 = 10 rad/s.",
+      "why_wrong": {
+        "A": "25 rad is the angle turned, ½αt².",
+        "B": "That's αt².",
+        "C": "Multiply α by t."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_503",
+      "subject": "ap_physics_c_mech",
+      "unit": "Rotation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the moment of inertia of a uniform 3 kg rod, 2 m long, about one end? (I = (1/3)ML²)",
+      "choices": [
+        "A) 1 kg·m²",
+        "B) 6 kg·m²",
+        "C) 12 kg·m²",
+        "D) 4 kg·m²"
+      ],
+      "correct_answer": "D",
+      "explanation": "I = (1/3)(3)(2²) = 4 kg·m².",
+      "why_wrong": {
+        "A": "That's (1/12)ML², the value about the center.",
+        "B": "Use 1/3, not 1/2.",
+        "C": "That's ML², as if all the mass were at the end."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_504",
+      "subject": "ap_physics_c_mech",
+      "unit": "Rotation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A solid disk rolls without slipping from rest down a ramp, dropping 3 m. How fast is it going at the bottom? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 5.42 m/s",
+        "B) 6.26 m/s",
+        "C) 8.85 m/s",
+        "D) 7.67 m/s"
+      ],
+      "correct_answer": "B",
+      "explanation": "mgh = ½mv² + ½(½mr²)(v/r)² = ¾mv². So v = √(4gh/3) = √(39.2) = 6.26 m/s.",
+      "why_wrong": {
+        "A": "That's √(gh), the answer for a hoop (I = mr²), not a solid disk.",
+        "C": "Rolling objects end up slower than √(2gh), not faster.",
+        "D": "That's √(2gh), for sliding without friction. Rolling stores some energy as spin."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_505",
+      "subject": "ap_physics_c_mech",
+      "unit": "Rotation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A spinning skater pulls in her arms, halving her moment of inertia. What happens to her angular speed?",
+      "choices": [
+        "A) It doubles",
+        "B) It stays the same",
+        "C) It quadruples",
+        "D) It halves"
+      ],
+      "correct_answer": "A",
+      "explanation": "No outside torque, so L = Iω is conserved. Halve I and ω doubles.",
+      "why_wrong": {
+        "B": "Angular momentum is conserved, not angular speed.",
+        "C": "L = Iω: halving I doubles ω, it doesn't quadruple it.",
+        "D": "I and ω trade off: smaller I means faster spin."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_506",
+      "subject": "ap_physics_c_mech",
+      "unit": "Rotation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A solid disk (m = 4 kg, r = 0.5 m) spins at 10 rad/s. What is its rotational kinetic energy?",
+      "choices": [
+        "A) 12.5 J",
+        "B) 100 J",
+        "C) 50 J",
+        "D) 25 J"
+      ],
+      "correct_answer": "D",
+      "explanation": "I = ½mr² = ½(4)(0.25) = 0.5 kg·m². KE = ½Iω² = ½(0.5)(100) = 25 J.",
+      "why_wrong": {
+        "A": "Square ω: ω² = 100.",
+        "B": "That drops both halves.",
+        "C": "That uses I = mr², a hoop."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_507",
+      "subject": "ap_physics_c_mech",
+      "unit": "Rotation",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A uniform 2 kg rod 3 m long rotates about an axis 0.5 m from its center. What is its moment of inertia?",
+      "choices": [
+        "A) 6 kg·m²",
+        "B) 2.5 kg·m²",
+        "C) 1.5 kg·m²",
+        "D) 2 kg·m²"
+      ],
+      "correct_answer": "D",
+      "explanation": "Parallel axis: I = (1/12)ML² + Md² = (1/12)(2)(9) + 2(0.25) = 1.5 + 0.5 = 2 kg·m².",
+      "why_wrong": {
+        "A": "That's (1/3)ML², about an end.",
+        "B": "d² = 0.25, so Md² = 0.5, not 1.",
+        "C": "That's the center value. Add Md² for the shifted axis."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_601",
+      "subject": "ap_physics_c_mech",
+      "unit": "Oscillations",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A 0.5 kg mass on a spring with k = 50 N/m oscillates. What is the period?",
+      "choices": [
+        "A) 0.628 s",
+        "B) 6.28 s",
+        "C) 0.0628 s",
+        "D) 0.1 s"
+      ],
+      "correct_answer": "A",
+      "explanation": "T = 2π√(m/k) = 2π√(0.01) = 0.2π ≈ 0.628 s.",
+      "why_wrong": {
+        "B": "√0.01 = 0.1, so T = 0.628, not 6.28.",
+        "C": "Take the square root of m/k.",
+        "D": "That's √(m/k). Multiply by 2π."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_602",
+      "subject": "ap_physics_c_mech",
+      "unit": "Oscillations",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the period of a simple pendulum 2.45 m long? Use g = 9.8 m/s².",
+      "choices": [
+        "A) 6.28 s",
+        "B) 3.14 s",
+        "C) 0.5 s",
+        "D) 1.57 s"
+      ],
+      "correct_answer": "B",
+      "explanation": "T = 2π√(L/g) = 2π√(0.25) = 2π(0.5) = π ≈ 3.14 s.",
+      "why_wrong": {
+        "A": "√0.25 = 0.5.",
+        "C": "0.5 s is √(L/g). Multiply by 2π.",
+        "D": "Multiply by 2π, not π."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_603",
+      "subject": "ap_physics_c_mech",
+      "unit": "Oscillations",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "An oscillator follows x(t) = 0.2cos(5t) (meters, seconds). What is its maximum speed?",
+      "choices": [
+        "A) 1 m/s",
+        "B) 25 m/s",
+        "C) 0.2 m/s",
+        "D) 5 m/s"
+      ],
+      "correct_answer": "A",
+      "explanation": "v = −0.2(5)sin(5t), so v_max = Aω = 0.2 × 5 = 1 m/s.",
+      "why_wrong": {
+        "B": "That's ω².",
+        "C": "0.2 m is the amplitude.",
+        "D": "5 rad/s is ω. Multiply by A."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_604",
+      "subject": "ap_physics_c_mech",
+      "unit": "Oscillations",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "For x(t) = 0.2cos(5t), what is the maximum acceleration?",
+      "choices": [
+        "A) 5 m/s²",
+        "B) 25 m/s²",
+        "C) 1 m/s²",
+        "D) 0.2 m/s²"
+      ],
+      "correct_answer": "A",
+      "explanation": "a_max = Aω² = 0.2 × 25 = 5 m/s².",
+      "why_wrong": {
+        "B": "Multiply ω² by the amplitude 0.2.",
+        "C": "That's Aω, the maximum speed.",
+        "D": "That's the amplitude."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_605",
+      "subject": "ap_physics_c_mech",
+      "unit": "Oscillations",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A 1 kg mass on a spring (k = 100 N/m) oscillates with amplitude 0.1 m. How fast is it moving at x = 0.05 m?",
+      "choices": [
+        "A) 0.5 m/s",
+        "B) 0.866 m/s",
+        "C) 0.75 m/s",
+        "D) 1 m/s"
+      ],
+      "correct_answer": "B",
+      "explanation": "½mv² = ½k(A² − x²): v = √(100(0.01 − 0.0025)/1) = √0.75 = 0.866 m/s.",
+      "why_wrong": {
+        "A": "Speed doesn't scale linearly with position. Use energy.",
+        "C": "0.75 is v². Take the square root.",
+        "D": "1 m/s is the maximum speed, at x = 0."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_606",
+      "subject": "ap_physics_c_mech",
+      "unit": "Oscillations",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "The mass on a spring is doubled. What happens to the period?",
+      "choices": [
+        "A) It doubles",
+        "B) It is unchanged",
+        "C) It halves",
+        "D) It is multiplied by √2"
+      ],
+      "correct_answer": "D",
+      "explanation": "T = 2π√(m/k), so doubling m multiplies T by √2.",
+      "why_wrong": {
+        "A": "T depends on √m, not m.",
+        "B": "That's true for a pendulum's mass, not a spring's.",
+        "C": "More mass means slower oscillation, a longer period."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pm_607",
+      "subject": "ap_physics_c_mech",
+      "unit": "Oscillations",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A uniform rod 1.5 m long swings from one end as a physical pendulum. What is its period? (I = (1/3)ML²) Use g = 9.8 m/s².",
+      "choices": [
+        "A) 1.74 s",
+        "B) 3.48 s",
+        "C) 2.01 s",
+        "D) 2.46 s"
+      ],
+      "correct_answer": "C",
+      "explanation": "T = 2π√(I/(mgd)) with d = L/2: T = 2π√((1/3)L²/(g·L/2)) = 2π√(2L/(3g)) = 2.01 s.",
+      "why_wrong": {
+        "A": "That treats it as a point mass at the center (length 0.75 m).",
+        "B": "That uses I = ML², as if all the mass were at the far end.",
+        "D": "That treats it as a simple pendulum of length 1.5 m."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
     }
   ],
   "ap_physics_c_em": [
@@ -1279,6 +4085,811 @@
       ],
       "bloom_level": "analyze",
       "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "pe_101",
+      "subject": "ap_physics_c_em",
+      "unit": "Electrostatics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is the force between a 2 μC charge and a 3 μC charge 0.3 m apart? Use k = 9 × 10⁹ N·m²/C².",
+      "choices": [
+        "A) 0.6 N",
+        "B) 1.8 N",
+        "C) 0.18 N",
+        "D) 6 N"
+      ],
+      "correct_answer": "A",
+      "explanation": "F = kq₁q₂/r² = (9 × 10⁹)(6 × 10⁻¹²)/0.09 = 0.6 N.",
+      "why_wrong": {
+        "B": "Recheck the division: kq₁q₂ = 0.054, and 0.054 ÷ 0.09 = 0.6.",
+        "C": "Square the distance: r² = 0.09, not 0.3.",
+        "D": "Check the powers of ten: μC is 10⁻⁶ C."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_102",
+      "subject": "ap_physics_c_em",
+      "unit": "Electrostatics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the electric field 2 m from a 4 μC point charge? Use k = 9 × 10⁹ N·m²/C².",
+      "choices": [
+        "A) 9000 N/C",
+        "B) 36000 N/C",
+        "C) 4500 N/C",
+        "D) 18000 N/C"
+      ],
+      "correct_answer": "A",
+      "explanation": "E = kq/r² = (9 × 10⁹)(4 × 10⁻⁶)/4 = 9000 N/C.",
+      "why_wrong": {
+        "B": "That forgets to divide by r² at all.",
+        "C": "Field doesn't have a ½ in it.",
+        "D": "That divides by r = 2. Use r² = 4."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_103",
+      "subject": "ap_physics_c_em",
+      "unit": "Electrostatics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the electric potential 3 m from a 6 nC point charge? Use k = 9 × 10⁹ N·m²/C².",
+      "choices": [
+        "A) 6 V",
+        "B) 54 V",
+        "C) 2 V",
+        "D) 18 V"
+      ],
+      "correct_answer": "D",
+      "explanation": "V = kq/r = (9 × 10⁹)(6 × 10⁻⁹)/3 = 18 V.",
+      "why_wrong": {
+        "A": "That divides by r² = 9. Potential uses r, not r².",
+        "B": "Divide by r = 3.",
+        "C": "That's 6/3, leaving out k and the 10⁻⁹. kq = 54 V·m, and 54/3 = 18."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_104",
+      "subject": "ap_physics_c_em",
+      "unit": "Electrostatics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Inside a uniformly charged solid insulating sphere, how does the field depend on distance r from the center?",
+      "choices": [
+        "A) E is constant",
+        "B) E grows in proportion to r",
+        "C) E is zero",
+        "D) E falls off as 1/r²"
+      ],
+      "correct_answer": "B",
+      "explanation": "Gauss's law: the charge enclosed grows like r³ and the surface area like r², so E ∝ r³/r² = r.",
+      "why_wrong": {
+        "A": "The enclosed charge changes with r, so E does too.",
+        "C": "E = 0 inside a conductor. An insulator holds charge throughout its volume.",
+        "D": "1/r² is the field outside the sphere."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_105",
+      "subject": "ap_physics_c_em",
+      "unit": "Electrostatics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "How much work does it take to move a 2 μC charge from a point at 100 V to a point at 300 V?",
+      "choices": [
+        "A) 8 × 10⁻⁴ J",
+        "B) 2 × 10⁻⁴ J",
+        "C) 6 × 10⁻⁴ J",
+        "D) 4 × 10⁻⁴ J"
+      ],
+      "correct_answer": "D",
+      "explanation": "W = qΔV = (2 × 10⁻⁶)(200) = 4 × 10⁻⁴ J.",
+      "why_wrong": {
+        "A": "That adds the potentials. Use the difference.",
+        "B": "That uses 100 V. Use the difference, 300 − 100 = 200 V.",
+        "C": "That uses 300 V. Use the difference."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_106",
+      "subject": "ap_physics_c_em",
+      "unit": "Electrostatics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the field 0.5 m from a long line of charge with λ = 2 μC/m? Use k = 9 × 10⁹ N·m²/C².",
+      "choices": [
+        "A) 1.8 × 10⁴ N/C",
+        "B) 7.2 × 10⁴ N/C",
+        "C) 1.44 × 10⁵ N/C",
+        "D) 3.6 × 10⁴ N/C"
+      ],
+      "correct_answer": "B",
+      "explanation": "Gauss's law gives E = 2kλ/r = 2(9 × 10⁹)(2 × 10⁻⁶)/0.5 = 7.2 × 10⁴ N/C.",
+      "why_wrong": {
+        "A": "That leaves out r. E = 2kλ/r.",
+        "C": "That divides by r² = 0.25. A line's field falls off as 1/r, so divide by r = 0.5.",
+        "D": "For a line, E = 2kλ/r. That drops the 2."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_107",
+      "subject": "ap_physics_c_em",
+      "unit": "Electrostatics",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "The potential along x is V(x) = 5x² volts. What is the electric field at x = 2 m?",
+      "choices": [
+        "A) −20 V/m",
+        "B) 10 V/m",
+        "C) −10 V/m",
+        "D) 20 V/m"
+      ],
+      "correct_answer": "A",
+      "explanation": "E = −dV/dx = −10x = −20 V/m at x = 2.",
+      "why_wrong": {
+        "B": "Both the sign and the factor of x are off.",
+        "C": "dV/dx = 10x = 20 at x = 2.",
+        "D": "E = −dV/dx: keep the minus sign."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_201",
+      "subject": "ap_physics_c_em",
+      "unit": "Conductors, Capacitors, Dielectrics",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A 4 μF capacitor is connected to 10 V. How much charge does it hold?",
+      "choices": [
+        "A) 400 μC",
+        "B) 2.5 μC",
+        "C) 0.4 μC",
+        "D) 40 μC"
+      ],
+      "correct_answer": "D",
+      "explanation": "Q = CV = 4 μF × 10 V = 40 μC.",
+      "why_wrong": {
+        "A": "4 × 10 = 40, not 400.",
+        "B": "That's V/C. Q = CV.",
+        "C": "That's C/V."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_202",
+      "subject": "ap_physics_c_em",
+      "unit": "Conductors, Capacitors, Dielectrics",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "How much energy is stored in a 2 μF capacitor at 100 V?",
+      "choices": [
+        "A) 100 J",
+        "B) 0.01 J",
+        "C) 0.0002 J",
+        "D) 0.02 J"
+      ],
+      "correct_answer": "B",
+      "explanation": "U = ½CV² = ½(2 × 10⁻⁶)(10⁴) = 0.01 J.",
+      "why_wrong": {
+        "A": "Convert μF to F: 2 × 10⁻⁶.",
+        "C": "Square the voltage: 100² = 10⁴.",
+        "D": "Don't forget the ½."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_203",
+      "subject": "ap_physics_c_em",
+      "unit": "Conductors, Capacitors, Dielectrics",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the equivalent capacitance of 3 μF and 6 μF in series?",
+      "choices": [
+        "A) 4.5 μF",
+        "B) 18 μF",
+        "C) 9 μF",
+        "D) 2 μF"
+      ],
+      "correct_answer": "D",
+      "explanation": "Series capacitors: 1/C = 1/3 + 1/6 = 1/2, so C = 2 μF.",
+      "why_wrong": {
+        "A": "That's their average.",
+        "B": "That's their product.",
+        "C": "Capacitors add directly in parallel, not series."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_204",
+      "subject": "ap_physics_c_em",
+      "unit": "Conductors, Capacitors, Dielectrics",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A capacitor stays connected to a battery while a dielectric with κ = 3 is slid in. What happens to its charge?",
+      "choices": [
+        "A) It goes to zero",
+        "B) It drops to one third",
+        "C) It triples",
+        "D) It stays the same"
+      ],
+      "correct_answer": "C",
+      "explanation": "C becomes κC = 3C. The battery holds V fixed, so Q = CV triples.",
+      "why_wrong": {
+        "A": "The battery keeps it charged.",
+        "B": "That would happen to V if the capacitor were disconnected. Here V is fixed.",
+        "D": "Charge stays the same only if the capacitor is disconnected."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_205",
+      "subject": "ap_physics_c_em",
+      "unit": "Conductors, Capacitors, Dielectrics",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A parallel-plate capacitor has plates of area 0.02 m² that are 1 mm apart. What is its capacitance? (ε₀ = 8.85 × 10⁻¹² F/m)",
+      "choices": [
+        "A) 1.77 × 10⁻¹³ F",
+        "B) 8.85 × 10⁻¹² F",
+        "C) 4.43 × 10⁻¹¹ F",
+        "D) 1.77 × 10⁻¹⁰ F"
+      ],
+      "correct_answer": "D",
+      "explanation": "C = ε₀A/d = (8.85 × 10⁻¹²)(0.02)/(10⁻³) = 1.77 × 10⁻¹⁰ F.",
+      "why_wrong": {
+        "A": "Convert 1 mm to 10⁻³ m and divide by it.",
+        "B": "That's ε₀ alone. Multiply by A/d = 20.",
+        "C": "That divides by 4 somewhere. C = ε₀A/d."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_206",
+      "subject": "ap_physics_c_em",
+      "unit": "Conductors, Capacitors, Dielectrics",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the electric field inside a solid conductor in electrostatic equilibrium?",
+      "choices": [
+        "A) Largest at the center",
+        "B) It points toward the surface",
+        "C) The same as just outside it",
+        "D) Zero"
+      ],
+      "correct_answer": "D",
+      "explanation": "If there were a field inside, free charges would move. In equilibrium they've stopped, so E = 0 inside.",
+      "why_wrong": {
+        "A": "The field is zero everywhere inside.",
+        "B": "Any field inside would push the free charges until it vanished.",
+        "C": "Charges rearrange on the surface to cancel the field inside."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_207",
+      "subject": "ap_physics_c_em",
+      "unit": "Conductors, Capacitors, Dielectrics",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A conducting sphere of radius 0.1 m carries 1 nC. What is the potential at its center? Use k = 9 × 10⁹ N·m²/C².",
+      "choices": [
+        "A) 90 V",
+        "B) 900 V",
+        "C) 9 V",
+        "D) 0 V"
+      ],
+      "correct_answer": "A",
+      "explanation": "Inside a conductor E = 0, so V is constant and equal to the surface value kQ/R = (9 × 10⁹)(10⁻⁹)/0.1 = 90 V.",
+      "why_wrong": {
+        "B": "That divides by R² = 0.01. Potential uses R.",
+        "C": "Divide by 0.1, which multiplies by 10.",
+        "D": "The field is zero inside, not the potential."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_301",
+      "subject": "ap_physics_c_em",
+      "unit": "Electric Circuits",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What current flows through a 4 Ω resistor connected to 12 V?",
+      "choices": [
+        "A) 8 A",
+        "B) 3 A",
+        "C) 0.33 A",
+        "D) 48 A"
+      ],
+      "correct_answer": "B",
+      "explanation": "I = V/R = 12/4 = 3 A.",
+      "why_wrong": {
+        "A": "Divide, don't subtract.",
+        "C": "That's R/V.",
+        "D": "That's V × R."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_302",
+      "subject": "ap_physics_c_em",
+      "unit": "Electric Circuits",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the equivalent resistance of 6 Ω and 3 Ω in parallel?",
+      "choices": [
+        "A) 2 Ω",
+        "B) 18 Ω",
+        "C) 4.5 Ω",
+        "D) 9 Ω"
+      ],
+      "correct_answer": "A",
+      "explanation": "1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω. (Parallel is always less than the smallest.)",
+      "why_wrong": {
+        "B": "That's the product.",
+        "C": "That's the average.",
+        "D": "Resistors add directly in series, not parallel."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_303",
+      "subject": "ap_physics_c_em",
+      "unit": "Electric Circuits",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 2 A current flows through a 5 Ω resistor. What power does it dissipate?",
+      "choices": [
+        "A) 2.5 W",
+        "B) 10 W",
+        "C) 20 W",
+        "D) 100 W"
+      ],
+      "correct_answer": "C",
+      "explanation": "P = I²R = 4 × 5 = 20 W.",
+      "why_wrong": {
+        "A": "That's R/I.",
+        "B": "10 V is the voltage IR. Power is I²R.",
+        "D": "That's (IR)², which is V². Divide by R: V²/R = 20 W."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_304",
+      "subject": "ap_physics_c_em",
+      "unit": "Electric Circuits",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the time constant of a 2 kΩ resistor in series with a 5 μF capacitor?",
+      "choices": [
+        "A) 400 s",
+        "B) 0.01 s",
+        "C) 1 × 10⁻⁵ s",
+        "D) 10 s"
+      ],
+      "correct_answer": "B",
+      "explanation": "τ = RC = (2000)(5 × 10⁻⁶) = 0.01 s.",
+      "why_wrong": {
+        "A": "That's R/C.",
+        "C": "That uses 2 Ω. 2 kΩ is 2000 Ω.",
+        "D": "Convert μF: 5 × 10⁻⁶ F."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_305",
+      "subject": "ap_physics_c_em",
+      "unit": "Electric Circuits",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "An uncharged capacitor charges through a resistor. After one time constant, what fraction of its final charge does it have?",
+      "choices": [
+        "A) 100%",
+        "B) About 37%",
+        "C) About 63%",
+        "D) 50%"
+      ],
+      "correct_answer": "C",
+      "explanation": "Q = Q₀(1 − e^(−t/τ)). At t = τ: 1 − 1/e ≈ 0.63.",
+      "why_wrong": {
+        "A": "It only approaches full charge; it never quite reaches it.",
+        "B": "37% (1/e) is what's left to go, or the remaining charge when discharging.",
+        "D": "Half charge happens at t = τ ln 2 ≈ 0.69τ."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_306",
+      "subject": "ap_physics_c_em",
+      "unit": "Electric Circuits",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 9 V battery with 1 Ω internal resistance drives a 2 Ω resistor. What is the battery's terminal voltage?",
+      "choices": [
+        "A) 4.5 V",
+        "B) 3 V",
+        "C) 9 V",
+        "D) 6 V"
+      ],
+      "correct_answer": "D",
+      "explanation": "I = 9/(1 + 2) = 3 A. Terminal voltage = 9 − (3)(1) = 6 V.",
+      "why_wrong": {
+        "A": "Split 9 V in proportion to resistance: 2 Ω gets 2/3 of it.",
+        "B": "3 V is the drop inside the battery.",
+        "C": "9 V is the emf. Some voltage is lost inside the battery."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_307",
+      "subject": "ap_physics_c_em",
+      "unit": "Electric Circuits",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Resistors of 2 Ω and 4 Ω are in series across 12 V. What is the voltage across the 4 Ω resistor?",
+      "choices": [
+        "A) 6 V",
+        "B) 12 V",
+        "C) 8 V",
+        "D) 4 V"
+      ],
+      "correct_answer": "C",
+      "explanation": "I = 12/6 = 2 A. V = IR = 2 × 4 = 8 V.",
+      "why_wrong": {
+        "A": "Voltage divides in proportion to resistance, not equally.",
+        "B": "12 V is across both together.",
+        "D": "That's the voltage across the 2 Ω resistor."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_401",
+      "subject": "ap_physics_c_em",
+      "unit": "Magnetic Fields",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "A 2 C charge moves at 3 m/s perpendicular to a 0.5 T field. What magnetic force acts on it?",
+      "choices": [
+        "A) 12 N",
+        "B) 3 N",
+        "C) 0.33 N",
+        "D) 6 N"
+      ],
+      "correct_answer": "B",
+      "explanation": "F = qvB = 2 × 3 × 0.5 = 3 N.",
+      "why_wrong": {
+        "A": "That divides by B instead of multiplying.",
+        "C": "Multiply all three.",
+        "D": "Include B = 0.5."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_402",
+      "subject": "ap_physics_c_em",
+      "unit": "Magnetic Fields",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the magnetic field 0.1 m from a long straight wire carrying 5 A? (μ₀ = 4π × 10⁻⁷ T·m/A)",
+      "choices": [
+        "A) 6.28 × 10⁻⁵ T",
+        "B) 2 × 10⁻⁵ T",
+        "C) 1 × 10⁻⁵ T",
+        "D) 5 × 10⁻⁶ T"
+      ],
+      "correct_answer": "C",
+      "explanation": "B = μ₀I/(2πr) = (4π × 10⁻⁷)(5)/(2π × 0.1) = 10⁻⁵ T.",
+      "why_wrong": {
+        "A": "That forgets to divide by 2π.",
+        "B": "That drops the 2 in 2πr.",
+        "D": "That doubles the distance. Use r = 0.1 m."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_403",
+      "subject": "ap_physics_c_em",
+      "unit": "Magnetic Fields",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A proton (m = 1.67 × 10⁻²⁷ kg, q = 1.6 × 10⁻¹⁹ C) moves at 10⁶ m/s perpendicular to a 0.1 T field. What is the radius of its path?",
+      "choices": [
+        "A) 1.04 m",
+        "B) 0.0104 m",
+        "C) 0.104 m",
+        "D) 9.6 m"
+      ],
+      "correct_answer": "C",
+      "explanation": "qvB = mv²/r, so r = mv/(qB) = (1.67 × 10⁻²¹)/(1.6 × 10⁻²⁰) = 0.104 m.",
+      "why_wrong": {
+        "A": "Check the powers of ten in qB = 1.6 × 10⁻²⁰.",
+        "B": "That's off by a factor of 10. Recheck qB.",
+        "D": "That's qB/(mv), upside down."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_404",
+      "subject": "ap_physics_c_em",
+      "unit": "Magnetic Fields",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 0.5 m wire carries 4 A perpendicular to a 0.2 T field. What force acts on it?",
+      "choices": [
+        "A) 1.6 N",
+        "B) 0.4 N",
+        "C) 10 N",
+        "D) 0.1 N"
+      ],
+      "correct_answer": "B",
+      "explanation": "F = ILB = 4 × 0.5 × 0.2 = 0.4 N.",
+      "why_wrong": {
+        "A": "Include B = 0.2.",
+        "C": "That divides by B.",
+        "D": "That leaves out the current, 4 A."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_405",
+      "subject": "ap_physics_c_em",
+      "unit": "Magnetic Fields",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A long solenoid has 1000 turns per meter and carries 2 A. What is the field inside? (μ₀ = 4π × 10⁻⁷ T·m/A)",
+      "choices": [
+        "A) 4 × 10⁻⁷ T",
+        "B) 2.51 × 10⁻³ T",
+        "C) 1.26 × 10⁻³ T",
+        "D) 5.03 × 10⁻³ T"
+      ],
+      "correct_answer": "B",
+      "explanation": "B = μ₀nI = (4π × 10⁻⁷)(1000)(2) = 2.51 × 10⁻³ T.",
+      "why_wrong": {
+        "A": "Multiply by n and I.",
+        "C": "That forgets the current of 2 A.",
+        "D": "That counts the current twice."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_406",
+      "subject": "ap_physics_c_em",
+      "unit": "Magnetic Fields",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A charged particle moves through a uniform magnetic field. What does the magnetic force do to its speed?",
+      "choices": [
+        "A) It increases",
+        "B) It depends on the sign of the charge",
+        "C) Nothing; only its direction changes",
+        "D) It decreases"
+      ],
+      "correct_answer": "C",
+      "explanation": "The magnetic force is always perpendicular to the velocity, so it does no work and the speed stays constant.",
+      "why_wrong": {
+        "A": "A perpendicular force can't add kinetic energy.",
+        "B": "The sign changes which way it curves, not its speed.",
+        "D": "A perpendicular force can't remove kinetic energy."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_407",
+      "subject": "ap_physics_c_em",
+      "unit": "Magnetic Fields",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "Two parallel wires 1 m long and 0.2 m apart carry 10 A and 5 A in the same direction. What is the force between them? (μ₀ = 4π × 10⁻⁷ T·m/A)",
+      "choices": [
+        "A) 1 × 10⁻⁴ N, attractive",
+        "B) 2.5 × 10⁻⁵ N, attractive",
+        "C) 5 × 10⁻⁵ N, repulsive",
+        "D) 5 × 10⁻⁵ N, attractive"
+      ],
+      "correct_answer": "D",
+      "explanation": "F = μ₀I₁I₂L/(2πd) = (2 × 10⁻⁷)(50)(1)/0.2 = 5 × 10⁻⁵ N. Currents in the same direction attract.",
+      "why_wrong": {
+        "A": "That uses d = 0.1 m. The wires are 0.2 m apart.",
+        "B": "That's half the answer. μ₀/(2π) = 2 × 10⁻⁷, so F = (2 × 10⁻⁷)(50)/0.2.",
+        "C": "Parallel currents in the same direction attract."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_501",
+      "subject": "ap_physics_c_em",
+      "unit": "Electromagnetism",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "The flux through a loop drops from 0.6 Wb to 0.2 Wb in 0.1 s. What is the average induced emf?",
+      "choices": [
+        "A) 0.04 V",
+        "B) 4 V",
+        "C) 8 V",
+        "D) 2 V"
+      ],
+      "correct_answer": "B",
+      "explanation": "|emf| = ΔΦ/Δt = 0.4/0.1 = 4 V.",
+      "why_wrong": {
+        "A": "Divide by Δt, don't multiply.",
+        "C": "That uses 0.8 Wb. The change is 0.4 Wb.",
+        "D": "That uses 0.2 Wb, the final flux, not the change."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_502",
+      "subject": "ap_physics_c_em",
+      "unit": "Electromagnetism",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 50-turn coil of area 0.02 m² sits in a field that rises from 0 to 0.5 T in 0.2 s. What is the average emf?",
+      "choices": [
+        "A) 125 V",
+        "B) 0.05 V",
+        "C) 0.5 V",
+        "D) 2.5 V"
+      ],
+      "correct_answer": "D",
+      "explanation": "emf = NAΔB/Δt = 50(0.02)(0.5)/0.2 = 2.5 V.",
+      "why_wrong": {
+        "A": "That leaves out the area, 0.02 m².",
+        "B": "That's for one turn. Multiply by N = 50.",
+        "C": "Divide by the time, 0.2 s."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_503",
+      "subject": "ap_physics_c_em",
+      "unit": "Electromagnetism",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A 0.5 m rod moves at 4 m/s perpendicular to a 0.3 T field. What emf is induced across it?",
+      "choices": [
+        "A) 0.6 V",
+        "B) 2 V",
+        "C) 6.67 V",
+        "D) 0.15 V"
+      ],
+      "correct_answer": "A",
+      "explanation": "Motional emf = BLv = 0.3 × 0.5 × 4 = 0.6 V.",
+      "why_wrong": {
+        "B": "Include B = 0.3.",
+        "C": "That divides by B.",
+        "D": "Include v = 4 m/s."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_504",
+      "subject": "ap_physics_c_em",
+      "unit": "Electromagnetism",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "The north pole of a magnet is pushed toward a loop. What does the induced current do?",
+      "choices": [
+        "A) Nothing, because the magnet isn't touching the loop",
+        "B) Flows only while the magnet sits still",
+        "C) Makes a south pole facing the magnet, pulling it in",
+        "D) Makes a north pole facing the magnet, pushing it away"
+      ],
+      "correct_answer": "D",
+      "explanation": "Lenz's law: the induced current opposes the change in flux. Rising flux from a north pole is opposed by a north pole facing it.",
+      "why_wrong": {
+        "A": "Induction needs a changing flux, not contact.",
+        "B": "A still magnet gives no change in flux, so no current.",
+        "C": "That would increase the flux further and add energy for free."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_505",
+      "subject": "ap_physics_c_em",
+      "unit": "Electromagnetism",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "The current through a 0.2 H inductor changes at 3 A/s. What emf does the inductor produce?",
+      "choices": [
+        "A) 0.067 V",
+        "B) 15 V",
+        "C) 0.6 V",
+        "D) 6 V"
+      ],
+      "correct_answer": "C",
+      "explanation": "|emf| = L·dI/dt = 0.2 × 3 = 0.6 V.",
+      "why_wrong": {
+        "A": "That's L/(dI/dt).",
+        "B": "That's (dI/dt)/L.",
+        "D": "0.2 × 3 = 0.6."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_506",
+      "subject": "ap_physics_c_em",
+      "unit": "Electromagnetism",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "How much energy is stored in a 0.4 H inductor carrying 5 A?",
+      "choices": [
+        "A) 1 J",
+        "B) 5 J",
+        "C) 10 J",
+        "D) 2 J"
+      ],
+      "correct_answer": "B",
+      "explanation": "U = ½LI² = ½(0.4)(25) = 5 J.",
+      "why_wrong": {
+        "A": "Square the current: 25.",
+        "C": "Don't forget the ½.",
+        "D": "That's LI, not ½LI²."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "pe_507",
+      "subject": "ap_physics_c_em",
+      "unit": "Electromagnetism",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the time constant of an RL circuit with L = 0.3 H and R = 6 Ω?",
+      "choices": [
+        "A) 0.05 s",
+        "B) 1.8 s",
+        "C) 20 s",
+        "D) 0.5 s"
+      ],
+      "correct_answer": "A",
+      "explanation": "τ = L/R = 0.3/6 = 0.05 s.",
+      "why_wrong": {
+        "B": "That's LR. τ = L/R.",
+        "C": "That's R/L.",
+        "D": "0.3/6 = 0.05."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
     }
   ],
   "ap_chemistry": [
@@ -1612,6 +5223,1501 @@
       ],
       "bloom_level": "apply",
       "provenance": "AP-style practice problem"
+    },
+    {
+      "id": "ch_101",
+      "subject": "ap_chemistry",
+      "unit": "Atomic Structure and Properties",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "How many moles are in 36.0 g of water (18.0 g/mol)?",
+      "choices": [
+        "A) 18.0 mol",
+        "B) 2.00 mol",
+        "C) 648 mol",
+        "D) 0.500 mol"
+      ],
+      "correct_answer": "B",
+      "explanation": "moles = mass/molar mass = 36.0/18.0 = 2.00 mol.",
+      "why_wrong": {
+        "A": "18.0 g/mol is the molar mass, not the moles.",
+        "C": "Divide by molar mass, don't multiply.",
+        "D": "That's 18/36, upside down."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_102",
+      "subject": "ap_chemistry",
+      "unit": "Atomic Structure and Properties",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "How many atoms are in 0.500 mol of helium?",
+      "choices": [
+        "A) 3.01 × 10²³",
+        "B) 6.02 × 10²³",
+        "C) 1.20 × 10²⁴",
+        "D) 0.500"
+      ],
+      "correct_answer": "A",
+      "explanation": "atoms = 0.500 × 6.022 × 10²³ = 3.01 × 10²³.",
+      "why_wrong": {
+        "B": "That's one mole. You have half a mole.",
+        "C": "Multiply by 0.500, don't divide.",
+        "D": "That's the number of moles, not atoms."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_103",
+      "subject": "ap_chemistry",
+      "unit": "Atomic Structure and Properties",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the ground-state electron configuration of iron (Z = 26)?",
+      "choices": [
+        "A) [Ar] 4s² 3d⁶",
+        "B) [Ar] 3d⁸",
+        "C) [Ar] 4s² 4p⁶",
+        "D) [Kr] 4s² 3d⁶"
+      ],
+      "correct_answer": "A",
+      "explanation": "After argon (18 electrons), 4s fills before 3d: 4s² holds 2, leaving 6 for 3d.",
+      "why_wrong": {
+        "B": "Neutral iron fills 4s before 3d. (Fe³⁺ loses the 4s electrons first, but this is neutral Fe.)",
+        "C": "After 4s comes 3d, not 4p.",
+        "D": "Krypton has 36 electrons, more than iron's 26."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_104",
+      "subject": "ap_chemistry",
+      "unit": "Atomic Structure and Properties",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Which atom has the largest atomic radius?",
+      "choices": [
+        "A) Na",
+        "B) Ca",
+        "C) Mg",
+        "D) K"
+      ],
+      "correct_answer": "D",
+      "explanation": "Radius grows down a group (more shells) and shrinks across a period (more protons pulling). K is lowest and farthest left.",
+      "why_wrong": {
+        "A": "Na has one fewer shell than K.",
+        "B": "Ca is beside K but has one more proton pulling the same shell in tighter.",
+        "C": "Mg is in period 3 and to the right of Na."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_105",
+      "subject": "ap_chemistry",
+      "unit": "Atomic Structure and Properties",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Which element has the highest first ionization energy?",
+      "choices": [
+        "A) Na",
+        "B) Mg",
+        "C) Si",
+        "D) Al"
+      ],
+      "correct_answer": "C",
+      "explanation": "Ionization energy rises across a period as nuclear charge grows. Si is farthest right. (Al dips below Mg because its 3p electron is easier to remove.)",
+      "why_wrong": {
+        "A": "Na has the lowest: one electron outside a filled shell.",
+        "B": "Mg is high, but Si is farther right with more nuclear charge.",
+        "D": "Al's lone 3p electron is easier to remove than Mg's 3s electrons, so Al is lower still."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_106",
+      "subject": "ap_chemistry",
+      "unit": "Atomic Structure and Properties",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "In a photoelectron spectrum, which peak has the highest binding energy?",
+      "choices": [
+        "A) The electrons in the highest p sublevel",
+        "B) The 1s electrons",
+        "C) The tallest peak",
+        "D) The valence electrons"
+      ],
+      "correct_answer": "B",
+      "explanation": "1s electrons are closest to the nucleus and least shielded, so they take the most energy to remove.",
+      "why_wrong": {
+        "A": "Electrons in higher sublevels are farther out and held less tightly.",
+        "C": "Peak height shows how many electrons are in a sublevel, not how tightly they're held.",
+        "D": "Valence electrons are the easiest to remove: the lowest binding energy."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_107",
+      "subject": "ap_chemistry",
+      "unit": "Atomic Structure and Properties",
+      "unit_number": 1,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the mass percent of carbon in CO₂? (C = 12.01, O = 16.00)",
+      "choices": [
+        "A) 27.3%",
+        "B) 72.7%",
+        "C) 50.0%",
+        "D) 33.3%"
+      ],
+      "correct_answer": "A",
+      "explanation": "Molar mass = 12.01 + 32.00 = 44.01. %C = 12.01/44.01 × 100 = 27.3%.",
+      "why_wrong": {
+        "B": "That's the oxygen percentage.",
+        "C": "Mass percent uses masses, not a half-and-half split.",
+        "D": "That counts atoms (1 of 3), not mass."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_201",
+      "subject": "ap_chemistry",
+      "unit": "Molecular and Ionic Compound Structure and Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is the shape of CH₄?",
+      "choices": [
+        "A) Tetrahedral",
+        "B) Square planar",
+        "C) Trigonal pyramidal",
+        "D) Trigonal planar"
+      ],
+      "correct_answer": "A",
+      "explanation": "Four bonding pairs and no lone pairs spread out to 109.5°: tetrahedral.",
+      "why_wrong": {
+        "B": "Square planar needs 4 bonds plus 2 lone pairs.",
+        "C": "Trigonal pyramidal needs one lone pair, like NH₃.",
+        "D": "Trigonal planar has 3 electron groups, not 4."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_202",
+      "subject": "ap_chemistry",
+      "unit": "Molecular and Ionic Compound Structure and Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the shape of NH₃?",
+      "choices": [
+        "A) Bent",
+        "B) Trigonal pyramidal",
+        "C) Trigonal planar",
+        "D) Tetrahedral"
+      ],
+      "correct_answer": "B",
+      "explanation": "4 electron groups (3 bonds + 1 lone pair). The lone pair isn't counted in the shape: trigonal pyramidal.",
+      "why_wrong": {
+        "A": "Bent has two lone pairs, like H₂O.",
+        "C": "That has no lone pair. N has one.",
+        "D": "The electron geometry is tetrahedral, but the shape names only the atoms."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_203",
+      "subject": "ap_chemistry",
+      "unit": "Molecular and Ionic Compound Structure and Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Which molecule is polar?",
+      "choices": [
+        "A) BF₃",
+        "B) CO₂",
+        "C) CH₄",
+        "D) H₂O"
+      ],
+      "correct_answer": "D",
+      "explanation": "H₂O is bent, so its O–H bond dipoles don't cancel.",
+      "why_wrong": {
+        "A": "BF₃ is trigonal planar; its three dipoles cancel.",
+        "B": "CO₂ is linear; its two dipoles cancel.",
+        "C": "CH₄ is symmetric (tetrahedral); dipoles cancel."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_204",
+      "subject": "ap_chemistry",
+      "unit": "Molecular and Ionic Compound Structure and Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the formal charge on nitrogen in NH₄⁺?",
+      "choices": [
+        "A) +4",
+        "B) 0",
+        "C) −1",
+        "D) +1"
+      ],
+      "correct_answer": "D",
+      "explanation": "Formal charge = valence − nonbonding − ½(bonding) = 5 − 0 − 4 = +1.",
+      "why_wrong": {
+        "A": "Count half the bonding electrons: 8/2 = 4. 5 − 4 = +1.",
+        "B": "N has 4 bonds and no lone pairs here, one fewer electron than it owns in a neutral atom.",
+        "C": "Formal charge = 5 − 0 − 8/2 = +1, not −1."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_205",
+      "subject": "ap_chemistry",
+      "unit": "Molecular and Ionic Compound Structure and Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the hybridization of carbon in CO₂?",
+      "choices": [
+        "A) sp³",
+        "B) sp³d",
+        "C) sp²",
+        "D) sp"
+      ],
+      "correct_answer": "D",
+      "explanation": "Carbon has 2 electron groups (two double bonds), so it's sp, with a 180° angle.",
+      "why_wrong": {
+        "A": "sp³ is for 4 electron groups.",
+        "B": "sp³d is for 5 electron groups.",
+        "C": "sp² is for 3 electron groups."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_206",
+      "subject": "ap_chemistry",
+      "unit": "Molecular and Ionic Compound Structure and Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Which compound has the largest lattice energy?",
+      "choices": [
+        "A) NaCl",
+        "B) KBr",
+        "C) MgO",
+        "D) NaF"
+      ],
+      "correct_answer": "C",
+      "explanation": "Coulomb's law: lattice energy grows with ion charge and shrinks with ion size. MgO has 2+ and 2− ions, both small.",
+      "why_wrong": {
+        "A": "Only 1+ and 1− charges.",
+        "B": "Only 1+ and 1−, and both ions are large.",
+        "D": "Small ions, but only 1+ and 1− charges. Charge matters most."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_207",
+      "subject": "ap_chemistry",
+      "unit": "Molecular and Ionic Compound Structure and Properties",
+      "unit_number": 2,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "Why is the H–O–H angle in water (about 104.5°) smaller than 109.5°?",
+      "choices": [
+        "A) Oxygen is sp² hybridized",
+        "B) Hydrogen atoms attract each other",
+        "C) Water molecules hydrogen-bond to each other",
+        "D) Lone pairs push the bonding pairs closer together"
+      ],
+      "correct_answer": "D",
+      "explanation": "Lone pairs take up more room than bonding pairs and squeeze the bond angle below the tetrahedral 109.5°.",
+      "why_wrong": {
+        "A": "Oxygen in water has 4 electron groups: sp³.",
+        "B": "The hydrogens repel slightly, if anything.",
+        "C": "Hydrogen bonds are between molecules; they don't set the angle inside one molecule."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_301",
+      "subject": "ap_chemistry",
+      "unit": "Intermolecular Forces and Properties",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is the strongest intermolecular force between water molecules?",
+      "choices": [
+        "A) Hydrogen bonding",
+        "B) London dispersion",
+        "C) Covalent bonding",
+        "D) Ionic bonding"
+      ],
+      "correct_answer": "A",
+      "explanation": "H bonded to O makes a strong dipole that attracts lone pairs on neighboring O atoms: hydrogen bonding.",
+      "why_wrong": {
+        "B": "All molecules have dispersion forces, but in water they're weaker than hydrogen bonds.",
+        "C": "Covalent bonds hold atoms within a molecule, not between molecules.",
+        "D": "Water isn't ionic."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_302",
+      "subject": "ap_chemistry",
+      "unit": "Intermolecular Forces and Properties",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Which has the highest boiling point?",
+      "choices": [
+        "A) CH₄",
+        "B) C₃H₈",
+        "C) C₂H₆",
+        "D) C₄H₁₀"
+      ],
+      "correct_answer": "D",
+      "explanation": "All are nonpolar, so only London dispersion forces act. They grow with the number of electrons, so the largest molecule boils highest.",
+      "why_wrong": {
+        "A": "CH₄ is the smallest, so it has the weakest dispersion forces.",
+        "B": "C₃H₈ is smaller than C₄H₁₀.",
+        "C": "C₂H₆ has fewer electrons than C₄H₁₀."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_303",
+      "subject": "ap_chemistry",
+      "unit": "Intermolecular Forces and Properties",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What pressure does 2.00 mol of an ideal gas exert in 10.0 L at 300 K? (R = 0.08206 L·atm/(mol·K))",
+      "choices": [
+        "A) 49.2 atm",
+        "B) 16.4 atm",
+        "C) 4.92 atm",
+        "D) 0.492 atm"
+      ],
+      "correct_answer": "C",
+      "explanation": "P = nRT/V = (2.00)(0.08206)(300)/10.0 = 4.92 atm.",
+      "why_wrong": {
+        "A": "Divide by the volume, 10.0 L.",
+        "B": "That divides by 3.00 L. The volume is 10.0 L.",
+        "D": "Multiply by T = 300 K: check the arithmetic."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_304",
+      "subject": "ap_chemistry",
+      "unit": "Intermolecular Forces and Properties",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the molarity of 0.500 mol of NaCl dissolved to make 250. mL of solution?",
+      "choices": [
+        "A) 2.00 M",
+        "B) 0.00200 M",
+        "C) 125 M",
+        "D) 0.125 M"
+      ],
+      "correct_answer": "A",
+      "explanation": "Molarity = mol/L = 0.500/0.250 = 2.00 M.",
+      "why_wrong": {
+        "B": "Convert mL to L: 250. mL = 0.250 L.",
+        "C": "That's 0.500 × 250.",
+        "D": "That multiplies moles by liters."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_305",
+      "subject": "ap_chemistry",
+      "unit": "Intermolecular Forces and Properties",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "50.0 mL of 6.00 M HCl is diluted to 300. mL. What is the new concentration?",
+      "choices": [
+        "A) 1.00 M",
+        "B) 36.0 M",
+        "C) 0.167 M",
+        "D) 5.00 M"
+      ],
+      "correct_answer": "A",
+      "explanation": "M₁V₁ = M₂V₂: (6.00)(50.0) = M₂(300.), so M₂ = 1.00 M.",
+      "why_wrong": {
+        "B": "Diluting lowers the concentration. Divide by the new volume.",
+        "C": "That's upside down: 50/300.",
+        "D": "Dilution divides; it doesn't subtract: 6.00 × 50.0/300. = 1.00 M."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_306",
+      "subject": "ap_chemistry",
+      "unit": "Intermolecular Forces and Properties",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "How many times faster does helium (4.00 g/mol) effuse than methane (16.04 g/mol)?",
+      "choices": [
+        "A) 0.25",
+        "B) 0.5",
+        "C) 2",
+        "D) 4"
+      ],
+      "correct_answer": "C",
+      "explanation": "Graham's law: rate₁/rate₂ = √(M₂/M₁) = √(16.04/4.00) ≈ 2.",
+      "why_wrong": {
+        "A": "The ratio is √(16/4), above 1.",
+        "B": "Lighter gases effuse faster, so the ratio is above 1.",
+        "D": "Take the square root of the mass ratio."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_307",
+      "subject": "ap_chemistry",
+      "unit": "Intermolecular Forces and Properties",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "Under which conditions does a real gas behave least like an ideal gas?",
+      "choices": [
+        "A) Low pressure and high temperature",
+        "B) High pressure and high temperature",
+        "C) Low pressure and low temperature",
+        "D) High pressure and low temperature"
+      ],
+      "correct_answer": "D",
+      "explanation": "Crowded molecules (high P) take up real space, and slow molecules (low T) feel each other's attractions more.",
+      "why_wrong": {
+        "A": "Those are the most ideal conditions.",
+        "B": "High temperature lets molecules overcome attractions, which helps.",
+        "C": "Low pressure keeps the molecules far apart, which helps."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_308",
+      "subject": "ap_chemistry",
+      "unit": "Intermolecular Forces and Properties",
+      "unit_number": 3,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A solution with concentration 0.020 M has absorbance 0.40. What is the absorbance at 0.030 M (same cell and wavelength)?",
+      "choices": [
+        "A) 0.27",
+        "B) 0.40",
+        "C) 0.80",
+        "D) 0.60"
+      ],
+      "correct_answer": "D",
+      "explanation": "Beer's law: A = εbc, so A is proportional to c. 0.40 × (0.030/0.020) = 0.60.",
+      "why_wrong": {
+        "A": "Higher concentration means higher absorbance.",
+        "B": "Absorbance changes with concentration.",
+        "C": "That doubles it. The concentration went up by 1.5 times, not 2."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_401",
+      "subject": "ap_chemistry",
+      "unit": "Chemical Reactions",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "When C₃H₈ + O₂ → CO₂ + H₂O is balanced with whole numbers, what is the coefficient of O₂?",
+      "choices": [
+        "A) 10",
+        "B) 3",
+        "C) 5",
+        "D) 4"
+      ],
+      "correct_answer": "C",
+      "explanation": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Oxygen on the right: 3(2) + 4(1) = 10 atoms, so 5 O₂.",
+      "why_wrong": {
+        "A": "10 is the number of O atoms. Each O₂ has 2.",
+        "B": "3 is the coefficient of CO₂.",
+        "D": "4 is the coefficient of H₂O."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_402",
+      "subject": "ap_chemistry",
+      "unit": "Chemical Reactions",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "For 2H₂ + O₂ → 2H₂O, how many moles of water can form from 4.0 mol H₂ and 1.0 mol O₂?",
+      "choices": [
+        "A) 4.0 mol",
+        "B) 2.0 mol",
+        "C) 1.0 mol",
+        "D) 5.0 mol"
+      ],
+      "correct_answer": "B",
+      "explanation": "O₂ is limiting: 4.0 mol H₂ would need 2.0 mol O₂. 1.0 mol O₂ makes 2.0 mol H₂O.",
+      "why_wrong": {
+        "A": "That assumes H₂ runs out first. Check which reactant limits.",
+        "C": "1 mol O₂ makes 2 mol H₂O (ratio 1:2).",
+        "D": "Product comes from the limiting reactant, not the sum."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_403",
+      "subject": "ap_chemistry",
+      "unit": "Chemical Reactions",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the net ionic equation for mixing AgNO₃(aq) and NaCl(aq)?",
+      "choices": [
+        "A) AgNO₃ + NaCl → AgCl + NaNO₃",
+        "B) Ag⁺(aq) + Cl⁻(aq) → AgCl(s)",
+        "C) Ag⁺ + NO₃⁻ → AgNO₃(s)",
+        "D) Na⁺(aq) + NO₃⁻(aq) → NaNO₃(s)"
+      ],
+      "correct_answer": "B",
+      "explanation": "AgCl is insoluble; Na⁺ and NO₃⁻ are spectators and drop out.",
+      "why_wrong": {
+        "A": "That's the molecular equation, with spectators included.",
+        "C": "Nitrates are soluble.",
+        "D": "NaNO₃ is soluble; those ions are spectators."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_404",
+      "subject": "ap_chemistry",
+      "unit": "Chemical Reactions",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the oxidation number of Mn in KMnO₄?",
+      "choices": [
+        "A) +7",
+        "B) −1",
+        "C) +4",
+        "D) +2"
+      ],
+      "correct_answer": "A",
+      "explanation": "K is +1 and each O is −2: +1 + Mn + 4(−2) = 0, so Mn = +7.",
+      "why_wrong": {
+        "B": "−1 is the charge of the MnO₄⁻ ion, not Mn.",
+        "C": "Four oxygens give −8, and K gives +1, so Mn must be +7.",
+        "D": "That's Mn in Mn²⁺."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_405",
+      "subject": "ap_chemistry",
+      "unit": "Chemical Reactions",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "25.0 mL of HCl is neutralized by 20.0 mL of 0.150 M NaOH. What is the concentration of the HCl?",
+      "choices": [
+        "A) 0.188 M",
+        "B) 0.150 M",
+        "C) 3.00 M",
+        "D) 0.120 M"
+      ],
+      "correct_answer": "D",
+      "explanation": "mol NaOH = 0.0200 × 0.150 = 0.00300 mol = mol HCl. [HCl] = 0.00300/0.0250 = 0.120 M.",
+      "why_wrong": {
+        "A": "That's (0.150)(25.0)/20.0, with the volumes swapped.",
+        "B": "The volumes differ, so the concentrations do too.",
+        "C": "20.0 × 0.150 = 3.00 is millimoles of NaOH. Divide by 25.0 mL to get molarity."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_406",
+      "subject": "ap_chemistry",
+      "unit": "Chemical Reactions",
+      "unit_number": 4,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "How many grams of CO₂ form when 16.0 g of CH₄ burns completely? (CH₄ = 16.04, CO₂ = 44.01 g/mol)",
+      "choices": [
+        "A) 22.0 g",
+        "B) 88.0 g",
+        "C) 43.9 g",
+        "D) 16.0 g"
+      ],
+      "correct_answer": "C",
+      "explanation": "16.0 g CH₄ = 0.998 mol. CH₄ + 2O₂ → CO₂ + 2H₂O, so 0.998 mol CO₂ × 44.01 = 43.9 g.",
+      "why_wrong": {
+        "A": "The ratio is 1:1, so don't halve it.",
+        "B": "The ratio of CH₄ to CO₂ is 1:1, not 1:2.",
+        "D": "Mass isn't conserved per substance; convert through moles."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_501",
+      "subject": "ap_chemistry",
+      "unit": "Kinetics",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "How does a catalyst speed up a reaction?",
+      "choices": [
+        "A) It lowers the activation energy",
+        "B) It makes the reaction more exothermic",
+        "C) It shifts the equilibrium toward products",
+        "D) It raises the temperature"
+      ],
+      "correct_answer": "A",
+      "explanation": "A catalyst offers a different path with a lower energy barrier, so more collisions succeed.",
+      "why_wrong": {
+        "B": "ΔH stays the same; only the barrier changes.",
+        "C": "It speeds up both directions equally, so the equilibrium doesn't shift.",
+        "D": "A catalyst doesn't change the temperature."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_502",
+      "subject": "ap_chemistry",
+      "unit": "Kinetics",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Rate = k[A]². If [A] doubles, the rate is multiplied by:",
+      "choices": [
+        "A) 8",
+        "B) 4",
+        "C) 2",
+        "D) 1"
+      ],
+      "correct_answer": "B",
+      "explanation": "Second order: (2)² = 4.",
+      "why_wrong": {
+        "A": "That's third order.",
+        "C": "That's first order.",
+        "D": "That's zero order."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_503",
+      "subject": "ap_chemistry",
+      "unit": "Kinetics",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A first-order reaction has k = 0.0693 s⁻¹. What is its half-life?",
+      "choices": [
+        "A) 5.00 s",
+        "B) 14.4 s",
+        "C) 0.0693 s",
+        "D) 10.0 s"
+      ],
+      "correct_answer": "D",
+      "explanation": "t½ = ln 2 / k = 0.693/0.0693 = 10.0 s.",
+      "why_wrong": {
+        "A": "Use ln 2 ≈ 0.693, not 0.35.",
+        "B": "That's 1/k. Multiply by ln 2.",
+        "C": "That's k itself."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_504",
+      "subject": "ap_chemistry",
+      "unit": "Kinetics",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Doubling [A] doubles the rate. Doubling [B] leaves the rate unchanged. What is the rate law?",
+      "choices": [
+        "A) Rate = k[A]²",
+        "B) Rate = k[B]",
+        "C) Rate = k[A][B]",
+        "D) Rate = k[A]"
+      ],
+      "correct_answer": "D",
+      "explanation": "First order in A (doubles → doubles), zero order in B (no change).",
+      "why_wrong": {
+        "A": "Then doubling [A] would quadruple the rate.",
+        "B": "B has no effect on the rate.",
+        "C": "Then doubling [B] would double the rate."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_505",
+      "subject": "ap_chemistry",
+      "unit": "Kinetics",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What percent of a first-order reactant remains after 3 half-lives?",
+      "choices": [
+        "A) 25.0%",
+        "B) 6.25%",
+        "C) 12.5%",
+        "D) 33.3%"
+      ],
+      "correct_answer": "C",
+      "explanation": "Each half-life halves it: (1/2)³ = 1/8 = 12.5%.",
+      "why_wrong": {
+        "A": "That's after 2 half-lives.",
+        "B": "That's after 4 half-lives.",
+        "D": "It halves each time; it doesn't lose a third."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_506",
+      "subject": "ap_chemistry",
+      "unit": "Kinetics",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What are the units of k for a second-order reaction (rate in M/s)?",
+      "choices": [
+        "A) s⁻¹",
+        "B) M⁻²s⁻¹",
+        "C) M s⁻¹",
+        "D) M⁻¹s⁻¹"
+      ],
+      "correct_answer": "D",
+      "explanation": "M/s = k·M², so k has units M⁻¹s⁻¹.",
+      "why_wrong": {
+        "A": "That's first order.",
+        "B": "That's third order.",
+        "C": "That's zero order."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_507",
+      "subject": "ap_chemistry",
+      "unit": "Kinetics",
+      "unit_number": 5,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A plot of ln[A] vs. time is a straight line. What is the order in A?",
+      "choices": [
+        "A) Second",
+        "B) First",
+        "C) Zero",
+        "D) Third"
+      ],
+      "correct_answer": "B",
+      "explanation": "The first-order integrated law is ln[A] = −kt + ln[A]₀: linear in t.",
+      "why_wrong": {
+        "A": "Second order gives a straight line for 1/[A] vs. t.",
+        "C": "Zero order gives a straight line for [A] vs. t.",
+        "D": "Third order isn't tested this way."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_601",
+      "subject": "ap_chemistry",
+      "unit": "Thermodynamics",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "How much heat does 50.0 g of water absorb when warming from 20.0°C to 30.0°C? (c = 4.18 J/(g·°C))",
+      "choices": [
+        "A) 6270 J",
+        "B) 2090 J",
+        "C) 209 J",
+        "D) 4.18 J"
+      ],
+      "correct_answer": "B",
+      "explanation": "q = mcΔT = (50.0)(4.18)(10.0) = 2090 J.",
+      "why_wrong": {
+        "A": "That uses 30°C instead of ΔT = 10°C.",
+        "C": "ΔT is 10.0°C; multiply by it.",
+        "D": "That's c alone."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_602",
+      "subject": "ap_chemistry",
+      "unit": "Thermodynamics",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "In an exothermic reaction, what are the sign of ΔH and the effect on the surroundings?",
+      "choices": [
+        "A) ΔH < 0; surroundings warm up",
+        "B) ΔH > 0; surroundings cool down",
+        "C) ΔH > 0; surroundings warm up",
+        "D) ΔH < 0; surroundings cool down"
+      ],
+      "correct_answer": "A",
+      "explanation": "The system releases heat (ΔH negative), and that heat flows into the surroundings.",
+      "why_wrong": {
+        "B": "That describes an endothermic reaction.",
+        "C": "Positive ΔH means heat is absorbed (endothermic).",
+        "D": "Released heat warms the surroundings."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_603",
+      "subject": "ap_chemistry",
+      "unit": "Thermodynamics",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "C + O₂ → CO₂ has ΔH = −394 kJ. CO + ½O₂ → CO₂ has ΔH = −283 kJ. What is ΔH for C + ½O₂ → CO?",
+      "choices": [
+        "A) +111 kJ",
+        "B) −394 kJ",
+        "C) −677 kJ",
+        "D) −111 kJ"
+      ],
+      "correct_answer": "D",
+      "explanation": "Hess's law: keep reaction 1, reverse reaction 2 (+283 kJ). Sum: −394 + 283 = −111 kJ.",
+      "why_wrong": {
+        "A": "−394 + 283 is negative.",
+        "B": "That's reaction 1 alone; you also need the reversed reaction 2.",
+        "C": "Reverse the second reaction (flip its sign) before adding."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_604",
+      "subject": "ap_chemistry",
+      "unit": "Thermodynamics",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Use bond enthalpies (H–H 436, Cl–Cl 243, H–Cl 432 kJ/mol) to estimate ΔH for H₂ + Cl₂ → 2HCl.",
+      "choices": [
+        "A) +185 kJ",
+        "B) −247 kJ",
+        "C) −185 kJ",
+        "D) +247 kJ"
+      ],
+      "correct_answer": "C",
+      "explanation": "ΔH = bonds broken − bonds formed = (436 + 243) − 2(432) = 679 − 864 = −185 kJ.",
+      "why_wrong": {
+        "A": "It's broken − formed, not formed − broken.",
+        "B": "Two H–Cl bonds form: count 432 twice.",
+        "D": "Count both H–Cl bonds, and subtract formed from broken."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_605",
+      "subject": "ap_chemistry",
+      "unit": "Thermodynamics",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A 100. g metal at 90.0°C is dropped into 200. g of water at 20.0°C. Both end at 23.0°C. What is the metal's specific heat? (c of water = 4.18 J/(g·°C))",
+      "choices": [
+        "A) 0.374 J/g·°C",
+        "B) 0.125 J/g·°C",
+        "C) 4.18 J/g·°C",
+        "D) 2.68 J/g·°C"
+      ],
+      "correct_answer": "A",
+      "explanation": "Heat gained by water = 200(4.18)(3.0) = 2508 J = heat lost by metal = 100·c·67.0. c = 0.374 J/(g·°C).",
+      "why_wrong": {
+        "B": "The metal's ΔT is 90 − 23 = 67°C; recheck which ΔT goes with which.",
+        "C": "That's water's specific heat.",
+        "D": "That's upside down: divide the water's heat (2508 J) by the metal's mass × ΔT (6700)."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_606",
+      "subject": "ap_chemistry",
+      "unit": "Thermodynamics",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the standard enthalpy of formation of O₂(g)?",
+      "choices": [
+        "A) 0 kJ/mol",
+        "B) −249 kJ/mol",
+        "C) +498 kJ/mol",
+        "D) −286 kJ/mol"
+      ],
+      "correct_answer": "A",
+      "explanation": "Elements in their standard states have ΔH°f = 0 by definition.",
+      "why_wrong": {
+        "B": "That's not O₂; elements in their standard state are 0.",
+        "C": "498 kJ/mol is the O=O bond enthalpy.",
+        "D": "−286 kJ/mol is ΔH°f of liquid water."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_607",
+      "subject": "ap_chemistry",
+      "unit": "Thermodynamics",
+      "unit_number": 6,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "ΔH°f values: CH₄(g) −74.8, CO₂(g) −393.5, H₂O(l) −285.8 kJ/mol. What is ΔH° for CH₄ + 2O₂ → CO₂ + 2H₂O(l)?",
+      "choices": [
+        "A) −890.3 kJ",
+        "B) −754.5 kJ",
+        "C) −604.5 kJ",
+        "D) +890.3 kJ"
+      ],
+      "correct_answer": "A",
+      "explanation": "Products − reactants: [−393.5 + 2(−285.8)] − [−74.8 + 0] = −965.1 + 74.8 = −890.3 kJ.",
+      "why_wrong": {
+        "B": "Subtract the reactants' value: −965.1 − (−74.8).",
+        "C": "Multiply water's ΔH°f by 2.",
+        "D": "Combustion releases heat; it's products − reactants, giving a negative value."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_701",
+      "subject": "ap_chemistry",
+      "unit": "Equilibrium",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is the equilibrium expression for N₂(g) + 3H₂(g) ⇌ 2NH₃(g)?",
+      "choices": [
+        "A) K = [NH₃]²/([N₂][H₂]³)",
+        "B) K = [NH₃]/([N₂][H₂])",
+        "C) K = 2[NH₃]/(3[H₂][N₂])",
+        "D) K = [N₂][H₂]³/[NH₃]²"
+      ],
+      "correct_answer": "A",
+      "explanation": "Products over reactants, each raised to its coefficient.",
+      "why_wrong": {
+        "B": "Include the coefficients as exponents.",
+        "C": "Coefficients become exponents, not multipliers.",
+        "D": "That's upside down (it's 1/K)."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_702",
+      "subject": "ap_chemistry",
+      "unit": "Equilibrium",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), what happens when the pressure is increased by shrinking the container?",
+      "choices": [
+        "A) Nothing",
+        "B) It shifts toward NH₃",
+        "C) It shifts toward N₂ and H₂",
+        "D) K increases"
+      ],
+      "correct_answer": "B",
+      "explanation": "Le Châtelier: higher pressure favors the side with fewer gas moles: 2 on the right vs 4 on the left.",
+      "why_wrong": {
+        "A": "The two sides have different numbers of gas moles, so it shifts.",
+        "C": "The left side has more gas moles (4).",
+        "D": "Only temperature changes K."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_703",
+      "subject": "ap_chemistry",
+      "unit": "Equilibrium",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "At some moment, Q < K. What happens?",
+      "choices": [
+        "A) It's at equilibrium",
+        "B) K decreases to match Q",
+        "C) The reaction proceeds forward",
+        "D) The reaction proceeds in reverse"
+      ],
+      "correct_answer": "C",
+      "explanation": "Q < K means too few products for now, so the reaction makes more.",
+      "why_wrong": {
+        "A": "That's when Q = K.",
+        "B": "K is fixed at a given temperature; Q moves toward it.",
+        "D": "That's when Q > K."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_704",
+      "subject": "ap_chemistry",
+      "unit": "Equilibrium",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "H₂(g) + I₂(g) ⇌ 2HI(g) has K = 64. Starting with 1.0 M H₂ and 1.0 M I₂ and no HI, what is [HI] at equilibrium?",
+      "choices": [
+        "A) 8.0 M",
+        "B) 0.20 M",
+        "C) 1.6 M",
+        "D) 0.80 M"
+      ],
+      "correct_answer": "C",
+      "explanation": "(2x)²/(1 − x)² = 64, so 2x/(1 − x) = 8 and x = 0.80. [HI] = 2x = 1.6 M.",
+      "why_wrong": {
+        "A": "Take the square root of 64, then solve; [HI] can't exceed 2.0 M here.",
+        "B": "That's 1 − x, the leftover H₂.",
+        "D": "That's x. [HI] = 2x."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_705",
+      "subject": "ap_chemistry",
+      "unit": "Equilibrium",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "Ksp of AgCl is 1.8 × 10⁻¹⁰. What is its molar solubility in pure water?",
+      "choices": [
+        "A) 3.6 × 10⁻¹⁰ M",
+        "B) 1.8 × 10⁻¹⁰ M",
+        "C) 1.34 × 10⁻⁵ M",
+        "D) 9.0 × 10⁻¹¹ M"
+      ],
+      "correct_answer": "C",
+      "explanation": "Ksp = s², so s = √(1.8 × 10⁻¹⁰) = 1.34 × 10⁻⁵ M.",
+      "why_wrong": {
+        "A": "Take the square root, don't double.",
+        "B": "That's Ksp. Take the square root.",
+        "D": "Ksp = s·s, not 2s."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_706",
+      "subject": "ap_chemistry",
+      "unit": "Equilibrium",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A reaction has K = 4.0. What is K for the reverse reaction?",
+      "choices": [
+        "A) −4.0",
+        "B) 16",
+        "C) 4.0",
+        "D) 0.25"
+      ],
+      "correct_answer": "D",
+      "explanation": "Reversing a reaction inverts K: 1/4.0 = 0.25.",
+      "why_wrong": {
+        "A": "K is never negative.",
+        "B": "Squaring is for doubling the coefficients.",
+        "C": "Reversing changes K."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_707",
+      "subject": "ap_chemistry",
+      "unit": "Equilibrium",
+      "unit_number": 7,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Solid NaCl is added to a saturated AgCl solution. What happens to the amount of dissolved AgCl?",
+      "choices": [
+        "A) Ksp changes",
+        "B) It stays the same",
+        "C) It decreases",
+        "D) It increases"
+      ],
+      "correct_answer": "C",
+      "explanation": "Common ion effect: extra Cl⁻ pushes AgCl(s) ⇌ Ag⁺ + Cl⁻ to the left, so less AgCl stays dissolved.",
+      "why_wrong": {
+        "A": "Ksp only changes with temperature.",
+        "B": "The added Cl⁻ shifts the equilibrium.",
+        "D": "Adding a product ion shifts the equilibrium back toward the solid."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_801",
+      "subject": "ap_chemistry",
+      "unit": "Acids and Bases",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "What is the pH of 0.010 M HCl?",
+      "choices": [
+        "A) 12.00",
+        "B) 1.00",
+        "C) 2.00",
+        "D) 0.010"
+      ],
+      "correct_answer": "C",
+      "explanation": "HCl is a strong acid, so [H⁺] = 0.010 M. pH = −log(0.010) = 2.00.",
+      "why_wrong": {
+        "A": "That's the pH of 0.010 M NaOH, a base.",
+        "B": "−log(10⁻²) = 2.",
+        "D": "That's [H⁺], not pH."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_802",
+      "subject": "ap_chemistry",
+      "unit": "Acids and Bases",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "At 25°C a solution has pOH = 3.00. What is its pH?",
+      "choices": [
+        "A) 17.00",
+        "B) 3.00",
+        "C) 11.00",
+        "D) 7.00"
+      ],
+      "correct_answer": "C",
+      "explanation": "pH + pOH = 14.00, so pH = 11.00.",
+      "why_wrong": {
+        "A": "Subtract from 14, don't add.",
+        "B": "That's the pOH.",
+        "D": "Only neutral solutions have pH 7."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_803",
+      "subject": "ap_chemistry",
+      "unit": "Acids and Bases",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the conjugate base of HSO₄⁻?",
+      "choices": [
+        "A) H₂SO₄",
+        "B) SO₄²⁻",
+        "C) OH⁻",
+        "D) HSO₄"
+      ],
+      "correct_answer": "B",
+      "explanation": "A conjugate base is the acid minus one H⁺: HSO₄⁻ → SO₄²⁻.",
+      "why_wrong": {
+        "A": "That's the conjugate acid (one H⁺ added).",
+        "C": "OH⁻ is water's conjugate base.",
+        "D": "Removing H⁺ also lowers the charge by one."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_804",
+      "subject": "ap_chemistry",
+      "unit": "Acids and Bases",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "What is the pH of 0.10 M of a weak acid with Ka = 1.0 × 10⁻⁵?",
+      "choices": [
+        "A) 6.00",
+        "B) 1.00",
+        "C) 3.00",
+        "D) 5.00"
+      ],
+      "correct_answer": "C",
+      "explanation": "[H⁺] ≈ √(Ka·C) = √(1.0 × 10⁻⁶) = 1.0 × 10⁻³. pH = 3.00.",
+      "why_wrong": {
+        "A": "Take the square root of Ka·C.",
+        "B": "That treats it as a strong acid.",
+        "D": "That's pKa, not pH."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_805",
+      "subject": "ap_chemistry",
+      "unit": "Acids and Bases",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A buffer has twice as many moles of acetate as acetic acid (pKa = 4.74). What is its pH?",
+      "choices": [
+        "A) 4.44",
+        "B) 9.48",
+        "C) 5.04",
+        "D) 4.74"
+      ],
+      "correct_answer": "C",
+      "explanation": "Henderson–Hasselbalch: pH = pKa + log([A⁻]/[HA]) = 4.74 + log 2 = 5.04.",
+      "why_wrong": {
+        "A": "Base over acid, not acid over base.",
+        "B": "Add log 2, don't double pKa.",
+        "D": "That's when the two are equal."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_806",
+      "subject": "ap_chemistry",
+      "unit": "Acids and Bases",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "Acetic acid is titrated with NaOH. What is the pH at the equivalence point?",
+      "choices": [
+        "A) Greater than 7",
+        "B) Less than 7",
+        "C) Exactly 7",
+        "D) Equal to the pKa"
+      ],
+      "correct_answer": "A",
+      "explanation": "At equivalence the solution is acetate, a weak base, so the pH is above 7.",
+      "why_wrong": {
+        "B": "The acid is used up; acetate makes it basic.",
+        "C": "pH 7 at equivalence is for strong acid + strong base.",
+        "D": "pH = pKa at the half-equivalence point."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_807",
+      "subject": "ap_chemistry",
+      "unit": "Acids and Bases",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "What is the pH of 0.020 M Ba(OH)₂?",
+      "choices": [
+        "A) 12.30",
+        "B) 1.70",
+        "C) 1.40",
+        "D) 12.60"
+      ],
+      "correct_answer": "D",
+      "explanation": "Each Ba(OH)₂ gives 2 OH⁻: [OH⁻] = 0.040 M. pOH = 1.40, so pH = 12.60.",
+      "why_wrong": {
+        "A": "That uses 0.020 M OH⁻. Ba(OH)₂ releases two OH⁻ each.",
+        "B": "That's the pOH for 0.020 M OH⁻.",
+        "C": "That's the pOH."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_808",
+      "subject": "ap_chemistry",
+      "unit": "Acids and Bases",
+      "unit_number": 8,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "Which is the strongest acid?",
+      "choices": [
+        "A) HF",
+        "B) HCl",
+        "C) HBr",
+        "D) HI"
+      ],
+      "correct_answer": "D",
+      "explanation": "Down the halogen group the H–X bond gets longer and weaker, so HI gives up H⁺ most easily.",
+      "why_wrong": {
+        "A": "HF is a weak acid: its H–F bond is very strong.",
+        "B": "HCl is strong, but HI is stronger.",
+        "C": "HBr is strong, but HI is stronger."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_901",
+      "subject": "ap_chemistry",
+      "unit": "Applications of Thermodynamics",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "easy",
+      "prompt": "Which process increases entropy?",
+      "choices": [
+        "A) H₂O(l) → H₂O(s)",
+        "B) 2H₂(g) + O₂(g) → 2H₂O(l)",
+        "C) H₂O(l) → H₂O(g)",
+        "D) H₂O(g) → H₂O(l)"
+      ],
+      "correct_answer": "C",
+      "explanation": "A gas has far more ways to arrange its particles than a liquid, so boiling raises entropy.",
+      "why_wrong": {
+        "A": "Freezing makes the particles more ordered.",
+        "B": "3 moles of gas become liquid: entropy drops.",
+        "D": "Condensing goes from gas to liquid: entropy drops."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_902",
+      "subject": "ap_chemistry",
+      "unit": "Applications of Thermodynamics",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "ΔH = −50.0 kJ and ΔS = −100. J/K at 300. K. What is ΔG?",
+      "choices": [
+        "A) −50.0 kJ",
+        "B) −80.0 kJ",
+        "C) +29950 kJ",
+        "D) −20.0 kJ"
+      ],
+      "correct_answer": "D",
+      "explanation": "ΔG = ΔH − TΔS = −50.0 − (300)(−0.100) = −50.0 + 30.0 = −20.0 kJ. (Convert J to kJ.)",
+      "why_wrong": {
+        "A": "Include the −TΔS term.",
+        "B": "−TΔS is positive here because ΔS is negative.",
+        "C": "Convert ΔS to kJ/K: −0.100."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_903",
+      "subject": "ap_chemistry",
+      "unit": "Applications of Thermodynamics",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "A reaction has ΔH > 0 and ΔS > 0. When is it spontaneous?",
+      "choices": [
+        "A) Never",
+        "B) At high temperature",
+        "C) At low temperature",
+        "D) Always"
+      ],
+      "correct_answer": "B",
+      "explanation": "ΔG = ΔH − TΔS becomes negative once TΔS outweighs ΔH, which takes a high T.",
+      "why_wrong": {
+        "A": "Never is for ΔH > 0 and ΔS < 0.",
+        "C": "At low T, the positive ΔH dominates, so ΔG > 0.",
+        "D": "Always is for ΔH < 0 and ΔS > 0."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_904",
+      "subject": "ap_chemistry",
+      "unit": "Applications of Thermodynamics",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "ΔH = +40.0 kJ and ΔS = +100. J/K. At what temperature does ΔG = 0?",
+      "choices": [
+        "A) 40.0 K",
+        "B) 4000 K",
+        "C) 400. K",
+        "D) 0.400 K"
+      ],
+      "correct_answer": "C",
+      "explanation": "T = ΔH/ΔS = 40,000 J / 100 J/K = 400 K.",
+      "why_wrong": {
+        "A": "Convert 40.0 kJ to 40,000 J.",
+        "B": "40,000/100 = 400.",
+        "D": "Convert kJ to J (or J to kJ) so the units match."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_905",
+      "subject": "ap_chemistry",
+      "unit": "Applications of Thermodynamics",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "E°(Cu²⁺/Cu) = +0.34 V and E°(Zn²⁺/Zn) = −0.76 V. What is E°cell for a Zn–Cu galvanic cell?",
+      "choices": [
+        "A) 0.42 V",
+        "B) −1.10 V",
+        "C) 1.10 V",
+        "D) −0.42 V"
+      ],
+      "correct_answer": "C",
+      "explanation": "E°cell = E°cathode − E°anode = 0.34 − (−0.76) = 1.10 V.",
+      "why_wrong": {
+        "A": "That subtracts the magnitudes. Subtract the signed values.",
+        "B": "A galvanic cell has a positive E°cell.",
+        "D": "That adds the two values. Subtract the anode's from the cathode's."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_906",
+      "subject": "ap_chemistry",
+      "unit": "Applications of Thermodynamics",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A cell transfers 2 mol of electrons with E° = 1.10 V. What is ΔG°? (F = 96,485 C/mol)",
+      "choices": [
+        "A) −106 kJ",
+        "B) −212,000 kJ",
+        "C) −212 kJ",
+        "D) +212 kJ"
+      ],
+      "correct_answer": "C",
+      "explanation": "ΔG° = −nFE° = −(2)(96,485)(1.10) = −212,267 J ≈ −212 kJ.",
+      "why_wrong": {
+        "A": "Include n = 2.",
+        "B": "Convert J to kJ: divide by 1000.",
+        "D": "A positive E° gives a negative ΔG°."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_907",
+      "subject": "ap_chemistry",
+      "unit": "Applications of Thermodynamics",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "hard",
+      "prompt": "A reaction has ΔG° < 0. What does that tell you about K?",
+      "choices": [
+        "A) K > 1",
+        "B) K = 0",
+        "C) K < 1",
+        "D) K = 1"
+      ],
+      "correct_answer": "A",
+      "explanation": "ΔG° = −RT ln K. Negative ΔG° means ln K > 0, so K > 1: products are favored at equilibrium.",
+      "why_wrong": {
+        "B": "K is never 0.",
+        "C": "That's for ΔG° > 0.",
+        "D": "That's for ΔG° = 0."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
+    },
+    {
+      "id": "ch_908",
+      "subject": "ap_chemistry",
+      "unit": "Applications of Thermodynamics",
+      "unit_number": 9,
+      "question_type": "multiple_choice",
+      "difficulty": "medium",
+      "prompt": "How much charge is needed to deposit 1.00 mol of Cu from Cu²⁺? (F = 96,485 C/mol)",
+      "choices": [
+        "A) 1.93 × 10⁵ C",
+        "B) 4.82 × 10⁴ C",
+        "C) 9.65 × 10⁴ C",
+        "D) 3.86 × 10⁵ C"
+      ],
+      "correct_answer": "A",
+      "explanation": "Cu²⁺ + 2e⁻ → Cu: 2.00 mol of electrons × 96,485 = 1.93 × 10⁵ C.",
+      "why_wrong": {
+        "B": "Multiply by 2, don't divide.",
+        "C": "Each Cu needs 2 electrons.",
+        "D": "Each Cu needs 2 electrons, not 4."
+      },
+      "provenance": "AP-style practice problem (AEE bank, checked by research/bank/build.py)"
     }
   ]
 }

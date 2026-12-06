@@ -86,14 +86,12 @@ def test_personal_pace_scales_learning(app):
     db.session.add(User(id="slow", email="s@x.org", name="S"))
     db.session.commit()
     for k in range(3):  # three ideas, each solid only after misses first
-        for r in (False, False, False, True, True, True, True, True):
+        for r in (False, False, False) + (True,) * 9:
             record_attempt("slow", "ap", f"ap_x.unit{k}", f"i{k}", r)
     pace._cache.clear()
     p = pace.pace("slow")
     assert p is not None and p > 1
-    slower = pace.personalize(bkt.DEFAULT, p)
-    assert slower.learn < bkt.DEFAULT.learn
-    assert pace.burst("slow") >= 4
+    assert pace.burst("slow") > 4  # slower learners get longer runs on one unit
 
 
 # ---- Found by replaying real students' records (aee/replay.py) ----
@@ -135,8 +133,52 @@ def test_fast_learners_can_have_a_fast_pace(app):
     from aee.models import User
     db.session.add(User(id="fast", email="f@x.org", name="F"))
     db.session.commit()
-    for k in range(3):
+    for k in range(6):  # all right; after 3 ideas AEE starts them higher, so later ideas go solid sooner
         for i in range(3):
             record_attempt("fast", "ap", f"ap_y.unit{k}", f"i{k}{i}", True)
     pace._cache.clear()
     assert pace.pace("fast") < 1
+
+
+# ---- Round 4: starting point from first tries, written difficulty ----
+
+def test_start_point_follows_first_tries(app):
+    from aee import start
+    from aee.models import User
+    for uid, right in (("strong", True), ("weak", False)):
+        db.session.add(User(id=uid, email=f"{uid}@x.org", name=uid))
+        db.session.commit()
+        for k in range(4):
+            record_attempt(uid, "ap", f"ap_s.unit{k}", f"q{k}", right)
+    from aee.mastery import get_p_known
+    assert get_p_known("strong", "ap_s.unit9") > bkt.DEFAULT.init > get_p_known("weak", "ap_s.unit9")
+    start._cache.clear()
+
+
+def test_new_students_start_at_the_default(app):
+    from aee.mastery import get_p_known
+    assert get_p_known("nobody", "ap_s.unit1") == bkt.DEFAULT.init
+
+
+def test_written_hard_questions_get_a_challenge_label(app):
+    from aee import ap
+    hard = [p["id"] for items in ap.bank().values() for p in items if p.get("difficulty") == "hard"]
+    easy = [p["id"] for items in ap.bank().values() for p in items if p.get("difficulty") == "easy"]
+    assert hard and difficulty.is_challenge(hard[0]) == "written"
+    assert difficulty.is_challenge(easy[0]) is None
+    assert difficulty.rate(easy[0]) > difficulty.rate(hard[0])
+
+
+def test_bc_includes_ab_units():
+    from aee import ap
+    units = [int(u.split("unit")[1]) for u, _ in ap.skills_for("ap_calculus_bc")]
+    assert units[:3] == [1, 2, 3] and 10 in units
+
+
+def test_bc_answers_count_for_bc(app, client):
+    from aee import ap
+    user = sign_in(app, client)
+    q = next(p for p in ap.bank()["ap_calculus_bc"] if p["unit_number"] == 1)
+    client.post("/ap/ap_calculus_bc/answer", data={"item_id": q["id"], "choice": q["correct_answer"]})
+    a = Attempt.query.filter_by(user_id=user.id).one()
+    assert a.skill_id == "ap_calculus_bc.unit1" and ap.lookup(q["id"])["skill_id"] == "ap_calculus_bc.unit1"

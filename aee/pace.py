@@ -5,10 +5,13 @@ predicted their pace on the other half in all five datasets (Spearman 0.28 to
 0.62), and the slowest quarter stayed 13-74% slower on new skills. So once a
 student has a few solid ideas, AEE adjusts to them:
 
-- the learning rate in their BKT updates is scaled, so a fast learner's bars rise
-  faster and a slower learner isn't told "solid" before they've shown it
-  (individualized BKT, as in Yudelson, Koedinger & Gordon 2013);
 - AP practice bursts on one unit are longer for slower learners, shorter for fast ones.
+
+Round 4 (research/round4.py) tested scaling the BKT learning rate to a student's
+pace on 1,358 held-out students: it did not help predictions at any limits
+(log loss 0.5479 -> 0.5488). So pace no longer changes the estimates; the
+student's first-try record does that instead (aee/start.py). Pace only sets how
+long a burst on one unit runs.
 
 No AI calls.
 """
@@ -19,11 +22,10 @@ from statistics import median
 from . import bkt
 from .models import Attempt, db
 
-TYPICAL = 4          # median questions to mastery in the studies (3 right in a row: median 4).
-                     # Not 3: under the default numbers 3 is the fastest possible, so nobody could
-                     # ever count as faster than typical (found by replaying real students).
+TYPICAL = 3          # median questions to Solid under the fitted numbers (round 4: median 3, 75th pct 5)
 MIN_IDEAS = 3        # solid ideas needed before pace is used
-LO, HI = 0.75, 1.5   # cautious limits (0.75 = solid in the fewest possible questions)
+LO, HI = 0.67, 1.75  # round 4: student paces ran 1.0 (10th pct) to 1.67 (90th); a student who starts
+                     # high (aee/start.py) can reach Solid in 2, so 0.67 lets them count as fast
 _cache: dict = {}
 
 

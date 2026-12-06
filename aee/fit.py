@@ -1,6 +1,7 @@
 """Learning BKT's four numbers from AEE's own students.
 
-Out of the box every skill uses the same textbook numbers (bkt.DEFAULT). On
+Out of the box every skill uses the same numbers (bkt.DEFAULT, fitted on 2,468
+real students from five public datasets in research/round4.py). On
 real student data (research/bkt_experiment.py, ASSISTments 2009) that made the
 "mastered" label overconfident, and fitting the numbers per skill improved
 prediction accuracy (AUC 0.68 -> 0.71) and made predictions honest.
@@ -10,7 +11,7 @@ how students actually did on it, and the app starts using them. Skills without
 enough data borrow from their family (all notes skills, all AP skills, all
 olympiad skills), and fall back to the defaults.
 
-Fitting is a bounded grid search on log loss: guess and slip are capped at 0.3
+Fitting is a bounded grid search on log loss: guess is capped at 0.35 and slip at 0.3
 so a skill can't end up "learned by guessing", a known failure of unbounded fits.
 """
 import itertools
@@ -25,9 +26,9 @@ MIN_ANSWERS = 150     # per skill or family before its fitted numbers are used
 MIN_STUDENTS = 15
 MAX_FIT_ANSWERS = 4000
 GRID = {
-    "init": [0.05, 0.1, 0.2, 0.3, 0.45, 0.6, 0.75],
-    "learn": [0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.45],
-    "guess": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3],
+    "init": [0.05, 0.1, 0.2, 0.3, 0.45, 0.55, 0.65, 0.75],
+    "learn": [0.02, 0.035, 0.05, 0.1, 0.15, 0.2, 0.3, 0.45],
+    "guess": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35],
     "slip": [0.03, 0.06, 0.1, 0.15, 0.2, 0.25, 0.3],
 }
 

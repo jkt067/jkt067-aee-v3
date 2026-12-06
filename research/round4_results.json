@@ -1,0 +1,264 @@
+{
+ "training students": 2468,
+ "test students": 1358,
+ "per dataset fit": {
+  "assist2009": [
+   0.743,
+   0.062,
+   0.214,
+   0.225
+  ],
+  "assist2015": [
+   0.67,
+   0.16,
+   0.374,
+   0.132
+  ],
+  "assist2017": [
+   0.333,
+   0.017,
+   0.287,
+   0.3
+  ],
+  "statics": [
+   0.67,
+   0.109,
+   0.4,
+   0.11
+  ],
+  "kdd": [
+   0.554,
+   0.08,
+   0.4,
+   0.119
+  ]
+ },
+ "training answers": 286411,
+ "pooled fit (init, learn, guess, slip)": [
+  0.551,
+  0.036,
+  0.311,
+  0.149
+ ],
+ "test: old defaults": {
+  "answers": 140157,
+  "AUC": 0.709,
+  "log loss": 0.6327,
+  "calibration": [
+   {
+    "said": "0%-50%",
+    "n": 66583,
+    "predicted": 0.378,
+    "actually right": 0.41
+   },
+   {
+    "said": "50%-70%",
+    "n": 24566,
+    "predicted": 0.602,
+    "actually right": 0.597
+   },
+   {
+    "said": "70%-85%",
+    "n": 14657,
+    "predicted": 0.792,
+    "actually right": 0.722
+   },
+   {
+    "said": "85%-100%",
+    "n": 34351,
+    "predicted": 0.892,
+    "actually right": 0.8
+   }
+  ],
+  "right when Solid": 0.805,
+  "share of answers given while Solid": 0.234
+ },
+ "test: fitted": {
+  "answers": 140157,
+  "AUC": 0.732,
+  "log loss": 0.5992,
+  "calibration": [
+   {
+    "said": "0%-50%",
+    "n": 57423,
+    "predicted": 0.377,
+    "actually right": 0.363
+   },
+   {
+    "said": "50%-70%",
+    "n": 33681,
+    "predicted": 0.6,
+    "actually right": 0.583
+   },
+   {
+    "said": "70%-85%",
+    "n": 35530,
+    "predicted": 0.792,
+    "actually right": 0.789
+   },
+   {
+    "said": "85%-100%",
+    "n": 13523,
+    "predicted": 0.851,
+    "actually right": 0.854
+   }
+  ],
+  "right when Solid": 0.835,
+  "share of answers given while Solid": 0.191
+ },
+ "AEE numbers (guess at least 0.25)": [
+  0.551,
+  0.036,
+  0.311,
+  0.149
+ ],
+ "test: AEE numbers": {
+  "answers": 140157,
+  "AUC": 0.732,
+  "log loss": 0.5992,
+  "calibration": [
+   {
+    "said": "0%-50%",
+    "n": 57423,
+    "predicted": 0.377,
+    "actually right": 0.363
+   },
+   {
+    "said": "50%-70%",
+    "n": 33681,
+    "predicted": 0.6,
+    "actually right": 0.583
+   },
+   {
+    "said": "70%-85%",
+    "n": 35530,
+    "predicted": 0.792,
+    "actually right": 0.789
+   },
+   {
+    "said": "85%-100%",
+    "n": 13523,
+    "predicted": 0.851,
+    "actually right": 0.854
+   }
+  ],
+  "right when Solid": 0.835,
+  "share of answers given while Solid": 0.191
+ },
+ "questions to Solid (all ideas): median, 25th, 75th": [
+  3.0,
+  3.0,
+  5.0
+ ],
+ "student pace spread (10th, 25th, 50th, 75th, 90th)": [
+  1.0,
+  1.0,
+  1.0,
+  1.33,
+  1.67
+ ],
+ "pace on held-out skills": {
+  "limits 0.75-1.5": {
+   "chains": 5124,
+   "log loss without pace": 0.5479,
+   "with pace": 0.5488,
+   "AUC without": 0.6727,
+   "AUC with": 0.6733
+  },
+  "limits 0.5-2.5": {
+   "chains": 5124,
+   "log loss without pace": 0.5479,
+   "with pace": 0.5492,
+   "AUC without": 0.6727,
+   "AUC with": 0.6733
+  },
+  "limits 0.4-3.0": {
+   "chains": 5124,
+   "log loss without pace": 0.5479,
+   "with pace": 0.5493,
+   "AUC without": 0.6727,
+   "AUC with": 0.6732
+  }
+ },
+ "typical questions to Solid": 3.0,
+ "starting point from first tries": {
+  "blend weight chosen on training students": 0.8,
+  "training log loss by weight": {
+   "0.0": 0.5875,
+   "0.2": 0.5822,
+   "0.4": 0.5785,
+   "0.5": 0.5771,
+   "0.6": 0.5761,
+   "0.8": 0.5752,
+   "1.0": 0.5769
+  },
+  "test (other half of skills)": {
+   "without": {
+    "answers": 61856,
+    "AUC": 0.7287,
+    "log loss": 0.6027,
+    "calibration": [
+     {
+      "said": "0%-50%",
+      "n": 26090,
+      "predicted": 0.376,
+      "actually right": 0.359
+     },
+     {
+      "said": "50%-70%",
+      "n": 14998,
+      "predicted": 0.601,
+      "actually right": 0.581
+     },
+     {
+      "said": "70%-85%",
+      "n": 15272,
+      "predicted": 0.792,
+      "actually right": 0.791
+     },
+     {
+      "said": "85%-100%",
+      "n": 5496,
+      "predicted": 0.851,
+      "actually right": 0.842
+     }
+    ],
+    "right when Solid": 0.832,
+    "share of answers given while Solid": 0.182
+   },
+   "with": {
+    "answers": 61856,
+    "AUC": 0.7496,
+    "log loss": 0.5862,
+    "calibration": [
+     {
+      "said": "0%-50%",
+      "n": 30222,
+      "predicted": 0.373,
+      "actually right": 0.357
+     },
+     {
+      "said": "50%-70%",
+      "n": 8932,
+      "predicted": 0.6,
+      "actually right": 0.637
+     },
+     {
+      "said": "70%-85%",
+      "n": 16411,
+      "predicted": 0.802,
+      "actually right": 0.791
+     },
+     {
+      "said": "85%-100%",
+      "n": 6291,
+      "predicted": 0.851,
+      "actually right": 0.849
+     }
+    ],
+    "right when Solid": 0.838,
+    "share of answers given while Solid": 0.217
+   }
+  }
+ }
+}

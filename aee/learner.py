@@ -25,13 +25,13 @@ def why(a: Attempt, before: float, after: float) -> str:
         source = "From explaining it in your own words. "
     else:
         source = ""
-    if a.correct and before < 0.5:
+    if a.correct and after - before >= 0.12:
         return source + "A right answer when the app wasn't sure you knew this is strong evidence, so it moved up a lot."
     if a.correct:
         return source + "This confirms what the app already thought, so it moved up a little."
     if before >= 0.8:
         return source + ("You'd looked solid here, so the app treats this partly as a slip. Everyone slips "
-                         "on things they know, about 1 time in 5 in studies of real students.")
+                         "on things they know, about 1 time in 7 in studies of real students.")
     return source + "A miss lowers the estimate. Its size depends on how sure the app already was."
 
 

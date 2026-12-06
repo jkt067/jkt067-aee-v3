@@ -23,7 +23,8 @@ def test_attempt_saves_prediction_choice_and_time(app, client):
     client.post(f"/ap/{subject}/answer", data={"item_id": item, "choice": "C", "shown_at": str(int(shown) - 42)})
     a = Attempt.query.one()
     assert a.choice == "C" and 41 <= a.seconds <= 45
-    assert abs(a.predicted - (0.2 * 0.9 + 0.8 * 0.25)) < 1e-9 and a.p_before == bkt.DEFAULT.init
+    d = bkt.DEFAULT
+    assert abs(a.predicted - (d.init * (1 - d.slip) + (1 - d.init) * d.guess)) < 1e-9 and a.p_before == d.init
 
 
 def test_fit_recovers_parameters_from_simulated_students():

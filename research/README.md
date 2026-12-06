@@ -288,3 +288,55 @@ teaching rule is backed by studies on 26,000+ real students; and it's free.
 
 **Not copied:** lecture transcription, YouTube summaries and school-system sync. They cost a lot of AI
 credits per use and are about summarizing material rather than learning it.
+
+## Round 4: fitting AEE on many more students, and a full question bank (Dec 2026)
+
+Prompted by replaying 60 real students through the live site, which found students
+seeing the same question again 67% of the time with the AI off, a challenge label that
+never appeared, an underconfident model for new students, and pace values stuck at a limit.
+
+**Starting numbers** (`round4.py`). Fitted on 2,468 training students (286,411 answers)
+pooled from all five datasets, checked on 1,358 test students never used in fitting.
+New defaults init 0.551, learn 0.036, guess 0.311, slip 0.149, replacing the textbook
+0.2 / 0.15 / 0.25 / 0.1.
+
+| on test students | old defaults | fitted |
+|---|---|---|
+| AUC | 0.709 | 0.732 |
+| log loss | 0.633 | 0.599 |
+| right after "Solid" | 80.5% | 83.5% |
+| said 85%+, actually right | 80% (said 89%) | 85% (said 85%) |
+
+The first run of this study returned the optimizer's starting point for three datasets
+(Nelder-Mead from x0 = 0 takes 0.00025-sized steps); fixed with a real starting simplex.
+
+**Where a student starts** (`aee/start.py`). A student's first-try accuracy on half their
+skills, used as the starting estimate on the other half: AUC 0.729 → 0.750, log loss
+0.603 → 0.586, "Solid" just as reliable (83.8%). Blend weight 0.8, chosen on training students.
+
+**Pace.** Scaling the learning rate to a student's pace did not help on held-out skills at
+any limits (log loss 0.5479 → 0.5488), so it no longer touches the estimates. Pace now only
+sets burst length; limits 0.67–1.75 from the measured spread (10th–90th percentile 1.0–1.67).
+
+**Question bank** (`bank/`). 222 new multiple-choice questions, 8+ per unit for all five
+hand-written subjects, BC also gets every AB unit. `bank/build.py` re-solves the 161
+computational ones with sympy and rejects any where the key is wrong, another choice also
+equals the answer, choices repeat, or a wrong choice has no explanation. It caught 4 errors
+while writing (a rounded key, a checker blind spot for −x/y vs −y/x, two unreadable units).
+Answer positions are shuffled (seeded) so the key isn't always A.
+
+**Replay, same 500 real students** (100 per dataset, test split, `make_replay_set.py`), AI off:
+
+| | before | after |
+|---|---|---|
+| answers replayed | 21,322 | 26,967 |
+| same question as last time on that unit | 15,233 (71%) | 1,157 (4%) |
+| served a different unit than asked | 5,945 | 0 |
+| challenge labels shown | 0 | 5,420 |
+| prediction AUC | 0.698 | 0.747 |
+| right when AEE said Solid | 84.1% | 87.5% |
+| stuck runs that later reached 3 in a row | 38.6% | 45.6% |
+| HTTP errors / grading mismatches | 0 / 0 | 0 / 0 |
+
+The replay also caught a bug in this round's own change: BC copies of AB questions shared
+ids, so a BC student's answer was credited to the AB course. Fixed (own `bc-` ids) with a test.

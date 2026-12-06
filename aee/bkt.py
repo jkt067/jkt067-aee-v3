@@ -31,10 +31,15 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class BKTParams:
-    init: float = 0.2
-    learn: float = 0.15
-    guess: float = 0.25
-    slip: float = 0.1
+    # Fitted on 2,468 real students (286,411 answers) from five datasets and checked on
+    # 1,358 other students (research/round4.py). Against the textbook guesses this used to
+    # hold (0.2 / 0.15 / 0.25 / 0.1): AUC 0.709 -> 0.732, log loss 0.633 -> 0.599, and
+    # "Solid" went from 80.5% to 83.5% right afterward. The old numbers also said 89% when
+    # students were right 80% of the time; these say 85% and students are right 85%.
+    init: float = 0.551
+    learn: float = 0.036
+    guess: float = 0.311
+    slip: float = 0.149
 
 
 DEFAULT = BKTParams()
