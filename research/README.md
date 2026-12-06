@@ -347,3 +347,5 @@ right when Solid, but 721 serves of a different unit and 1,752 unit repeats. Cau
 the AI off, a used-up unit jumped to any saved AI question in the subject before reusing
 its own questions. Fixed (stay on the unit, oldest-seen first) with a test that fails on
 the old code.
+After the fix, same 500 students live: 0 wrong-unit serves, 1,132 unit repeats (4%), AUC 0.747,
+87.5% right when Solid, 0 HTTP errors, 0 grading mismatches. Live and local now agree.
