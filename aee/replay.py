@@ -72,8 +72,8 @@ def map_skills(answers, subject):
 def run_student(app, rec, idx, log, prefix):
     uid = f"{prefix}{idx}"
     subject = SUBJECTS[idx % len(SUBJECTS)]
-    mapping = map_skills(rec["answers"], subject)
     with app.app_context():
+        mapping = map_skills(rec["answers"], subject)
         db.session.add(User(id=uid, email=f"{uid}@aee.invalid", name=f"Replay {idx}"))
         db.session.commit()
     c = app.test_client()
@@ -96,7 +96,8 @@ def run_student(app, rec, idx, log, prefix):
             log["errors"].append(f"GET /ap/{subject}?skill={unit} -> {r.status_code}: {re.sub('<[^>]+>', ' ', html)[:160]}")
             continue
         item = m.group(1)
-        q = ap.lookup(item)
+        with app.app_context():  # AI-written questions live in the database
+            q = ap.lookup(item)
         served = q["skill_id"]
         log["served_other"] += served != unit
         log["repeat_same"] += last_item.get(served) == item
@@ -236,7 +237,7 @@ def run(app=None, limit=None, prefix="smoke-replay-", pace_on=True, print_rows=F
             run_student(app, rec, i, log, prefix)
         except Exception as exc:  # a crash in the app or harness is itself a finding
             import traceback
-            log["errors"].append(f"student {i} crashed: {type(exc).__name__}: {exc}\n{traceback.format_exc()[-900:]}")
+            log["errors"].append(f"student {i} crashed: {type(exc).__name__}: {exc}\n{traceback.format_exc()[-2500:]}")
     result = analyse(log)
     from . import pace as _pace
     with app.app_context():
