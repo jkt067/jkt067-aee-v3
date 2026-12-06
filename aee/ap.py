@@ -131,35 +131,31 @@ def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None
         q = (difficulty.pick(fresh, lambda o: f"gen{o.id}", user_id, skill_id) if fresh
              else generate_question(subject_id, skill_id, skill_name))
     except AIUnavailable:
-        # Couldn't write a checked question right now. Reuse a checked one for this skill, then any
-        # checked one in this subject, never the one just answered.
-        reuse = [q for q in saved if f"gen{q.id}" not in last] or [
-            q for q in GeneratedQuestion.query.filter_by(subject=subject_id, verified=True).all()
-            if f"gen{q.id}" not in last]
-        if reuse:
-            q = random.choice(reuse)
-            label = dict(skills_for(subject_id)).get(q.skill_id, skill_name)
-            return {"item_id": f"gen{q.id}", "skill_id": q.skill_id, "skill_name": label,
-                    "prompt": q.prompt, "choices": q.choices}
-        # Last resort, without a new question: never re-serve the question just answered.
-        # 1) another hand-written question on this unit, seen longest ago;
-        # 2) otherwise a question on another unit (the student is told why);
-        # 3) only if the whole subject has one question, repeat it, labeled as a repeat.
+        # Couldn't write a new question right now (AI off or out of budget). Never re-serve the one just
+        # answered. Stay on this unit first: reuse its questions, hand-written or checked AI, the one seen
+        # longest ago first. Only if the unit has nothing else, move to another unit (the student is told why).
+        # (The live replay found the old order jumping to any saved AI question in the subject first,
+        # which sent students to another unit 721 times while their own unit still had questions.)
         seen_order = {item: i for i, item in enumerate(recently_seen_items(user_id, "ap", limit=200))}
         age = lambda item: seen_order.get(item, 10**6)  # noqa: E731  bigger = seen longer ago (or never)
-        older = [p for p in pool if p["id"] not in last]
-        if older:
-            p = max(older, key=lambda p: age(p["id"]))
-            return {"item_id": p["id"], "skill_id": skill_id, "skill_name": skill_name, "prompt": p["prompt"],
-                    "choices": p["choices"], "seen_before": p["id"] in recent}
         names = dict(skills_for(subject_id))
-        others = [p for p in bank().get(subject_id, []) if p["skill_id"] != skill_id and p["id"] not in last
-                  and p["skill_id"] not in avoid]
+        same_unit = [(p["id"], p) for p in pool if p["id"] not in last] + \
+                    [(f"gen{q.id}", q) for q in saved if f"gen{q.id}" not in last]
+        if same_unit:
+            item, p = max(same_unit, key=lambda c: (age(c[0]), random.random()))
+            return {"item_id": item, "skill_id": skill_id, "skill_name": skill_name,
+                    "prompt": p["prompt"] if isinstance(p, dict) else p.prompt,
+                    "choices": p["choices"] if isinstance(p, dict) else p.choices, "seen_before": item in recent}
+        others = [(p["id"], p["skill_id"], p) for p in bank().get(subject_id, [])
+                  if p["skill_id"] != skill_id and p["id"] not in last and p["skill_id"] not in avoid] + \
+                 [(f"gen{q.id}", q.skill_id, q) for q in GeneratedQuestion.query.filter_by(subject=subject_id, verified=True).all()
+                  if q.skill_id != skill_id and f"gen{q.id}" not in last and q.skill_id not in avoid]
         if others:
-            p = max(others, key=lambda p: (age(p["id"]), -get_p_known(user_id, p["skill_id"])))
-            return {"item_id": p["id"], "skill_id": p["skill_id"], "skill_name": names.get(p["skill_id"], ""),
-                    "prompt": p["prompt"], "choices": p["choices"], "seen_before": p["id"] in recent,
-                    "switched_from": skill_name}
+            item, sid, p = max(others, key=lambda c: (age(c[0]), -get_p_known(user_id, c[1])))
+            return {"item_id": item, "skill_id": sid, "skill_name": names.get(sid, ""),
+                    "prompt": p["prompt"] if isinstance(p, dict) else p.prompt,
+                    "choices": p["choices"] if isinstance(p, dict) else p.choices,
+                    "seen_before": item in recent, "switched_from": skill_name}
         if not pool:
             raise
         p = pool[0]

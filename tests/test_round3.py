@@ -182,3 +182,21 @@ def test_bc_answers_count_for_bc(app, client):
     client.post("/ap/ap_calculus_bc/answer", data={"item_id": q["id"], "choice": q["correct_answer"]})
     a = Attempt.query.filter_by(user_id=user.id).one()
     assert a.skill_id == "ap_calculus_bc.unit1" and ap.lookup(q["id"])["skill_id"] == "ap_calculus_bc.unit1"
+
+
+def test_no_ai_stays_on_the_unit_before_switching(app, client):
+    # Found by the live replay: with saved AI questions on other units, a used-up unit jumped there first.
+    from aee import ap
+    user = sign_in(app, client)
+    subject = "ap_chemistry"
+    unit = ap.skills_for(subject)[0][0]
+    other = ap.skills_for(subject)[1][0]
+    db.session.add(GeneratedQuestion(subject=subject, skill_id=other, prompt="Other unit?", choices=["A) 1", "B) 2", "C) 3", "D) 4"],
+                                     correct_answer="A", verified=True))
+    db.session.commit()
+    for p in [p for p in ap.bank()[subject] if p["skill_id"] == unit]:
+        record_attempt(user.id, "ap", unit, p["id"], True)
+    app.config["ANTHROPIC_API_KEY"] = None
+    page = client.get(f"/ap/{subject}?skill={unit}").get_data(as_text=True)
+    item = page.split('name="item_id" value="')[1].split('"')[0]
+    assert ap.lookup(item)["skill_id"] == unit

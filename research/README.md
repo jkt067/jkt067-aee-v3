@@ -340,3 +340,10 @@ Answer positions are shuffled (seeded) so the key isn't always A.
 
 The replay also caught a bug in this round's own change: BC copies of AB questions shared
 ids, so a BC student's answer was credited to the AB course. Fixed (own `bc-` ids) with a test.
+
+**Live replay, same 500 students, on the production database** (which holds saved AI
+questions the local run doesn't): 0 HTTP errors, 0 grading mismatches, AUC 0.745, 87.5%
+right when Solid, but 721 serves of a different unit and 1,752 unit repeats. Cause: with
+the AI off, a used-up unit jumped to any saved AI question in the subject before reusing
+its own questions. Fixed (stay on the unit, oldest-seen first) with a test that fails on
+the old code.
