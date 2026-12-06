@@ -19,16 +19,18 @@ from statistics import median
 from . import bkt
 from .models import Attempt, db
 
-TYPICAL = 3          # questions to "solid" for a typical student (2-4 in the studies)
+TYPICAL = 4          # median questions to mastery in the studies (3 right in a row: median 4).
+                     # Not 3: under the default numbers 3 is the fastest possible, so nobody could
+                     # ever count as faster than typical (found by replaying real students).
 MIN_IDEAS = 3        # solid ideas needed before pace is used
-LO, HI = 0.7, 1.5    # cautious limits
+LO, HI = 0.75, 1.5   # cautious limits (0.75 = solid in the fewest possible questions)
 _cache: dict = {}
 
 
 def pace(user_id: str) -> float | None:
     """>1 means they usually need more questions than typical; None until there's enough evidence."""
     hit = _cache.get(user_id)
-    if hit and time.time() - hit[1] < 600:
+    if hit and time.time() - hit[1] < (600 if hit[0] is not None else 60):
         return hit[0]
     rows = (Attempt.query.filter(Attempt.user_id == user_id, Attempt.module.in_(("ap", "review", "olympiad")))
             .order_by(Attempt.created_at, Attempt.id).all())

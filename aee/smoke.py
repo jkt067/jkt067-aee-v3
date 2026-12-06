@@ -392,6 +392,12 @@ if __name__ == "__main__":
             print("[FIT] refit done", flush=True)
     except Exception as exc:
         print(f"[FIT] refit failed: {exc}", flush=True)
+    if os.environ.get("RUN_REPLAY"):
+        # Real students' records replayed through the live code and database. No AI calls.
+        from .replay import run as replay
+        result, _ = replay(limit=int(os.environ.get("REPLAY_LIMIT") or 0) or None)
+        sys.exit(1 if result["http errors"] or result["grade mismatches"]
+                 or result["exact same question as the one just answered"] else 0)
     if os.environ.get("RUN_SIM"):
         from .simulate import run as simulate
         simulate(os.environ.get("SIM_ONLY") or None)

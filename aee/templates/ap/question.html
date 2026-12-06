@@ -4,6 +4,8 @@
 {% block content %}
 <p class="crumbs"><a href="{{ url_for('ap.subjects_page') }}">AP practice</a> / {{ subject.name }}</p>
 <div class="skillmeter"><span>{{ q.skill_name }}</span><div>{{ meter(p_known) }}</div></div>
+{% if q.switched_from %}<p class="small muted">You've done every question AEE has on {{ q.switched_from }} for now, so here's one on {{ q.skill_name }}. New ones on {{ q.switched_from }} will come back later.</p>{% endif %}
+{% if q.seen_before %}<p class="small muted">You've seen this one before. Try it from memory before you look anything up.</p>{% endif %}
 {% if q.challenge %}<p class="challenge"><strong>Challenge question.</strong> Most students miss this one. Take your time.</p>{% endif %}
 <form class="sheet" method="post" action="{{ url_for('ap.answer', subject_id=subject.id) }}">
   <p class="prompt">{{ q.prompt }}</p>

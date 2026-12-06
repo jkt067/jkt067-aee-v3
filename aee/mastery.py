@@ -44,6 +44,9 @@ def record_attempt(user_id: str, module: str, skill_id: str, item_id: str, corre
         row.p_known = bkt.update(row.p_known, correct, params)
         row.attempts += 1
         db.session.commit()
+        if p_before < bkt.MASTERY_THRESHOLD <= row.p_known:
+            from . import pace
+            pace._cache.pop(user_id, None)  # a new solid idea is new pace evidence: recompute next time
         return row
     except Exception:
         db.session.rollback()

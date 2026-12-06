@@ -12,6 +12,7 @@ Five subjects have hand-written questions (data/ap_problems.json). The other
 right shape and saved so they can be reused and reviewed.
 """
 import json
+import re
 import random
 from functools import lru_cache
 from pathlib import Path
@@ -61,7 +62,11 @@ def skills_for(subject_id: str) -> list[tuple[str, str]]:
         seen = {}
         for p in bank()[subject_id]:
             seen.setdefault(p["skill_id"], p["skill_name"])
-        return list(seen.items())
+
+        def unit_number(sid):  # course order (unit 6 before unit 9), not file order
+            m = re.search(r"unit(\d+)$", sid)
+            return int(m.group(1)) if m else 999
+        return sorted(seen.items(), key=lambda kv: unit_number(kv[0]))
     return [(f"{subject_id}.{d}", d.replace("_", " ").capitalize())
             for d in subjects()[subject_id]["skill_domains"]]
 
@@ -125,14 +130,30 @@ def next_question(user_id: str, subject_id: str, prefer_skill: str | None = None
             label = dict(skills_for(subject_id)).get(q.skill_id, skill_name)
             return {"item_id": f"gen{q.id}", "skill_id": q.skill_id, "skill_name": label,
                     "prompt": q.prompt, "choices": q.choices}
-        # Last resort: repeat the hand-written question seen longest ago, never the one just answered.
-        older = [p for p in pool if p["id"] not in last] or pool
-        if not older:
-            raise
+        # Last resort, without a new question: never re-serve the question just answered.
+        # 1) another hand-written question on this unit, seen longest ago;
+        # 2) otherwise a question on another unit (the student is told why);
+        # 3) only if the whole subject has one question, repeat it, labeled as a repeat.
         seen_order = {item: i for i, item in enumerate(recently_seen_items(user_id, "ap", limit=200))}
-        p = max(older, key=lambda p: seen_order.get(p["id"], 10**6))
+        age = lambda item: seen_order.get(item, 10**6)  # noqa: E731  bigger = seen longer ago (or never)
+        older = [p for p in pool if p["id"] not in last]
+        if older:
+            p = max(older, key=lambda p: age(p["id"]))
+            return {"item_id": p["id"], "skill_id": skill_id, "skill_name": skill_name, "prompt": p["prompt"],
+                    "choices": p["choices"], "seen_before": p["id"] in recent}
+        names = dict(skills_for(subject_id))
+        others = [p for p in bank().get(subject_id, []) if p["skill_id"] != skill_id and p["id"] not in last
+                  and p["skill_id"] not in avoid]
+        if others:
+            p = max(others, key=lambda p: (age(p["id"]), -get_p_known(user_id, p["skill_id"])))
+            return {"item_id": p["id"], "skill_id": p["skill_id"], "skill_name": names.get(p["skill_id"], ""),
+                    "prompt": p["prompt"], "choices": p["choices"], "seen_before": p["id"] in recent,
+                    "switched_from": skill_name}
+        if not pool:
+            raise
+        p = pool[0]
         return {"item_id": p["id"], "skill_id": skill_id, "skill_name": skill_name,
-                "prompt": p["prompt"], "choices": p["choices"]}
+                "prompt": p["prompt"], "choices": p["choices"], "seen_before": True}
     return {"item_id": f"gen{q.id}", "skill_id": skill_id, "skill_name": skill_name,
             "prompt": q.prompt, "choices": q.choices, "challenge": difficulty.is_challenge(f"gen{q.id}")}
 

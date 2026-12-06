@@ -57,7 +57,14 @@ def is_stuck(user_id: str, skill_id: str) -> bool:
     m = db.session.get(Mastery, (user_id, skill_id))
     if m is not None and m.p_known >= bkt.MASTERY_THRESHOLD:
         return False
-    return misses_without_progress(user_id, skill_id) >= STUCK_MISSES
+    if misses_without_progress(user_id, skill_id) < STUCK_MISSES:
+        return False
+    # Replaying real students showed the card firing on students who were improving, or right after
+    # a correct answer (alternating right/wrong). So it also needs the last two answers to be misses.
+    recent = (Attempt.query.filter(Attempt.user_id == user_id, Attempt.skill_id == skill_id,
+                                   Attempt.module.in_(QUIZ_MODULES))
+              .order_by(Attempt.created_at.desc(), Attempt.id.desc()).limit(2).all())
+    return len(recent) == 2 and not any(a.correct for a in recent)
 
 
 def missed_questions(user_id: str, skill_id: str, limit: int = 3) -> list[dict]:
